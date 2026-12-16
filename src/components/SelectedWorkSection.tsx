@@ -1,33 +1,11 @@
 import { ArrowUpRight } from 'lucide-react';
+import { CASE_STUDY_DETAILS } from '../data/servicesData';
 
-const PROJECTS = [
-  {
-    index: '01',
-    name: 'Velora Commerce',
-    category: 'E-Commerce & CRO',
-    scope: 'Headless Storefront · Paid Social · Checkout CRO',
-    outcome: '+277% Conversion Lift',
-    timeline: '6 Weeks',
-  },
-  {
-    index: '02',
-    name: 'Nexis Health',
-    category: 'Web App & UI/UX',
-    scope: 'React Platform · Design System · Technical SEO',
-    outcome: '1.4s Global Load Time',
-    timeline: '8 Weeks',
-  },
-  {
-    index: '03',
-    name: 'Pulse AI Ops',
-    category: 'AI Agents & Growth',
-    scope: 'Lead Automation · Meta & Google Ads · CRM',
-    outcome: '3.8x Paid Media ROAS',
-    timeline: '4 Weeks',
-  },
-];
+interface SelectedWorkSectionProps {
+  onOpenCaseStudy: (slug: string) => void;
+}
 
-export function SelectedWorkSection() {
+export function SelectedWorkSection({ onOpenCaseStudy }: SelectedWorkSectionProps) {
   return (
     <section
       id="work"
@@ -81,9 +59,9 @@ export function SelectedWorkSection() {
 
         {/* 3 Horizontal 4-Column Project Rows */}
         <div style={{ position: 'relative', zIndex: 1 }}>
-          {PROJECTS.map((proj) => (
+          {CASE_STUDY_DETAILS.map((proj) => (
             <div
-              key={proj.name}
+              key={proj.slug}
               className="grid-4"
               style={{
                 borderTop: '1px solid var(--hairline-light)',
@@ -99,9 +77,20 @@ export function SelectedWorkSection() {
                 <div className="t-micro" style={{ color: 'var(--ink-muted)', marginBottom: '6px' }}>
                   {proj.index} · {proj.category}
                 </div>
-                <div className="t-h4" style={{ color: 'var(--ink-dark)' }}>
+                <button
+                  type="button"
+                  onClick={() => onOpenCaseStudy(proj.slug)}
+                  className="tactile-btn t-h4"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    padding: 0,
+                    textAlign: 'left',
+                    color: 'var(--ink-dark)',
+                  }}
+                >
                   {proj.name}
-                </div>
+                </button>
               </div>
 
               {/* Col 2-3: Scope & Measurable Outcome */}
@@ -110,10 +99,10 @@ export function SelectedWorkSection() {
                 style={{ gridColumn: '2 / span 2', paddingLeft: '16px', paddingRight: '16px' }}
               >
                 <div className="t-lead" style={{ color: 'var(--ink-dark)' }}>
-                  {proj.outcome}
+                  {proj.beforeAfter[0].metric}: {proj.beforeAfter[0].after}
                 </div>
                 <div className="t-body" style={{ color: 'var(--ink-muted)', marginTop: '6px' }}>
-                  {proj.scope}
+                  {proj.label} · {proj.stack.slice(0, 3).join(' · ')}
                 </div>
               </div>
 
@@ -129,13 +118,23 @@ export function SelectedWorkSection() {
                   gap: '12px',
                 }}
               >
-                <a
-                  href="#case-study"
+                <button
+                  type="button"
+                  onClick={() => onOpenCaseStudy(proj.slug)}
                   aria-label={`View ${proj.name} case study`}
-                  style={{ color: 'var(--ink-dark)', display: 'inline-flex', alignItems: 'center', gap: '4px' }}
+                  className="tactile-btn"
+                  style={{
+                    background: 'transparent',
+                    border: 'none',
+                    padding: 0,
+                    color: 'var(--ink-dark)',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '4px',
+                  }}
                 >
                   <ArrowUpRight size={20} />
-                </a>
+                </button>
                 <div style={{ textAlign: 'right' }}>
                   <div className="t-micro" style={{ color: 'var(--ink-muted)' }}>
                     Delivery

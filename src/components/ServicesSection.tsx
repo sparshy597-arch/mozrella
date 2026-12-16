@@ -1,9 +1,14 @@
 import { useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Plus, Minus } from 'lucide-react';
+import { Plus, Minus, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../config/brand';
+import { SERVICE_DETAILS } from '../data/servicesData';
 
-export function ServicesSection() {
+interface ServicesSectionProps {
+  onOpenService: (slug: string) => void;
+}
+
+export function ServicesSection({ onOpenService }: ServicesSectionProps) {
   const [openIndex, setOpenIndex] = useState<string | null>('01');
 
   return (
@@ -155,17 +160,43 @@ export function ServicesSection() {
                     >
                       <div className="grid-4" style={{ paddingBottom: '26px' }}>
                         <div className="col-hide-sm" style={{ gridColumn: '1 / span 1' }} />
-                        <p
-                          className="t-body col-span-full-sm"
+                        <div
+                          className="col-span-full-sm"
                           style={{
                             gridColumn: '2 / span 2',
                             paddingLeft: '12px',
-                            color: 'var(--ink-muted)',
                             maxWidth: '580px',
                           }}
                         >
-                          {service.details}
-                        </p>
+                          <p className="t-body" style={{ color: 'var(--ink-muted)' }}>
+                            {service.details}
+                          </p>
+                          {(() => {
+                            const matched = SERVICE_DETAILS.find((s) => s.index === service.index);
+                            if (!matched) return null;
+                            return (
+                              <button
+                                type="button"
+                                onClick={() => onOpenService(matched.slug)}
+                                className="tactile-btn t-micro"
+                                style={{
+                                  marginTop: '14px',
+                                  display: 'inline-flex',
+                                  alignItems: 'center',
+                                  gap: '6px',
+                                  background: 'transparent',
+                                  border: 'none',
+                                  padding: 0,
+                                  color: 'var(--ink-dark)',
+                                  textDecoration: 'underline',
+                                  textUnderlineOffset: '3px',
+                                }}
+                              >
+                                Explore {service.title} deliverables <ArrowUpRight size={14} />
+                              </button>
+                            );
+                          })()}
+                        </div>
                       </div>
                     </motion.div>
                   )}

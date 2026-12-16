@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Check } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { BrandMark } from './BrandMark';
@@ -14,7 +14,11 @@ const SERVICE_OPTIONS = [
 
 const BUDGET_OPTIONS = ['< $3k / ₹2.5L', '$3k–$8k / ₹2.5L–₹6.5L', '$8k+ / ₹6.5L+'];
 
-export function ContactFooter() {
+interface ContactFooterProps {
+  preselectedService?: string | null;
+}
+
+export function ContactFooter({ preselectedService }: ContactFooterProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -23,6 +27,12 @@ export function ContactFooter() {
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
+
+  useEffect(() => {
+    if (preselectedService && SERVICE_OPTIONS.includes(preselectedService)) {
+      setSelectedServices([preselectedService]);
+    }
+  }, [preselectedService]);
 
   const toggleService = (service: string) => {
     setSelectedServices((prev) =>
