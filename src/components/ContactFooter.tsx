@@ -25,6 +25,8 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
   const [selectedServices, setSelectedServices] = useState<string[]>(['Web / App Dev']);
   const [budget, setBudget] = useState(BUDGET_OPTIONS[1]);
   const [message, setMessage] = useState('');
+  const [honeypot, setHoneypot] = useState('');
+  const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
 
@@ -42,12 +44,27 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    if (submitting || sent) return;
+    if (honeypot) return; // Spam bot caught
     if (!name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || !message.trim()) {
       setError('Please fill in your name, a valid email, and project details.');
       return;
     }
     setError('');
-    setSent(true);
+    setSubmitting(true);
+
+    const subject = encodeURIComponent(
+      `New MOZRELLA Inquiry: ${selectedServices.join(', ')} (${budget})`
+    );
+    const body = encodeURIComponent(
+      `Name: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\nServices: ${selectedServices.join(', ')}\nBudget: ${budget}\n\nProject Details:\n${message}`
+    );
+
+    window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
+    window.setTimeout(() => {
+      setSubmitting(false);
+      setSent(true);
+    }, 300);
   };
 
   return (
@@ -111,6 +128,17 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
             </div>
           ) : (
             <form onSubmit={handleSubmit} noValidate style={{ position: 'relative', zIndex: 1 }}>
+              {/* Honeypot field for spam protection */}
+              <input
+                type="text"
+                name="_gotcha"
+                tabIndex={-1}
+                autoComplete="off"
+                value={honeypot}
+                onChange={(e) => setHoneypot(e.target.value)}
+                style={{ position: 'absolute', left: '-9999px', opacity: 0 }}
+                aria-hidden="true"
+              />
               {/* Service & Budget Qualification Row */}
               <div
                 className="grid-4"
@@ -260,6 +288,7 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
 
               <button
                 type="submit"
+                disabled={submitting}
                 className="tactile-btn t-micro"
                 style={{
                   width: '100%',
@@ -269,9 +298,10 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
                   border: 'none',
                   backgroundColor: '#f6f6f6',
                   color: 'var(--ink-dark)',
+                  opacity: submitting ? 0.7 : 1,
                 }}
               >
-                Start Your Project
+                {submitting ? 'Preparing Brief...' : 'Start Your Project'}
               </button>
             </form>
           )}

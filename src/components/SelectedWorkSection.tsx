@@ -118,15 +118,15 @@ export function SelectedWorkSection({ onOpenCaseStudy }: SelectedWorkSectionProp
                   gap: '12px',
                 }}
               >
-                <button
-                  type="button"
-                  onClick={() => onOpenCaseStudy(proj.slug)}
+                <a
+                  href={`${import.meta.env.BASE_URL}work/${proj.slug}/`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    onOpenCaseStudy(proj.slug);
+                  }}
                   aria-label={`View ${proj.name} case study`}
                   className="tactile-btn"
                   style={{
-                    background: 'transparent',
-                    border: 'none',
-                    padding: 0,
                     color: 'var(--ink-dark)',
                     display: 'inline-flex',
                     alignItems: 'center',
@@ -134,7 +134,7 @@ export function SelectedWorkSection({ onOpenCaseStudy }: SelectedWorkSectionProp
                   }}
                 >
                   <ArrowUpRight size={20} />
-                </button>
+                </a>
                 <div style={{ textAlign: 'right' }}>
                   <div className="t-micro" style={{ color: 'var(--ink-muted)' }}>
                     Delivery

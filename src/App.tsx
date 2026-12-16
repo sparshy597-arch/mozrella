@@ -21,28 +21,34 @@ type RouteState =
   | { kind: 'service'; slug: string }
   | { kind: 'work'; slug: string };
 
-function parseHash(): RouteState {
-  const hash = window.location.hash;
-  if (hash.startsWith('#/services/')) {
-    return { kind: 'service', slug: hash.replace('#/services/', '') };
+function parsePath(): RouteState {
+  const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+  let pathname = window.location.pathname;
+  if (base && pathname.startsWith(base)) {
+    pathname = pathname.slice(base.length);
   }
-  if (hash.startsWith('#/work/')) {
-    return { kind: 'work', slug: hash.replace('#/work/', '') };
+  const clean = pathname.replace(/^\/+|\/+$/g, '');
+
+  if (clean.startsWith('services/')) {
+    return { kind: 'service', slug: clean.replace('services/', '') };
+  }
+  if (clean.startsWith('work/')) {
+    return { kind: 'work', slug: clean.replace('work/', '') };
   }
   return { kind: 'home' };
 }
 
 export function App() {
-  const [showIntro, setShowIntro] = useState(true);
-  const [route, setRoute] = useState<RouteState>(parseHash);
+  const [route, setRoute] = useState<RouteState>(parsePath);
+  const [showIntro, setShowIntro] = useState(() => parsePath().kind === 'home');
   const [preselectedService, setPreselectedService] = useState<string | null>(null);
 
   useEffect(() => {
-    const onHashChange = () => {
-      setRoute(parseHash());
+    const onPopState = () => {
+      setRoute(parsePath());
     };
-    window.addEventListener('hashchange', onHashChange);
-    return () => window.removeEventListener('hashchange', onHashChange);
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
   }, []);
 
   const activeService =
@@ -61,26 +67,26 @@ export function App() {
   }, [activeService, activeProject]);
 
   const navigateHome = () => {
-    window.location.hash = '#top';
+    window.history.pushState({}, '', import.meta.env.BASE_URL);
     setRoute({ kind: 'home' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openService = (slug: string) => {
-    window.location.hash = `#/services/${slug}`;
+    window.history.pushState({}, '', `${import.meta.env.BASE_URL}services/${slug}/`);
     setRoute({ kind: 'service', slug });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const openCaseStudy = (slug: string) => {
-    window.location.hash = `#/work/${slug}`;
+    window.history.pushState({}, '', `${import.meta.env.BASE_URL}work/${slug}/`);
     setRoute({ kind: 'work', slug });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleStartProject = (contactChip: string) => {
     setPreselectedService(contactChip);
-    window.location.hash = '#contact';
+    window.history.pushState({}, '', `${import.meta.env.BASE_URL}#contact`);
     setRoute({ kind: 'home' });
     window.setTimeout(() => {
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });

@@ -175,25 +175,25 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
                             const matched = SERVICE_DETAILS.find((s) => s.index === service.index);
                             if (!matched) return null;
                             return (
-                              <button
-                                type="button"
-                                onClick={() => onOpenService(matched.slug)}
+                              <a
+                                href={`${import.meta.env.BASE_URL}services/${matched.slug}/`}
+                                onClick={(e) => {
+                                  e.preventDefault();
+                                  onOpenService(matched.slug);
+                                }}
                                 className="tactile-btn t-micro"
                                 style={{
                                   marginTop: '14px',
                                   display: 'inline-flex',
                                   alignItems: 'center',
                                   gap: '6px',
-                                  background: 'transparent',
-                                  border: 'none',
-                                  padding: 0,
                                   color: 'var(--ink-dark)',
                                   textDecoration: 'underline',
                                   textUnderlineOffset: '3px',
                                 }}
                               >
                                 Explore {service.title} deliverables <ArrowUpRight size={14} />
-                              </button>
+                              </a>
                             );
                           })()}
                         </div>
