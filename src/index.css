@@ -1,0 +1,202 @@
+:root {
+  --surface-light: #e6e5e8;
+  --surface-dark: #0b101b;
+  --ink-dark: #0b101b;
+  --ink-light: #f3f3f5;
+  --ink-muted: #6b6b6b;
+  --ink-muted-dark: #969696;
+  --hairline-light: rgba(11, 16, 27, 0.11);
+  --hairline-dark: rgba(255, 255, 255, 0.14);
+  --status-lime: #b3ff00;
+  --prism-amber: #e88b28;
+  --prism-cobalt: #2b5ce6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+  font-feature-settings: 'cv03' on, 'cv04' on, 'cv09' on, 'cv11' on;
+  background-color: var(--surface-light);
+  color: var(--ink-dark);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--surface-light);
+  color: var(--ink-dark);
+  line-height: 1.25;
+  overflow-x: hidden;
+}
+
+/* 4-column persistent architectural hairline grid */
+.grid-shell {
+  position: relative;
+  width: 100%;
+  padding-left: clamp(16px, 3vw, 40px);
+  padding-right: clamp(16px, 3vw, 40px);
+}
+
+.grid-inner {
+  position: relative;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.grid-4 {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.hairline-bg-light {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hairline-bg-light > div {
+  border-left: 1px solid var(--hairline-light);
+}
+
+.hairline-bg-light > div:last-child {
+  border-right: 1px solid var(--hairline-light);
+}
+
+.hairline-bg-dark {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  pointer-events: none;
+  z-index: 0;
+}
+
+.hairline-bg-dark > div {
+  border-left: 1px solid var(--hairline-dark);
+}
+
+.hairline-bg-dark > div:last-child {
+  border-right: 1px solid var(--hairline-dark);
+}
+
+/* FORGE-inspired Typography Presets */
+.t-hero {
+  font-size: clamp(4.25rem, 13.8vw, 12.5rem);
+  font-weight: 800;
+  line-height: 0.82;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.t-h2-lg {
+  font-size: clamp(3.2rem, 8.2vw, 7.5rem);
+  font-weight: 600;
+  line-height: 0.96;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.t-h2-md {
+  font-size: clamp(2.6rem, 6vw, 5.4rem);
+  font-weight: 600;
+  line-height: 0.94;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.t-h3 {
+  font-size: clamp(1.9rem, 3.6vw, 3.35rem);
+  font-weight: 600;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  margin: 0;
+}
+
+.t-h4 {
+  font-size: clamp(1.5rem, 2.5vw, 2.35rem);
+  font-weight: 600;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  margin: 0;
+}
+
+.t-h5 {
+  font-size: clamp(1.25rem, 1.9vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.005em;
+  margin: 0;
+}
+
+.t-lead {
+  font-size: clamp(1.05rem, 1.4vw, 1.3rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.t-body {
+  font-size: clamp(0.88rem, 1vw, 1rem);
+  font-weight: 400;
+  line-height: 1.4;
+  letter-spacing: 0;
+  margin: 0;
+}
+
+.t-micro {
+  font-size: clamp(0.75rem, 0.85vw, 0.875rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0;
+}
+
+/* Tactile buttons */
+.tactile-btn {
+  transition: transform 100ms ease-out, opacity 150ms ease, background-color 150ms ease;
+  cursor: pointer;
+  user-select: none;
+}
+
+.tactile-btn:active {
+  transform: scale(0.97);
+}
+
+.glass-pill {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(18px) saturate(180%);
+  -webkit-backdrop-filter: blur(18px) saturate(180%);
+  border: 1px solid rgba(11, 16, 27, 0.1);
+}
+
+@media (max-width: 809px) {
+  .grid-4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .col-hide-sm {
+    display: none !important;
+  }
+  .col-span-full-sm {
+    grid-column: 1 / -1 !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .tactile-btn:active {
+    transform: none;
+  }
+}

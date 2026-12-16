@@ -1,0 +1,253 @@
+import { useState } from 'react';
+import { Check } from 'lucide-react';
+import { BRAND } from '../config/brand';
+import { BrandMark } from './BrandMark';
+
+export function ContactFooter() {
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [message, setMessage] = useState('');
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState('');
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!name.trim() || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()) || !message.trim()) {
+      setError('Please fill in your name, a valid email, and project details.');
+      return;
+    }
+    setError('');
+    setSent(true);
+  };
+
+  return (
+    <>
+      {/* Dark Contact Block */}
+      <section
+        id="contact"
+        className="grid-shell"
+        style={{
+          position: 'relative',
+          backgroundColor: 'var(--surface-dark)',
+          color: 'var(--ink-light)',
+          paddingTop: '96px',
+          paddingBottom: '96px',
+        }}
+      >
+        <div className="grid-inner" style={{ position: 'relative' }}>
+          <div className="hairline-bg-dark">
+            <div />
+            <div />
+            <div />
+            <div />
+          </div>
+
+          <div
+            className="grid-4"
+            style={{ position: 'relative', zIndex: 1, paddingBottom: '56px', gap: '24px 0', alignItems: 'end' }}
+          >
+            <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2' }}>
+              <h2 className="t-h2-lg" style={{ color: 'var(--ink-light)' }}>
+                Contact
+              </h2>
+            </div>
+            <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px' }}>
+              <p className="t-h4" style={{ color: 'var(--ink-light)' }}>
+                Get in touch and let’s create a solution that drives results.
+              </p>
+            </div>
+          </div>
+
+          {sent ? (
+            <div
+              style={{
+                position: 'relative',
+                zIndex: 1,
+                border: '1px solid var(--hairline-dark)',
+                padding: '36px 24px',
+                display: 'flex',
+                alignItems: 'center',
+                gap: '12px',
+              }}
+            >
+              <Check size={20} color="var(--status-lime)" />
+              <span className="t-lead" style={{ color: 'var(--ink-light)' }}>
+                Project brief received—our team will reply to {email} within 24 hours.
+              </span>
+            </div>
+          ) : (
+            <form
+              onSubmit={handleSubmit}
+              noValidate
+              style={{ position: 'relative', zIndex: 1 }}
+            >
+              <div
+                className="grid-4"
+                style={{
+                  borderTop: '1px solid var(--hairline-dark)',
+                  borderBottom: '1px solid var(--hairline-dark)',
+                }}
+              >
+                <input
+                  type="text"
+                  placeholder="Name*"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  className="t-body col-span-full-sm"
+                  style={{
+                    gridColumn: '1 / span 2',
+                    background: 'transparent',
+                    border: 'none',
+                    borderRight: '1px solid var(--hairline-dark)',
+                    padding: '22px 18px',
+                    color: 'var(--ink-light)',
+                    outline: 'none',
+                  }}
+                />
+                <input
+                  type="email"
+                  placeholder="Email*"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                  className="t-body col-span-full-sm"
+                  style={{
+                    gridColumn: '3 / span 2',
+                    background: 'transparent',
+                    border: 'none',
+                    padding: '22px 18px',
+                    color: 'var(--ink-light)',
+                    outline: 'none',
+                  }}
+                />
+              </div>
+
+              <div style={{ borderBottom: '1px solid var(--hairline-dark)' }}>
+                <textarea
+                  rows={3}
+                  placeholder="Tell us about your website, app, or ad campaign goals*"
+                  value={message}
+                  onChange={(e) => setMessage(e.target.value)}
+                  className="t-body"
+                  style={{
+                    width: '100%',
+                    background: 'transparent',
+                    border: 'none',
+                    padding: '22px 18px',
+                    color: 'var(--ink-light)',
+                    outline: 'none',
+                    resize: 'vertical',
+                  }}
+                />
+              </div>
+
+              {error && (
+                <p className="t-micro" style={{ color: '#ff7a70', marginTop: '12px' }}>
+                  {error}
+                </p>
+              )}
+
+              <button
+                type="submit"
+                className="tactile-btn t-micro"
+                style={{
+                  width: '100%',
+                  marginTop: '24px',
+                  padding: '18px 24px',
+                  borderRadius: '999px',
+                  border: 'none',
+                  backgroundColor: '#f6f6f6',
+                  color: 'var(--ink-dark)',
+                }}
+              >
+                Start Your Project
+              </button>
+            </form>
+          )}
+        </div>
+      </section>
+
+      {/* Light Editorial Footer */}
+      <footer
+        className="grid-shell"
+        style={{
+          position: 'relative',
+          backgroundColor: 'var(--surface-light)',
+          paddingTop: '64px',
+          paddingBottom: '44px',
+          borderTop: '1px solid var(--hairline-light)',
+        }}
+      >
+        <div className="grid-inner" style={{ position: 'relative' }}>
+          <div className="hairline-bg-light">
+            <div />
+            <div />
+            <div />
+            <div />
+          </div>
+
+          <div className="grid-4" style={{ position: 'relative', zIndex: 1, gap: '28px 0' }}>
+            <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2', paddingRight: '16px' }}>
+              <div style={{ display: 'inline-flex', alignItems: 'center', gap: '10px', marginBottom: '16px' }}>
+                <BrandMark size={24} />
+                <span style={{ fontWeight: 900, fontSize: '1.1rem' }}>{BRAND.legalName}</span>
+              </div>
+              <div className="t-h5" style={{ color: 'var(--ink-dark)' }}>
+                {BRAND.email}
+              </div>
+              <div className="t-body" style={{ color: 'var(--ink-muted)', marginTop: '6px' }}>
+                {BRAND.phone}
+              </div>
+            </div>
+
+            <div style={{ paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <span className="t-micro" style={{ color: 'var(--ink-muted)' }}>
+                (Links)
+              </span>
+              <a href="#intro" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
+                Introduction
+              </a>
+              <a href="#services" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
+                Services
+              </a>
+              <a href="#case-study" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
+                Case Study
+              </a>
+              <a href="#contact" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
+                Contact
+              </a>
+            </div>
+
+            <div style={{ paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+              <span className="t-micro" style={{ color: 'var(--ink-muted)' }}>
+                (Capabilities)
+              </span>
+              <span className="t-body" style={{ color: 'var(--ink-dark)' }}>Web &amp; App Dev</span>
+              <span className="t-body" style={{ color: 'var(--ink-dark)' }}>Meta &amp; Google Ads</span>
+              <span className="t-body" style={{ color: 'var(--ink-dark)' }}>SEO &amp; CRO</span>
+              <span className="t-body" style={{ color: 'var(--ink-dark)' }}>AI Automation</span>
+            </div>
+          </div>
+
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 1,
+              marginTop: '48px',
+              paddingTop: '20px',
+              borderTop: '1px solid var(--hairline-light)',
+              display: 'flex',
+              justifyContent: 'space-between',
+              flexWrap: 'wrap',
+              gap: '12px',
+              color: 'var(--ink-muted)',
+            }}
+            className="t-micro"
+          >
+            <span>© {BRAND.year} {BRAND.legalName} Digital Agency.</span>
+            <span>All rights reserved.</span>
+          </div>
+        </div>
+      </footer>
+    </>
+  );
+}
