@@ -75,6 +75,34 @@ const ROUTES = [
       'Concept Architecture: Integrated paid media and AI lead qualification workflow delivering 3.8x ROAS and sub-30s response time.',
     schemaType: 'WebPage',
   },
+  {
+    path: 'demos/atelier-nor',
+    title: 'ATELIER NØR — Fashion Demo | MOZRELLA®',
+    description:
+      'Interactive luxury fashion scrollytelling demo built by MOZRELLA® featuring editorial lookbook and working shopping bag.',
+    schemaType: 'WebPage',
+  },
+  {
+    path: 'demos/sunday-theory',
+    title: 'Sunday Theory — Specialty Café Demo | MOZRELLA®',
+    description:
+      'Interactive specialty coffee house website demo built by MOZRELLA® featuring origin tasting notes and brew specs.',
+    schemaType: 'WebPage',
+  },
+  {
+    path: 'demos/maison-etoile',
+    title: 'MAISON ÉTOILE — Fine Dining Demo | MOZRELLA®',
+    description:
+      'Interactive fine-dining tasting menu and table reservation demo built by MOZRELLA®.',
+    schemaType: 'WebPage',
+  },
+  {
+    path: 'demos/casa-verde',
+    title: 'Casa Verde Estates — Real Estate Demo | MOZRELLA®',
+    description:
+      'Interactive luxury real estate concept showcase built by MOZRELLA® with room gallery and private viewing enquiry.',
+    schemaType: 'WebPage',
+  },
 ];
 
 function escapeAttr(str) {
