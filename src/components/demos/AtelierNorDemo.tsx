@@ -151,13 +151,20 @@ const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
 export function AtelierNorDemo({ onBack, onBuildSimilar }: DemoProps) {
   const heroRef = useRef<HTMLDivElement | null>(null);
+  const runwayRef = useRef<HTMLDivElement | null>(null);
   const { scrollY, scrollYProgress } = useScroll({
     target: heroRef,
     offset: ['start start', 'end start'],
   });
+  const { scrollYProgress: runwayProgress } = useScroll({
+    target: runwayRef,
+    offset: ['start start', 'end end'],
+  });
   const heroImageScale = useTransform(scrollYProgress, [0, 1], [1, 1.04]);
+  const kineticX = useTransform(runwayProgress, [0, 1], ['8%', '-18%']);
 
   const [scrolledNav, setScrolledNav] = useState(false);
+  const [runwayStep, setRunwayStep] = useState(0);
   const [activeLookImage, setActiveLookImage] = useState(PIECES[0].image);
   const [activeMaterialIdx, setActiveMaterialIdx] = useState(0);
 
@@ -177,6 +184,14 @@ export function AtelierNorDemo({ onBack, onBuildSimilar }: DemoProps) {
       setScrolledNav(latest > 60);
     });
   }, [scrollY]);
+
+  useEffect(() => {
+    return runwayProgress.on('change', (v) => {
+      if (v < 0.34) setRunwayStep(0);
+      else if (v < 0.68) setRunwayStep(1);
+      else setRunwayStep(2);
+    });
+  }, [runwayProgress]);
 
   const totalCount = bag.reduce((sum, item) => sum + item.qty, 0);
   const subtotal = bag.reduce((sum, item) => sum + item.piece.price * item.qty, 0);
@@ -426,6 +441,127 @@ export function AtelierNorDemo({ onBack, onBuildSimilar }: DemoProps) {
           >
             01 / 04 — THE OPENING · SCROLL TO DISCOVER ↓
           </a>
+        </div>
+      </section>
+
+      {/* PINNED RUNWAY CHAPTER (Awwwards / VONDER-style scroll-scrubbed silhouette stage) */}
+      <section
+        ref={runwayRef}
+        style={{
+          position: 'relative',
+          height: '240vh',
+          backgroundColor: '#171715',
+          color: '#EAE6DE',
+        }}
+      >
+        <div
+          style={{
+            position: 'sticky',
+            top: 0,
+            height: '100vh',
+            overflow: 'hidden',
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))',
+            alignItems: 'center',
+            padding: '0 clamp(20px, 5.5vw, 72px)',
+            gap: '32px',
+          }}
+        >
+          {/* Kinetic Background Watermark */}
+          <motion.div
+            style={{
+              x: kineticX,
+              position: 'absolute',
+              top: '50%',
+              left: 0,
+              translateY: '-50%',
+              fontFamily: "'Bodoni Moda', serif",
+              fontSize: 'clamp(5rem, 16vw, 15rem)',
+              whiteSpace: 'nowrap',
+              color: 'rgba(234, 230, 222, 0.04)',
+              pointerEvents: 'none',
+              userSelect: 'none',
+            }}
+          >
+            SILHOUETTE · DRAPE · STRUCTURE ·
+          </motion.div>
+
+          {/* Left Narrative */}
+          <div style={{ position: 'relative', zIndex: 2, maxWidth: '460px' }}>
+            <div style={{ fontSize: '0.72rem', letterSpacing: '0.16em', color: '#963F32', fontWeight: 600, marginBottom: '12px' }}>
+              RUNWAY SEQUENCE · 0{runwayStep + 1} / 03
+            </div>
+            <h2 style={{ fontFamily: "'Bodoni Moda', serif", fontSize: 'clamp(2.2rem, 4.2vw, 3.6rem)', fontWeight: 400, lineHeight: 1.02, margin: '0 0 16px' }}>
+              {PIECES[runwayStep].name}
+            </h2>
+            <p style={{ color: '#A7A096', lineHeight: 1.65, margin: '0 0 24px' }}>
+              {PIECES[runwayStep].description}
+            </p>
+            <button
+              type="button"
+              onClick={() => openQuickView(PIECES[runwayStep])}
+              className="tactile-btn"
+              style={{
+                padding: '13px 22px',
+                borderRadius: '999px',
+                border: '1px solid rgba(234, 230, 222, 0.35)',
+                backgroundColor: 'transparent',
+                color: '#EAE6DE',
+                fontSize: '0.78rem',
+                fontWeight: 600,
+                letterSpacing: '0.1em',
+                textTransform: 'uppercase',
+              }}
+            >
+              Shop This Look +
+            </button>
+          </div>
+
+          {/* Center-Right Pinned Garment Plate with Hotspot */}
+          <div
+            style={{
+              position: 'relative',
+              zIndex: 2,
+              aspectRatio: '4 / 5',
+              maxHeight: '76vh',
+              justifySelf: 'center',
+              width: 'min(440px, 100%)',
+              overflow: 'hidden',
+              backgroundColor: '#22201E',
+            }}
+          >
+            <motion.img
+              key={PIECES[runwayStep].id}
+              src={PIECES[runwayStep].image}
+              alt={PIECES[runwayStep].name}
+              initial={{ opacity: 0.35, scale: 1.03 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.5, ease: EASE_EDITORIAL }}
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+            />
+            <button
+              type="button"
+              onClick={() => openQuickView(PIECES[runwayStep])}
+              aria-label={`Inspect ${PIECES[runwayStep].name}`}
+              style={{
+                position: 'absolute',
+                top: '44%',
+                left: '52%',
+                width: '34px',
+                height: '34px',
+                borderRadius: '50%',
+                border: '1px solid #EAE6DE',
+                backgroundColor: 'rgba(23, 23, 21, 0.65)',
+                color: '#EAE6DE',
+                display: 'flex',
+                alignItems: 'center',
+                justifyContent: 'center',
+                cursor: 'pointer',
+              }}
+            >
+              +
+            </button>
+          </div>
         </div>
       </section>
 
