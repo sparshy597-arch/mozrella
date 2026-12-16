@@ -9,8 +9,10 @@ interface NavbarProps {
 
 const MENU_LINKS = [
   { label: 'Introduction', href: '#intro' },
+  { label: 'Work', href: '#work' },
   { label: 'Services', href: '#services' },
   { label: 'Case Study', href: '#case-study' },
+  { label: 'Process', href: '#process' },
   { label: 'Pricing', href: '#pricing' },
   { label: 'FAQ', href: '#faq' },
   { label: 'Contact', href: '#contact' },

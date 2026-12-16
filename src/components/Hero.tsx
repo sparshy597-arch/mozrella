@@ -55,9 +55,31 @@ export function Hero({ ready }: HeroProps) {
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ type: 'spring', bounce: 0, duration: 0.45, delay: 0.05 }}
           >
+            <div
+              className="t-micro"
+              style={{
+                color: 'var(--ink-muted)',
+                letterSpacing: '0.06em',
+                textTransform: 'uppercase',
+                marginBottom: '12px',
+              }}
+            >
+              Independent Technology &amp; Growth Agency
+            </div>
             <h1 className="t-hero" style={{ color: 'var(--ink-dark)' }}>
               {BRAND.name}
             </h1>
+            <p
+              className="t-lead"
+              style={{
+                color: 'var(--ink-muted)',
+                marginTop: '18px',
+                maxWidth: '580px',
+              }}
+            >
+              Technology that builds businesses.{' '}
+              <span style={{ color: 'var(--ink-dark)' }}>Growth that moves them forward.</span>
+            </p>
           </motion.div>
 
           <motion.div

@@ -3,12 +3,32 @@ import { Check } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { BrandMark } from './BrandMark';
 
+const SERVICE_OPTIONS = [
+  'Web / App Dev',
+  'Performance Ads',
+  'UI/UX & Brand',
+  'SEO',
+  'AI Automation',
+  'E-Commerce',
+];
+
+const BUDGET_OPTIONS = ['< $3k / ₹2.5L', '$3k–$8k / ₹2.5L–₹6.5L', '$8k+ / ₹6.5L+'];
+
 export function ContactFooter() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [company, setCompany] = useState('');
+  const [selectedServices, setSelectedServices] = useState<string[]>(['Web / App Dev']);
+  const [budget, setBudget] = useState(BUDGET_OPTIONS[1]);
   const [message, setMessage] = useState('');
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
+
+  const toggleService = (service: string) => {
+    setSelectedServices((prev) =>
+      prev.includes(service) ? prev.filter((item) => item !== service) : [...prev, service]
+    );
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
@@ -53,7 +73,10 @@ export function ContactFooter() {
             </div>
             <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px' }}>
               <p className="t-h4" style={{ color: 'var(--ink-light)' }}>
-                Get in touch and let’s create a solution that drives results.
+                Let’s discuss your next move.
+              </p>
+              <p className="t-body" style={{ color: 'var(--ink-muted-dark)', marginTop: '8px' }}>
+                Share your goals and scope—we respond with a tailored roadmap within 24 hours.
               </p>
             </div>
           </div>
@@ -72,19 +95,82 @@ export function ContactFooter() {
             >
               <Check size={20} color="var(--status-lime)" />
               <span className="t-lead" style={{ color: 'var(--ink-light)' }}>
-                Project brief received—our team will reply to {email} within 24 hours.
+                Brief received for {selectedServices.join(', ') || 'your project'} ({budget}) — we’ll
+                reply to {email} within 24 hours.
               </span>
             </div>
           ) : (
-            <form
-              onSubmit={handleSubmit}
-              noValidate
-              style={{ position: 'relative', zIndex: 1 }}
-            >
+            <form onSubmit={handleSubmit} noValidate style={{ position: 'relative', zIndex: 1 }}>
+              {/* Service & Budget Qualification Row */}
               <div
                 className="grid-4"
                 style={{
                   borderTop: '1px solid var(--hairline-dark)',
+                  borderBottom: '1px solid var(--hairline-dark)',
+                  padding: '22px 0',
+                  gap: '20px 0',
+                }}
+              >
+                <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2', paddingRight: '18px' }}>
+                  <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '12px' }}>
+                    Services Needed
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {SERVICE_OPTIONS.map((svc) => {
+                      const active = selectedServices.includes(svc);
+                      return (
+                        <button
+                          key={svc}
+                          type="button"
+                          onClick={() => toggleService(svc)}
+                          className="tactile-btn t-micro"
+                          style={{
+                            padding: '8px 14px',
+                            borderRadius: '999px',
+                            border: '1px solid var(--hairline-dark)',
+                            backgroundColor: active ? '#f6f6f6' : 'transparent',
+                            color: active ? 'var(--ink-dark)' : 'var(--ink-muted-dark)',
+                          }}
+                        >
+                          {svc}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px' }}>
+                  <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '12px' }}>
+                    Estimated Budget
+                  </div>
+                  <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                    {BUDGET_OPTIONS.map((opt) => {
+                      const active = budget === opt;
+                      return (
+                        <button
+                          key={opt}
+                          type="button"
+                          onClick={() => setBudget(opt)}
+                          className="tactile-btn t-micro"
+                          style={{
+                            padding: '8px 14px',
+                            borderRadius: '999px',
+                            border: '1px solid var(--hairline-dark)',
+                            backgroundColor: active ? '#f6f6f6' : 'transparent',
+                            color: active ? 'var(--ink-dark)' : 'var(--ink-muted-dark)',
+                          }}
+                        >
+                          {opt}
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+              </div>
+
+              <div
+                className="grid-4"
+                style={{
                   borderBottom: '1px solid var(--hairline-dark)',
                 }}
               >
@@ -95,7 +181,7 @@ export function ContactFooter() {
                   onChange={(e) => setName(e.target.value)}
                   className="t-body col-span-full-sm"
                   style={{
-                    gridColumn: '1 / span 2',
+                    gridColumn: '1 / span 1',
                     background: 'transparent',
                     border: 'none',
                     borderRight: '1px solid var(--hairline-dark)',
@@ -106,12 +192,28 @@ export function ContactFooter() {
                 />
                 <input
                   type="email"
-                  placeholder="Email*"
+                  placeholder="Business Email*"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
                   className="t-body col-span-full-sm"
                   style={{
-                    gridColumn: '3 / span 2',
+                    gridColumn: '2 / span 2',
+                    background: 'transparent',
+                    border: 'none',
+                    borderRight: '1px solid var(--hairline-dark)',
+                    padding: '22px 18px',
+                    color: 'var(--ink-light)',
+                    outline: 'none',
+                  }}
+                />
+                <input
+                  type="text"
+                  placeholder="Company / Brand"
+                  value={company}
+                  onChange={(e) => setCompany(e.target.value)}
+                  className="t-body col-span-full-sm"
+                  style={{
+                    gridColumn: '4 / span 1',
                     background: 'transparent',
                     border: 'none',
                     padding: '22px 18px',
@@ -124,7 +226,7 @@ export function ContactFooter() {
               <div style={{ borderBottom: '1px solid var(--hairline-dark)' }}>
                 <textarea
                   rows={3}
-                  placeholder="Tell us about your website, app, or ad campaign goals*"
+                  placeholder="Tell us about your website, app, or growth goals*"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
                   className="t-body"
@@ -203,14 +305,17 @@ export function ContactFooter() {
               <span className="t-micro" style={{ color: 'var(--ink-muted)' }}>
                 (Links)
               </span>
-              <a href="#intro" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
-                Introduction
+              <a href="#work" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
+                Work
               </a>
               <a href="#services" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
                 Services
               </a>
-              <a href="#case-study" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
-                Case Study
+              <a href="#process" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
+                Process
+              </a>
+              <a href="#pricing" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
+                Pricing
               </a>
               <a href="#contact" className="t-body" style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}>
                 Contact
