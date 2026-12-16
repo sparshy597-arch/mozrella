@@ -122,7 +122,13 @@ export function LiveDemosSection({ onOpenDemo, onBuildSimilar }: LiveDemosSectio
                   justifyContent: 'space-between',
                   aspectRatio: '16 / 10',
                   backgroundColor: demo.bg,
-                  color: demo.fg,
+                  backgroundImage:
+                    demo.slug === 'atelier-nor'
+                      ? `linear-gradient(180deg, rgba(23,23,21,0.12) 0%, rgba(23,23,21,0.72) 100%), url(${import.meta.env.BASE_URL}demos/fashion/hero-editorial.jpg)`
+                      : undefined,
+                  backgroundSize: 'cover',
+                  backgroundPosition: 'center 22%',
+                  color: demo.slug === 'atelier-nor' ? '#EAE6DE' : demo.fg,
                   padding: '22px',
                   textDecoration: 'none',
                 }}
