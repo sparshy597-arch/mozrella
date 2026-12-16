@@ -1,7 +1,8 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { BrandMark } from './BrandMark';
+import { trackEvent } from '../utils/analytics';
 
 const SERVICE_OPTIONS = [
   'Web / App Dev',
@@ -29,6 +30,14 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
   const [submitting, setSubmitting] = useState(false);
   const [sent, setSent] = useState(false);
   const [error, setError] = useState('');
+  const formStartedRef = useRef(false);
+
+  const markFormStart = () => {
+    if (!formStartedRef.current) {
+      formStartedRef.current = true;
+      trackEvent('form_start', { services: selectedServices.join(',') });
+    }
+  };
 
   useEffect(() => {
     if (preselectedService && SERVICE_OPTIONS.includes(preselectedService)) {
@@ -64,6 +73,10 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
     window.setTimeout(() => {
       setSubmitting(false);
       setSent(true);
+      trackEvent('form_success', {
+        services: selectedServices.join(','),
+        budget,
+      });
     }, 300);
   };
 
@@ -216,6 +229,7 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
                   type="text"
                   placeholder="Name*"
                   value={name}
+                  onFocus={markFormStart}
                   onChange={(e) => setName(e.target.value)}
                   className="t-body col-span-full-sm"
                   style={{

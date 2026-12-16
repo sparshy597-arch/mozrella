@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
 import { ServiceDetail } from '../data/servicesData';
+import { trackEvent } from '../utils/analytics';
 
 interface ServiceDetailViewProps {
   service: ServiceDetail;
@@ -14,6 +16,9 @@ export function ServiceDetailView({
   onOpenCaseStudy,
   onStartProject,
 }: ServiceDetailViewProps) {
+  useEffect(() => {
+    trackEvent('service_page_view', { service_slug: service.slug, service_title: service.title });
+  }, [service.slug, service.title]);
   return (
     <article
       className="grid-shell"
@@ -116,7 +121,10 @@ export function ServiceDetailView({
           >
             <button
               type="button"
-              onClick={() => onStartProject(service.contactChip)}
+              onClick={() => {
+                trackEvent('contact_cta_click', { source: `service_${service.slug}` });
+                onStartProject(service.contactChip);
+              }}
               className="tactile-btn t-micro"
               style={{
                 display: 'inline-flex',
@@ -240,7 +248,10 @@ export function ServiceDetailView({
             </h2>
             <button
               type="button"
-              onClick={() => onStartProject(service.contactChip)}
+              onClick={() => {
+                trackEvent('contact_cta_click', { source: `service_${service.slug}` });
+                onStartProject(service.contactChip);
+              }}
               className="tactile-btn t-micro"
               style={{
                 display: 'inline-flex',

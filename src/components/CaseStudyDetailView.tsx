@@ -1,5 +1,7 @@
+import { useEffect } from 'react';
 import { ArrowLeft, ArrowUpRight, Check } from 'lucide-react';
 import { CaseStudyDetail } from '../data/servicesData';
+import { trackEvent } from '../utils/analytics';
 
 interface CaseStudyDetailViewProps {
   project: CaseStudyDetail;
@@ -12,6 +14,9 @@ export function CaseStudyDetailView({
   onBack,
   onDiscussSimilar,
 }: CaseStudyDetailViewProps) {
+  useEffect(() => {
+    trackEvent('case_study_view', { project_slug: project.slug, project_name: project.name });
+  }, [project.slug, project.name]);
   return (
     <article
       className="grid-shell"
@@ -197,7 +202,10 @@ export function CaseStudyDetailView({
           <div style={{ paddingLeft: '16px', display: 'flex', justifyContent: 'flex-end' }}>
             <button
               type="button"
-              onClick={() => onDiscussSimilar(project.contactChip)}
+              onClick={() => {
+                trackEvent('contact_cta_click', { source: `case_study_${project.slug}` });
+                onDiscussSimilar(project.contactChip);
+              }}
               className="tactile-btn t-micro"
               style={{
                 display: 'inline-flex',
