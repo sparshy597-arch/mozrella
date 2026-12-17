@@ -57,7 +57,7 @@ const TIERS: Tier[] = [
   {
     name: 'Growth',
     badge: 'Most Popular · Growing Startups & SMEs',
-    prices: { IN: 49999, US: 1499, GLOBAL: 999 },
+    prices: { IN: 19999, US: 599, GLOBAL: 399 },
     featured: true,
     cta: 'Choose Growth',
     features: [
@@ -72,7 +72,7 @@ const TIERS: Tier[] = [
   {
     name: 'Starter',
     badge: 'Entry · Solo Founders & Early Teams',
-    prices: { IN: 24999, US: 799, GLOBAL: 499 },
+    prices: { IN: 9999, US: 299, GLOBAL: 199 },
     cta: 'Choose Starter',
     features: [
       { label: '5–8 hrs/mo Website Maintenance & UI Updates', included: true },
@@ -86,7 +86,7 @@ const TIERS: Tier[] = [
   {
     name: 'Performance',
     badge: 'Scale · Funded Startups & E-Commerce',
-    prices: { IN: 89999, US: 2999, GLOBAL: 1999 },
+    prices: { IN: 39999, US: 1199, GLOBAL: 799 },
     cta: 'Choose Performance',
     features: [
       { label: '25–35 hrs/mo Full-Stack Dev, CRO & UI/UX', included: true },
@@ -103,10 +103,10 @@ const ONE_TIME_PROJECTS: {
   name: string;
   range: Record<Region, string>;
 }[] = [
-  { name: 'Business Website', range: { IN: '₹45K – ₹90K', US: '$2,000 – $4,000', GLOBAL: '$900 – $2,000' } },
-  { name: 'E-Commerce Storefront', range: { IN: '₹1L – ₹3L', US: '$4,000 – $10,000', GLOBAL: '$2,000 – $5,000' } },
-  { name: 'Custom Web App / SaaS', range: { IN: '₹2L – ₹6L+', US: '$8,000 – $20,000+', GLOBAL: '$4,000 – $10,000+' } },
-  { name: 'AI Automation Setup', range: { IN: '₹15K – ₹60K', US: '$750 – $3,000', GLOBAL: '$350 – $1,500' } },
+  { name: 'Business Website', range: { IN: '₹15K – ₹35K', US: '$600 – $1,500', GLOBAL: '$350 – $900' } },
+  { name: 'E-Commerce Storefront', range: { IN: '₹30K – ₹75K', US: '$1,200 – $3,000', GLOBAL: '$750 – $1,800' } },
+  { name: 'Custom Web App / SaaS', range: { IN: '₹60K – ₹1.8L', US: '$2,500 – $6,500', GLOBAL: '$1,500 – $4,000' } },
+  { name: 'AI Automation Setup', range: { IN: '₹8K – ₹25K', US: '$350 – $1,200', GLOBAL: '$200 – $700' } },
 ];
 
 function formatPrice(amount: number, region: Region) {
