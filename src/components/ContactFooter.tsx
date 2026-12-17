@@ -234,47 +234,24 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
                   value={name}
                   onFocus={markFormStart}
                   onChange={(e) => setName(e.target.value)}
-                  className="t-body col-span-full-sm"
-                  style={{
-                    gridColumn: '1 / span 1',
-                    background: 'transparent',
-                    border: 'none',
-                    borderRight: '1px solid var(--hairline-dark)',
-                    padding: '22px 18px',
-                    color: 'var(--ink-light)',
-                    outline: 'none',
-                  }}
+                  className="contact-field contact-cell col-span-full-sm"
+                  style={{ gridColumn: '1 / span 1' }}
                 />
                 <input
                   type="email"
                   placeholder="Business Email*"
                   value={email}
                   onChange={(e) => setEmail(e.target.value)}
-                  className="t-body col-span-full-sm"
-                  style={{
-                    gridColumn: '2 / span 2',
-                    background: 'transparent',
-                    border: 'none',
-                    borderRight: '1px solid var(--hairline-dark)',
-                    padding: '22px 18px',
-                    color: 'var(--ink-light)',
-                    outline: 'none',
-                  }}
+                  className="contact-field contact-cell col-span-full-sm"
+                  style={{ gridColumn: '2 / span 2' }}
                 />
                 <input
                   type="text"
                   placeholder="Company / Brand"
                   value={company}
                   onChange={(e) => setCompany(e.target.value)}
-                  className="t-body col-span-full-sm"
-                  style={{
-                    gridColumn: '4 / span 1',
-                    background: 'transparent',
-                    border: 'none',
-                    padding: '22px 18px',
-                    color: 'var(--ink-light)',
-                    outline: 'none',
-                  }}
+                  className="contact-field contact-cell col-span-full-sm"
+                  style={{ gridColumn: '4 / span 1', borderRight: 'none' }}
                 />
               </div>
 
@@ -284,16 +261,8 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
                   placeholder="Tell us about your website, app, or growth goals*"
                   value={message}
                   onChange={(e) => setMessage(e.target.value)}
-                  className="t-body"
-                  style={{
-                    width: '100%',
-                    background: 'transparent',
-                    border: 'none',
-                    padding: '22px 18px',
-                    color: 'var(--ink-light)',
-                    outline: 'none',
-                    resize: 'vertical',
-                  }}
+                  className="contact-field"
+                  style={{ resize: 'vertical' }}
                 />
               </div>
 

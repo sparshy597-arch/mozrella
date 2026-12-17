@@ -37,6 +37,51 @@ body {
   overflow-x: hidden;
 }
 
+input,
+textarea,
+button,
+select {
+  font-family: inherit;
+  font-feature-settings: inherit;
+  letter-spacing: inherit;
+}
+
+.contact-field {
+  width: 100%;
+  background: transparent;
+  border: none;
+  padding: 20px 16px;
+  color: var(--ink-light);
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: 1.45;
+  outline: none;
+  transition: background-color 180ms ease;
+}
+
+.contact-field::placeholder {
+  color: rgba(243, 243, 245, 0.42);
+  font-weight: 400;
+}
+
+.contact-field:focus {
+  background-color: rgba(255, 255, 255, 0.04);
+}
+
+.contact-cell {
+  border-right: 1px solid var(--hairline-dark);
+}
+
+@media (max-width: 809px) {
+  .contact-cell {
+    border-right: none !important;
+    border-bottom: 1px solid var(--hairline-dark);
+  }
+  .contact-cell:last-child {
+    border-bottom: none;
+  }
+}
+
 /* 4-column persistent architectural hairline grid */
 .grid-shell {
   position: relative;
