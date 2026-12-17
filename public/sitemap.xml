@@ -1,67 +1,67 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://sparshh.xyz/mozrella/</loc>
+    <loc>https://mozrella.com/</loc>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/services/web-development/</loc>
+    <loc>https://mozrella.com/services/web-development/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/services/performance-marketing/</loc>
+    <loc>https://mozrella.com/services/performance-marketing/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/services/ui-ux-branding/</loc>
+    <loc>https://mozrella.com/services/ui-ux-branding/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/services/seo/</loc>
+    <loc>https://mozrella.com/services/seo/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/services/ai-automation/</loc>
+    <loc>https://mozrella.com/services/ai-automation/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/services/ecommerce/</loc>
+    <loc>https://mozrella.com/services/ecommerce/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/work/velora-commerce/</loc>
+    <loc>https://mozrella.com/work/velora-commerce/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/work/nexis-health/</loc>
+    <loc>https://mozrella.com/work/nexis-health/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/work/pulse-ai-ops/</loc>
+    <loc>https://mozrella.com/work/pulse-ai-ops/</loc>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/privacy-policy/</loc>
+    <loc>https://mozrella.com/privacy-policy/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/terms/</loc>
+    <loc>https://mozrella.com/terms/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://sparshh.xyz/mozrella/refund-policy/</loc>
+    <loc>https://mozrella.com/refund-policy/</loc>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>

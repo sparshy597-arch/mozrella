@@ -3,7 +3,7 @@ import path from 'node:path';
 
 const DIST_DIR = path.resolve('dist');
 const BASE_HTML_PATH = path.join(DIST_DIR, 'index.html');
-const BASE_URL = 'https://sparshh.xyz/mozrella';
+const BASE_URL = 'https://mozrella.com';
 
 const ROUTES = [
   {

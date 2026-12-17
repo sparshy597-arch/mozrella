@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const DIST_DIR = path.resolve('dist');
-const BASE_URL = 'https://sparshh.xyz/mozrella';
+const BASE_URL = 'https://mozrella.com';
 
 const EXPECTED_URLS = [
   `${BASE_URL}/`,
