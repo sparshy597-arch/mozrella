@@ -220,6 +220,9 @@ export function Hero({ ready }: HeroProps) {
             <motion.img
               src={`${import.meta.env.BASE_URL}hero-logo.jpg`}
               alt="MOZRELLA liquid-glass wave emblem"
+              width={1920}
+              height={1080}
+              fetchPriority="high"
               style={{
                 width: '100%',
                 height: '100%',

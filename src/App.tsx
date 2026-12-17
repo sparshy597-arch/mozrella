@@ -1,22 +1,48 @@
-import { useEffect, useState } from 'react';
+import { lazy, Suspense, useEffect, useState } from 'react';
 import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
 import Lenis from 'lenis';
 import { IntroOverlay } from './components/IntroOverlay';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
-import { IntroductionSection } from './components/IntroductionSection';
-import { SelectedWorkSection } from './components/SelectedWorkSection';
-import { ServicesSection } from './components/ServicesSection';
-import { CaseStudySection } from './components/CaseStudySection';
-import { TrustDecisionSection } from './components/TrustDecisionSection';
-import { ProcessSection } from './components/ProcessSection';
-import { PricingSection } from './components/PricingSection';
-import { FaqSection } from './components/FaqSection';
-import { ContactFooter } from './components/ContactFooter';
-import { ServiceDetailView } from './components/ServiceDetailView';
-import { CaseStudyDetailView } from './components/CaseStudyDetailView';
-import { LegalDocKind, LegalPageView } from './components/LegalPageView';
 import { SERVICE_DETAILS, CASE_STUDY_DETAILS } from './data/servicesData';
+import type { LegalDocKind } from './components/LegalPageView';
+
+const IntroductionSection = lazy(() =>
+  import('./components/IntroductionSection').then((m) => ({ default: m.IntroductionSection }))
+);
+const SelectedWorkSection = lazy(() =>
+  import('./components/SelectedWorkSection').then((m) => ({ default: m.SelectedWorkSection }))
+);
+const ServicesSection = lazy(() =>
+  import('./components/ServicesSection').then((m) => ({ default: m.ServicesSection }))
+);
+const CaseStudySection = lazy(() =>
+  import('./components/CaseStudySection').then((m) => ({ default: m.CaseStudySection }))
+);
+const TrustDecisionSection = lazy(() =>
+  import('./components/TrustDecisionSection').then((m) => ({ default: m.TrustDecisionSection }))
+);
+const ProcessSection = lazy(() =>
+  import('./components/ProcessSection').then((m) => ({ default: m.ProcessSection }))
+);
+const PricingSection = lazy(() =>
+  import('./components/PricingSection').then((m) => ({ default: m.PricingSection }))
+);
+const FaqSection = lazy(() =>
+  import('./components/FaqSection').then((m) => ({ default: m.FaqSection }))
+);
+const ContactFooter = lazy(() =>
+  import('./components/ContactFooter').then((m) => ({ default: m.ContactFooter }))
+);
+const ServiceDetailView = lazy(() =>
+  import('./components/ServiceDetailView').then((m) => ({ default: m.ServiceDetailView }))
+);
+const CaseStudyDetailView = lazy(() =>
+  import('./components/CaseStudyDetailView').then((m) => ({ default: m.CaseStudyDetailView }))
+);
+const LegalPageView = lazy(() =>
+  import('./components/LegalPageView').then((m) => ({ default: m.LegalPageView }))
+);
 
 type RouteState =
   | { kind: 'home' }
@@ -193,40 +219,42 @@ export function App() {
       <Navbar visible={!showIntro} />
 
       <main>
-        {activeService ? (
-          <ServiceDetailView
-            service={activeService}
-            onBack={navigateHome}
-            onOpenCaseStudy={openCaseStudy}
-            onStartProject={handleStartProject}
-          />
-        ) : activeProject ? (
-          <CaseStudyDetailView
-            project={activeProject}
-            onBack={navigateHome}
-            onDiscussSimilar={handleStartProject}
-          />
-        ) : activeLegal ? (
-          <LegalPageView kind={activeLegal} onBack={navigateHome} />
-        ) : (
-          <>
-            <Hero ready={!showIntro} />
-            {!showIntro && (
-              <>
-                <IntroductionSection />
-                <SelectedWorkSection onOpenCaseStudy={openCaseStudy} />
-                <ServicesSection onOpenService={openService} />
-                <CaseStudySection />
-                <TrustDecisionSection />
-                <ProcessSection />
-                <PricingSection />
-                <FaqSection />
-              </>
-            )}
-          </>
-        )}
+        <Suspense fallback={null}>
+          {activeService ? (
+            <ServiceDetailView
+              service={activeService}
+              onBack={navigateHome}
+              onOpenCaseStudy={openCaseStudy}
+              onStartProject={handleStartProject}
+            />
+          ) : activeProject ? (
+            <CaseStudyDetailView
+              project={activeProject}
+              onBack={navigateHome}
+              onDiscussSimilar={handleStartProject}
+            />
+          ) : activeLegal ? (
+            <LegalPageView kind={activeLegal} onBack={navigateHome} />
+          ) : (
+            <>
+              <Hero ready={!showIntro} />
+              {!showIntro && (
+                <>
+                  <IntroductionSection />
+                  <SelectedWorkSection onOpenCaseStudy={openCaseStudy} />
+                  <ServicesSection onOpenService={openService} />
+                  <CaseStudySection />
+                  <TrustDecisionSection />
+                  <ProcessSection />
+                  <PricingSection />
+                  <FaqSection />
+                </>
+              )}
+            </>
+          )}
 
-        <ContactFooter preselectedService={preselectedService} onOpenLegal={openLegal} />
+          <ContactFooter preselectedService={preselectedService} onOpenLegal={openLegal} />
+        </Suspense>
       </main>
     </>
   );
