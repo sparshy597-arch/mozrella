@@ -43,14 +43,12 @@ export function IntroductionSection() {
           className="grid-4"
           style={{ position: 'relative', zIndex: 1, paddingBottom: '72px', gap: '32px 0', alignItems: 'start' }}
         >
-          {/* Sticky Left Statement */}
+          {/* Sticky Left Statement (desktop only) */}
           <div
-            className="col-span-full-sm"
+            className="col-span-full-sm sticky-desktop"
             style={{
               gridColumn: '1 / span 2',
-              paddingRight: '28px',
-              position: 'sticky',
-              top: '96px',
+              paddingRight: '16px',
             }}
           >
             <span className="t-micro" style={{ color: 'var(--ink-muted)', display: 'block', marginBottom: '14px' }}>
@@ -66,7 +64,8 @@ export function IntroductionSection() {
             className="col-span-full-sm"
             style={{
               gridColumn: '3 / span 2',
-              paddingLeft: '16px',
+              paddingLeft: '8px',
+              paddingRight: '8px',
               display: 'flex',
               flexDirection: 'column',
               gap: '32px',

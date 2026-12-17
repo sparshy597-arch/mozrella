@@ -53,9 +53,18 @@ export function Navbar({ visible }: NavbarProps) {
         pointerEvents: visible ? 'auto' : 'none',
       }}
     >
-      <div className="grid-inner grid-4" style={{ width: '100%', alignItems: 'center' }}>
-        {/* Col 1-2: Brand */}
-        <div style={{ gridColumn: 'span 2', display: 'flex', alignItems: 'center' }}>
+      <div
+        className="grid-inner"
+        style={{
+          width: '100%',
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'space-between',
+          gap: '16px',
+        }}
+      >
+        {/* Brand */}
+        <div style={{ display: 'flex', alignItems: 'center' }}>
           <a
             href="#top"
             style={{
@@ -74,7 +83,7 @@ export function Navbar({ visible }: NavbarProps) {
           </a>
         </div>
 
-        {/* Col 3: Status + Start Project */}
+        {/* Status + Start Project (hidden on mobile) */}
         <div className="col-hide-sm" style={{ display: 'flex', flexDirection: 'column', gap: '2px' }}>
           <div
             className="t-micro"
@@ -110,7 +119,7 @@ export function Navbar({ visible }: NavbarProps) {
           </a>
         </div>
 
-        {/* Col 4: Minimal 2-line hamburger toggle */}
+        {/* Minimal 2-line hamburger toggle */}
         <div style={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center' }}>
           <button
             type="button"
