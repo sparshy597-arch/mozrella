@@ -155,18 +155,12 @@ export function NotFoundView({ onBack, onStartProject }: NotFoundViewProps) {
             404
           </div>
 
-          {/* Exact 3D Fluffy Blue Character with Articulated Head-Scratching Action */}
-          <motion.div
-            animate={{
-              y: [0, -4, 0],
-              rotate: [-0.8, 1.4, -0.8],
-            }}
-            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
+          {/* Exact 3D Fluffy Blue Character — Planted Feet + Slow Confused Head-Scratch */}
+          <div
             style={{
               position: 'relative',
               zIndex: 2,
               width: 'clamp(210px, 26vw, 275px)',
-              transformOrigin: 'bottom center',
               filter: 'drop-shadow(0 14px 24px rgba(25, 58, 92, 0.22))',
             }}
           >
@@ -190,12 +184,12 @@ export function NotFoundView({ onBack, onStartProject }: NotFoundViewProps) {
               width={611}
               height={680}
               animate={{
-                rotate: [0, -7.5, 2.5, -6.5, 0],
-                y: [0, -4, 1.5, -3, 0],
-                x: [0, -2, 1, -1.5, 0],
+                rotate: [0, -4.5, 1, -3.5, 0],
+                y: [0, -2.5, 0.5, -2, 0],
+                x: [0, -1, 0.5, -1, 0],
               }}
               transition={{
-                duration: 1.8,
+                duration: 3.4,
                 repeat: Infinity,
                 ease: 'easeInOut',
               }}
@@ -205,12 +199,12 @@ export function NotFoundView({ onBack, onStartProject }: NotFoundViewProps) {
                 width: '100%',
                 height: 'auto',
                 display: 'block',
-                transformOrigin: '80% 42%',
+                transformOrigin: '84% 40%',
                 userSelect: 'none',
                 pointerEvents: 'none',
               }}
             />
-          </motion.div>
+          </div>
         </div>
 
         {/* Copy & Back to Home Button */}
