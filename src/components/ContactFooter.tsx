@@ -52,7 +52,7 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
     );
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (submitting || sent) return;
     if (honeypot) return; // Spam bot caught
@@ -63,22 +63,49 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
     setError('');
     setSubmitting(true);
 
-    const subject = encodeURIComponent(
-      `New MOZRELLA Inquiry: ${selectedServices.join(', ')} (${budget})`
-    );
-    const body = encodeURIComponent(
-      `Name: ${name}\nEmail: ${email}\nCompany: ${company || 'N/A'}\nServices: ${selectedServices.join(', ')}\nBudget: ${budget}\n\nProject Details:\n${message}`
-    );
+    try {
+      const res = await fetch(`https://formsubmit.co/ajax/${BRAND.email}`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          company: company.trim() || 'Not provided',
+          services: selectedServices.join(', ') || 'General Inquiry',
+          budget,
+          message: message.trim(),
+          _subject: `New MOZRELLA® Lead: ${name.trim()} (${budget})`,
+          _template: 'table',
+          _captcha: 'false',
+          _honey: honeypot,
+        }),
+      });
 
-    window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
-    window.setTimeout(() => {
-      setSubmitting(false);
+      const data = (await res.json().catch(() => ({}))) as {
+        success?: string | boolean;
+        message?: string;
+      };
+
+      const isOk = res.ok && (data.success === true || data.success === 'true');
+      if (!isOk) {
+        throw new Error(data.message || 'Could not deliver inquiry right now. Please try again.');
+      }
+
       setSent(true);
       trackEvent('form_success', {
         services: selectedServices.join(','),
         budget,
       });
-    }, 300);
+    } catch (err) {
+      const msg = err instanceof Error ? err.message : 'Network error—please retry or message on WhatsApp.';
+      setError(msg);
+      trackEvent('form_error', { reason: msg });
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
@@ -287,7 +314,7 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
                     opacity: submitting ? 0.7 : 1,
                   }}
                 >
-                  {submitting ? 'Preparing Brief...' : 'Start Your Project'}
+                  {submitting ? 'Sending Brief...' : 'Start Your Project'}
                 </button>
 
                 <a

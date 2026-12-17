@@ -10,7 +10,8 @@ export type MozrellaEvent =
   | 'case_study_view'
   | 'contact_cta_click'
   | 'form_start'
-  | 'form_success';
+  | 'form_success'
+  | 'form_error';
 
 export function trackEvent(event: MozrellaEvent, params: Record<string, unknown> = {}) {
   if (typeof window === 'undefined') return;
