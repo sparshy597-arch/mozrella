@@ -354,7 +354,11 @@ const enrichedHomeHtml = baseHtml
   .replace('</head>', `  ${homeFaqLd}\n  </head>`)
   .replace('<div id="root"></div>', `<div id="root">${homeStaticHtml}</div>`);
 
+const notFoundHtml = baseHtml
+  .replace(/<title>[\s\S]*?<\/title>/, '<title>404 — Page Not Found | MOZRELLA®</title>')
+  .replace(/<meta name="robots" content=".*?" \/>/, '<meta name="robots" content="noindex, nofollow" />');
+
 fs.writeFileSync(BASE_HTML_PATH, enrichedHomeHtml, 'utf8');
-fs.writeFileSync(path.join(DIST_DIR, '404.html'), enrichedHomeHtml, 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, '404.html'), notFoundHtml, 'utf8');
 
 console.log(`Prerendered ${ROUTES.length} static SEO routes, enriched homepage, and 404.html into dist/.`);

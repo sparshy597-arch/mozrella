@@ -47,13 +47,17 @@ const LegalPageView = lazy(() =>
 const GeoLandingView = lazy(() =>
   import('./components/GeoLandingView').then((m) => ({ default: m.GeoLandingView }))
 );
+const NotFoundView = lazy(() =>
+  import('./components/NotFoundView').then((m) => ({ default: m.NotFoundView }))
+);
 
 type RouteState =
   | { kind: 'home' }
   | { kind: 'service'; slug: string }
   | { kind: 'work'; slug: string }
   | { kind: 'legal'; doc: LegalDocKind }
-  | { kind: 'geo'; path: string };
+  | { kind: 'geo'; path: string }
+  | { kind: 'not-found' };
 
 function parsePath(): RouteState {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -63,11 +67,20 @@ function parsePath(): RouteState {
   }
   const clean = pathname.replace(/^\/+|\/+$/g, '');
 
+  if (clean === '') {
+    return { kind: 'home' };
+  }
   if (clean.startsWith('services/')) {
-    return { kind: 'service', slug: clean.replace('services/', '') };
+    const slug = clean.replace('services/', '');
+    return SERVICE_DETAILS.some((s) => s.slug === slug)
+      ? { kind: 'service', slug }
+      : { kind: 'not-found' };
   }
   if (clean.startsWith('work/')) {
-    return { kind: 'work', slug: clean.replace('work/', '') };
+    const slug = clean.replace('work/', '');
+    return CASE_STUDY_DETAILS.some((p) => p.slug === slug)
+      ? { kind: 'work', slug }
+      : { kind: 'not-found' };
   }
   if (clean === 'privacy-policy' || clean === 'terms' || clean === 'refund-policy') {
     return { kind: 'legal', doc: clean };
@@ -75,7 +88,7 @@ function parsePath(): RouteState {
   if (GEO_PAGES.some((g) => g.path === clean)) {
     return { kind: 'geo', path: clean };
   }
-  return { kind: 'home' };
+  return { kind: 'not-found' };
 }
 
 export function App() {
@@ -164,10 +177,12 @@ export function App() {
       document.title = 'Refund & Cancellation Policy | MOZRELLA®';
     } else if (activeGeo) {
       document.title = activeGeo.seoTitle;
+    } else if (route.kind === 'not-found') {
+      document.title = '404 — Page Not Found | MOZRELLA®';
     } else {
       document.title = 'MOZRELLA® | Web Development & Digital Growth Agency';
     }
-  }, [activeService, activeProject, activeLegal, activeGeo]);
+  }, [activeService, activeProject, activeLegal, activeGeo, route.kind]);
 
   const navigateHome = () => {
     window.history.pushState({}, '', import.meta.env.BASE_URL);
@@ -233,7 +248,7 @@ export function App() {
         />
       )}
 
-      <Navbar visible={!showIntro} />
+      {route.kind !== 'not-found' && <Navbar visible={!showIntro} />}
 
       <main>
         <Suspense fallback={null}>
@@ -260,6 +275,8 @@ export function App() {
               onOpenGeo={openGeo}
               onStartProject={handleStartProject}
             />
+          ) : route.kind === 'not-found' ? (
+            <NotFoundView onBack={navigateHome} />
           ) : (
             <>
               <Hero ready={!showIntro} />
@@ -278,11 +295,13 @@ export function App() {
             </>
           )}
 
-          <ContactFooter
-            preselectedService={preselectedService}
-            onOpenLegal={openLegal}
-            onOpenGeo={openGeo}
-          />
+          {route.kind !== 'not-found' && (
+            <ContactFooter
+              preselectedService={preselectedService}
+              onOpenLegal={openLegal}
+              onOpenGeo={openGeo}
+            />
+          )}
         </Suspense>
       </main>
     </>
