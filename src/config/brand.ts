@@ -5,6 +5,7 @@ export const BRAND = {
   email: 'ns@mozrella.com',
   phone: '+91 9696101009',
   whatsappUrl: 'https://wa.me/919696101009',
+  web3formsKey: '', // Paste your free key from https://web3forms.com/#start for silent background email delivery
   heroStats: [
     { value: '2026', label: 'established since' },
     { value: '50+', label: 'brands & products launched' },

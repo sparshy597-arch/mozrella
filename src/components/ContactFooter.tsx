@@ -66,34 +66,42 @@ export function ContactFooter({ preselectedService, onOpenLegal }: ContactFooter
     setSubmitting(true);
 
     try {
-      const res = await fetch(`https://formsubmit.co/ajax/${BRAND.email}`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Accept: 'application/json',
-        },
-        body: JSON.stringify({
-          name: name.trim(),
-          email: email.trim(),
-          company: company.trim() || 'Not provided',
-          services: selectedServices.join(', ') || 'General Inquiry',
-          budget,
-          message: message.trim(),
-          _subject: `New MOZRELLA® Lead: ${name.trim()} (${budget})`,
-          _template: 'table',
-          _captcha: 'false',
-          _honey: honeypot,
-        }),
-      });
+      if (BRAND.web3formsKey) {
+        const res = await fetch('https://api.web3forms.com/submit', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            access_key: BRAND.web3formsKey,
+            subject: `New MOZRELLA® Lead: ${name.trim()} (${budget})`,
+            from_name: name.trim(),
+            name: name.trim(),
+            email: email.trim(),
+            company: company.trim() || 'Not provided',
+            services: selectedServices.join(', ') || 'General Inquiry',
+            budget,
+            message: message.trim(),
+          }),
+        });
 
-      const data = (await res.json().catch(() => ({}))) as {
-        success?: string | boolean;
-        message?: string;
-      };
+        const data = (await res.json().catch(() => ({}))) as {
+          success?: boolean;
+          message?: string;
+        };
 
-      const isOk = res.ok && (data.success === true || data.success === 'true');
-      if (!isOk) {
-        throw new Error(data.message || 'Could not deliver inquiry right now. Please try again.');
+        if (!res.ok || !data.success) {
+          throw new Error(data.message || 'Could not deliver inquiry right now. Please try again.');
+        }
+      } else {
+        const subject = encodeURIComponent(
+          `New MOZRELLA® Lead: ${name.trim()} (${budget})`
+        );
+        const body = encodeURIComponent(
+          `Name: ${name.trim()}\nEmail: ${email.trim()}\nCompany: ${company.trim() || 'Not provided'}\nServices: ${selectedServices.join(', ') || 'General Inquiry'}\nBudget: ${budget}\n\nProject Details:\n${message.trim()}`
+        );
+        window.location.href = `mailto:${BRAND.email}?subject=${subject}&body=${body}`;
       }
 
       setSent(true);
