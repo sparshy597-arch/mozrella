@@ -75,6 +75,24 @@ const ROUTES = [
       'Concept Architecture: Integrated paid media and AI lead qualification workflow delivering 3.8x ROAS and sub-30s response time.',
     schemaType: 'WebPage',
   },
+  {
+    path: 'privacy-policy',
+    title: 'Privacy Policy | MOZRELLA®',
+    description: 'How MOZRELLA® collects, uses, and protects inquiry data under DPDP Act & global privacy standards.',
+    schemaType: 'WebPage',
+  },
+  {
+    path: 'terms',
+    title: 'Terms of Service | MOZRELLA®',
+    description: 'Terms governing web development, marketing retainers, IP ownership, and third-party ad spend at MOZRELLA®.',
+    schemaType: 'WebPage',
+  },
+  {
+    path: 'refund-policy',
+    title: 'Refund & Cancellation Policy | MOZRELLA®',
+    description: 'Clear milestone billing, monthly retainer cancellation, and refund terms for MOZRELLA® clients.',
+    schemaType: 'WebPage',
+  },
 ];
 
 function escapeAttr(str) {

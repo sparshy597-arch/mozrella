@@ -15,6 +15,9 @@ const EXPECTED_URLS = [
   `${BASE_URL}/work/velora-commerce/`,
   `${BASE_URL}/work/nexis-health/`,
   `${BASE_URL}/work/pulse-ai-ops/`,
+  `${BASE_URL}/privacy-policy/`,
+  `${BASE_URL}/terms/`,
+  `${BASE_URL}/refund-policy/`,
 ];
 
 const seenTitles = new Set();

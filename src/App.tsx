@@ -15,12 +15,14 @@ import { FaqSection } from './components/FaqSection';
 import { ContactFooter } from './components/ContactFooter';
 import { ServiceDetailView } from './components/ServiceDetailView';
 import { CaseStudyDetailView } from './components/CaseStudyDetailView';
+import { LegalDocKind, LegalPageView } from './components/LegalPageView';
 import { SERVICE_DETAILS, CASE_STUDY_DETAILS } from './data/servicesData';
 
 type RouteState =
   | { kind: 'home' }
   | { kind: 'service'; slug: string }
-  | { kind: 'work'; slug: string };
+  | { kind: 'work'; slug: string }
+  | { kind: 'legal'; doc: LegalDocKind };
 
 function parsePath(): RouteState {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -35,6 +37,9 @@ function parsePath(): RouteState {
   }
   if (clean.startsWith('work/')) {
     return { kind: 'work', slug: clean.replace('work/', '') };
+  }
+  if (clean === 'privacy-policy' || clean === 'terms' || clean === 'refund-policy') {
+    return { kind: 'legal', doc: clean };
   }
   return { kind: 'home' };
 }
@@ -109,16 +114,23 @@ export function App() {
     route.kind === 'service' ? SERVICE_DETAILS.find((s) => s.slug === route.slug) : undefined;
   const activeProject =
     route.kind === 'work' ? CASE_STUDY_DETAILS.find((p) => p.slug === route.slug) : undefined;
+  const activeLegal = route.kind === 'legal' ? route.doc : undefined;
 
   useEffect(() => {
     if (activeService) {
       document.title = activeService.seoTitle;
     } else if (activeProject) {
       document.title = `${activeProject.name} Case Study | MOZRELLA®`;
+    } else if (activeLegal === 'privacy-policy') {
+      document.title = 'Privacy Policy | MOZRELLA®';
+    } else if (activeLegal === 'terms') {
+      document.title = 'Terms of Service | MOZRELLA®';
+    } else if (activeLegal === 'refund-policy') {
+      document.title = 'Refund & Cancellation Policy | MOZRELLA®';
     } else {
       document.title = 'MOZRELLA® | Web Development & Digital Growth Agency';
     }
-  }, [activeService, activeProject]);
+  }, [activeService, activeProject, activeLegal]);
 
   const navigateHome = () => {
     window.history.pushState({}, '', import.meta.env.BASE_URL);
@@ -135,6 +147,12 @@ export function App() {
   const openCaseStudy = (slug: string) => {
     window.history.pushState({}, '', `${import.meta.env.BASE_URL}work/${slug}/`);
     setRoute({ kind: 'work', slug });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const openLegal = (doc: LegalDocKind) => {
+    window.history.pushState({}, '', `${import.meta.env.BASE_URL}${doc}/`);
+    setRoute({ kind: 'legal', doc });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
@@ -188,6 +206,8 @@ export function App() {
             onBack={navigateHome}
             onDiscussSimilar={handleStartProject}
           />
+        ) : activeLegal ? (
+          <LegalPageView kind={activeLegal} onBack={navigateHome} />
         ) : (
           <>
             <Hero ready={!showIntro} />
@@ -206,7 +226,7 @@ export function App() {
           </>
         )}
 
-        <ContactFooter preselectedService={preselectedService} />
+        <ContactFooter preselectedService={preselectedService} onOpenLegal={openLegal} />
       </main>
     </>
   );

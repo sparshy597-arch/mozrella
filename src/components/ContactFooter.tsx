@@ -4,6 +4,7 @@ import { BRAND } from '../config/brand';
 import { BrandMark } from './BrandMark';
 import { trackEvent } from '../utils/analytics';
 import { MaskedReveal } from './MaskedReveal';
+import { LegalDocKind } from './LegalPageView';
 
 const SERVICE_OPTIONS = [
   'Web / App Dev',
@@ -14,13 +15,14 @@ const SERVICE_OPTIONS = [
   'E-Commerce',
 ];
 
-const BUDGET_OPTIONS = ['< $3k / ₹2.5L', '$3k–$8k / ₹2.5L–₹6.5L', '$8k+ / ₹6.5L+'];
+const BUDGET_OPTIONS = ['< ₹15K / $300', '₹15K–₹40K / $300–$1k', '₹40K+ / $1k+'];
 
 interface ContactFooterProps {
   preselectedService?: string | null;
+  onOpenLegal?: (kind: LegalDocKind) => void;
 }
 
-export function ContactFooter({ preselectedService }: ContactFooterProps) {
+export function ContactFooter({ preselectedService, onOpenLegal }: ContactFooterProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -440,7 +442,44 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
             className="t-micro"
           >
             <span>© {BRAND.year} {BRAND.legalName} Digital Agency.</span>
-            <span>All rights reserved.</span>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '18px' }}>
+              <a
+                href={`${import.meta.env.BASE_URL}privacy-policy/`}
+                onClick={(e) => {
+                  if (onOpenLegal) {
+                    e.preventDefault();
+                    onOpenLegal('privacy-policy');
+                  }
+                }}
+                style={{ color: 'var(--ink-dark)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                Privacy Policy
+              </a>
+              <a
+                href={`${import.meta.env.BASE_URL}terms/`}
+                onClick={(e) => {
+                  if (onOpenLegal) {
+                    e.preventDefault();
+                    onOpenLegal('terms');
+                  }
+                }}
+                style={{ color: 'var(--ink-dark)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                Terms of Service
+              </a>
+              <a
+                href={`${import.meta.env.BASE_URL}refund-policy/`}
+                onClick={(e) => {
+                  if (onOpenLegal) {
+                    e.preventDefault();
+                    onOpenLegal('refund-policy');
+                  }
+                }}
+                style={{ color: 'var(--ink-dark)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              >
+                Refund Policy
+              </a>
+            </div>
           </div>
         </div>
       </footer>

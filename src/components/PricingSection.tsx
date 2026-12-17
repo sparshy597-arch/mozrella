@@ -57,7 +57,7 @@ const TIERS: Tier[] = [
   {
     name: 'Growth',
     badge: 'Most Popular · Growing Startups & SMEs',
-    prices: { IN: 19999, US: 599, GLOBAL: 399 },
+    prices: { IN: 9999, US: 599, GLOBAL: 399 },
     featured: true,
     cta: 'Choose Growth',
     features: [
@@ -72,7 +72,7 @@ const TIERS: Tier[] = [
   {
     name: 'Starter',
     badge: 'Entry · Solo Founders & Early Teams',
-    prices: { IN: 9999, US: 299, GLOBAL: 199 },
+    prices: { IN: 4999, US: 299, GLOBAL: 199 },
     cta: 'Choose Starter',
     features: [
       { label: '5–8 hrs/mo Website Maintenance & UI Updates', included: true },
@@ -86,7 +86,7 @@ const TIERS: Tier[] = [
   {
     name: 'Performance',
     badge: 'Scale · Funded Startups & E-Commerce',
-    prices: { IN: 39999, US: 1199, GLOBAL: 799 },
+    prices: { IN: 19999, US: 1199, GLOBAL: 799 },
     cta: 'Choose Performance',
     features: [
       { label: '25–35 hrs/mo Full-Stack Dev, CRO & UI/UX', included: true },
@@ -103,10 +103,10 @@ const ONE_TIME_PROJECTS: {
   name: string;
   range: Record<Region, string>;
 }[] = [
-  { name: 'Business Website', range: { IN: '₹15K – ₹35K', US: '$600 – $1,500', GLOBAL: '$350 – $900' } },
-  { name: 'E-Commerce Storefront', range: { IN: '₹30K – ₹75K', US: '$1,200 – $3,000', GLOBAL: '$750 – $1,800' } },
-  { name: 'Custom Web App / SaaS', range: { IN: '₹60K – ₹1.8L', US: '$2,500 – $6,500', GLOBAL: '$1,500 – $4,000' } },
-  { name: 'AI Automation Setup', range: { IN: '₹8K – ₹25K', US: '$350 – $1,200', GLOBAL: '$200 – $700' } },
+  { name: 'Business Website', range: { IN: '₹8K – ₹18K', US: '$600 – $1,500', GLOBAL: '$350 – $900' } },
+  { name: 'E-Commerce Storefront', range: { IN: '₹15K – ₹35K', US: '$1,200 – $3,000', GLOBAL: '$750 – $1,800' } },
+  { name: 'Custom Web App / SaaS', range: { IN: '₹30K – ₹85K', US: '$2,500 – $6,500', GLOBAL: '$1,500 – $4,000' } },
+  { name: 'AI Automation Setup', range: { IN: '₹5K – ₹15K', US: '$350 – $1,200', GLOBAL: '$200 – $700' } },
 ];
 
 function formatPrice(amount: number, region: Region) {
