@@ -12,6 +12,14 @@ const EXPECTED_URLS = [
   `${BASE_URL}/services/seo/`,
   `${BASE_URL}/services/ai-automation/`,
   `${BASE_URL}/services/ecommerce/`,
+  `${BASE_URL}/in/web-development/`,
+  `${BASE_URL}/us/web-development/`,
+  `${BASE_URL}/uk/web-development/`,
+  `${BASE_URL}/ae/web-development/`,
+  `${BASE_URL}/in/locations/lucknow/`,
+  `${BASE_URL}/in/locations/delhi/`,
+  `${BASE_URL}/in/locations/mumbai/`,
+  `${BASE_URL}/in/locations/bengaluru/`,
   `${BASE_URL}/work/velora-commerce/`,
   `${BASE_URL}/work/nexis-health/`,
   `${BASE_URL}/work/pulse-ai-ops/`,
@@ -94,6 +102,14 @@ if (!fs.existsSync(path.join(DIST_DIR, 'robots.txt'))) {
 
 if (!fs.existsSync(path.join(DIST_DIR, 'og-image.png'))) {
   errors.push('Missing dist/og-image.png');
+}
+
+if (!fs.existsSync(path.join(DIST_DIR, 'llms.txt'))) {
+  errors.push('Missing dist/llms.txt');
+}
+
+if (!fs.existsSync(path.join(DIST_DIR, 'llms-full.txt'))) {
+  errors.push('Missing dist/llms-full.txt');
 }
 
 if (errors.length > 0) {

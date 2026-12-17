@@ -5,6 +5,7 @@ import { IntroOverlay } from './components/IntroOverlay';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
 import { SERVICE_DETAILS, CASE_STUDY_DETAILS } from './data/servicesData';
+import { GEO_PAGES } from './data/geoData';
 import type { LegalDocKind } from './components/LegalPageView';
 
 const IntroductionSection = lazy(() =>
@@ -43,12 +44,16 @@ const CaseStudyDetailView = lazy(() =>
 const LegalPageView = lazy(() =>
   import('./components/LegalPageView').then((m) => ({ default: m.LegalPageView }))
 );
+const GeoLandingView = lazy(() =>
+  import('./components/GeoLandingView').then((m) => ({ default: m.GeoLandingView }))
+);
 
 type RouteState =
   | { kind: 'home' }
   | { kind: 'service'; slug: string }
   | { kind: 'work'; slug: string }
-  | { kind: 'legal'; doc: LegalDocKind };
+  | { kind: 'legal'; doc: LegalDocKind }
+  | { kind: 'geo'; path: string };
 
 function parsePath(): RouteState {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
@@ -66,6 +71,9 @@ function parsePath(): RouteState {
   }
   if (clean === 'privacy-policy' || clean === 'terms' || clean === 'refund-policy') {
     return { kind: 'legal', doc: clean };
+  }
+  if (GEO_PAGES.some((g) => g.path === clean)) {
+    return { kind: 'geo', path: clean };
   }
   return { kind: 'home' };
 }
@@ -141,6 +149,7 @@ export function App() {
   const activeProject =
     route.kind === 'work' ? CASE_STUDY_DETAILS.find((p) => p.slug === route.slug) : undefined;
   const activeLegal = route.kind === 'legal' ? route.doc : undefined;
+  const activeGeo = route.kind === 'geo' ? GEO_PAGES.find((g) => g.path === route.path) : undefined;
 
   useEffect(() => {
     if (activeService) {
@@ -153,10 +162,12 @@ export function App() {
       document.title = 'Terms of Service | MOZRELLA®';
     } else if (activeLegal === 'refund-policy') {
       document.title = 'Refund & Cancellation Policy | MOZRELLA®';
+    } else if (activeGeo) {
+      document.title = activeGeo.seoTitle;
     } else {
       document.title = 'MOZRELLA® | Web Development & Digital Growth Agency';
     }
-  }, [activeService, activeProject, activeLegal]);
+  }, [activeService, activeProject, activeLegal, activeGeo]);
 
   const navigateHome = () => {
     window.history.pushState({}, '', import.meta.env.BASE_URL);
@@ -179,6 +190,12 @@ export function App() {
   const openLegal = (doc: LegalDocKind) => {
     window.history.pushState({}, '', `${import.meta.env.BASE_URL}${doc}/`);
     setRoute({ kind: 'legal', doc });
+    window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
+  };
+
+  const openGeo = (path: string) => {
+    window.history.pushState({}, '', `${import.meta.env.BASE_URL}${path}/`);
+    setRoute({ kind: 'geo', path });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
@@ -235,6 +252,14 @@ export function App() {
             />
           ) : activeLegal ? (
             <LegalPageView kind={activeLegal} onBack={navigateHome} />
+          ) : activeGeo ? (
+            <GeoLandingView
+              page={activeGeo}
+              onBack={navigateHome}
+              onOpenService={openService}
+              onOpenGeo={openGeo}
+              onStartProject={handleStartProject}
+            />
           ) : (
             <>
               <Hero ready={!showIntro} />
@@ -253,7 +278,11 @@ export function App() {
             </>
           )}
 
-          <ContactFooter preselectedService={preselectedService} onOpenLegal={openLegal} />
+          <ContactFooter
+            preselectedService={preselectedService}
+            onOpenLegal={openLegal}
+            onOpenGeo={openGeo}
+          />
         </Suspense>
       </main>
     </>

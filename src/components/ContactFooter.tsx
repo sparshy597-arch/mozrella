@@ -20,9 +20,10 @@ const BUDGET_OPTIONS = ['< ₹15K / $300', '₹15K–₹40K / $300–$1k', '₹4
 interface ContactFooterProps {
   preselectedService?: string | null;
   onOpenLegal?: (kind: LegalDocKind) => void;
+  onOpenGeo?: (path: string) => void;
 }
 
-export function ContactFooter({ preselectedService, onOpenLegal }: ContactFooterProps) {
+export function ContactFooter({ preselectedService, onOpenLegal, onOpenGeo }: ContactFooterProps) {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [company, setCompany] = useState('');
@@ -458,12 +459,30 @@ export function ContactFooter({ preselectedService, onOpenLegal }: ContactFooter
 
             <div className="col-span-full-sm" style={{ paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <span className="t-micro" style={{ color: 'var(--ink-muted)' }}>
-                (Capabilities)
+                (Regions &amp; Cities)
               </span>
-              <span className="t-body" style={{ color: 'var(--ink-dark)' }}>Web &amp; App Dev</span>
-              <span className="t-body" style={{ color: 'var(--ink-dark)' }}>Meta &amp; Google Ads</span>
-              <span className="t-body" style={{ color: 'var(--ink-dark)' }}>SEO &amp; CRO</span>
-              <span className="t-body" style={{ color: 'var(--ink-dark)' }}>AI Automation</span>
+              {[
+                { label: 'India (INR)', path: 'in/web-development' },
+                { label: 'United States (USD)', path: 'us/web-development' },
+                { label: 'United Kingdom (GBP)', path: 'uk/web-development' },
+                { label: 'UAE (AED)', path: 'ae/web-development' },
+                { label: 'Lucknow · Delhi · Mumbai · Bengaluru', path: 'in/locations/lucknow' },
+              ].map((item) => (
+                <a
+                  key={item.path}
+                  href={`${import.meta.env.BASE_URL}${item.path}/`}
+                  onClick={(e) => {
+                    if (onOpenGeo) {
+                      e.preventDefault();
+                      onOpenGeo(item.path);
+                    }
+                  }}
+                  className="t-body"
+                  style={{ color: 'var(--ink-dark)', textDecoration: 'none' }}
+                >
+                  {item.label}
+                </a>
+              ))}
             </div>
           </div>
 

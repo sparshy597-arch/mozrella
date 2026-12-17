@@ -5,6 +5,14 @@ const DIST_DIR = path.resolve('dist');
 const BASE_HTML_PATH = path.join(DIST_DIR, 'index.html');
 const BASE_URL = 'https://mozrella.com';
 
+const HREFLANG_LINKS = [
+  { hreflang: 'en-IN', path: 'in/web-development' },
+  { hreflang: 'en-US', path: 'us/web-development' },
+  { hreflang: 'en-GB', path: 'uk/web-development' },
+  { hreflang: 'en-AE', path: 'ae/web-development' },
+  { hreflang: 'x-default', path: 'services/web-development' },
+];
+
 const ROUTES = [
   {
     path: 'services/web-development',
@@ -13,6 +21,9 @@ const ROUTES = [
       'Custom websites, React & Next.js web applications, mobile apps, and scalable SaaS platforms engineered for speed and conversion.',
     schemaType: 'Service',
     serviceName: 'Web & App Development',
+    h1: 'Custom Web & App Development Engineered for Speed and Conversion',
+    includeHreflang: true,
+    areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
   },
   {
     path: 'services/performance-marketing',
@@ -21,6 +32,8 @@ const ROUTES = [
       'Data-backed Meta, Google, YouTube, and LinkedIn ad campaigns built to lower CAC and scale profitable ROAS.',
     schemaType: 'Service',
     serviceName: 'Performance Ads & Media',
+    h1: 'Performance Marketing & Paid Acquisition Built for Profitable ROAS',
+    areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
   },
   {
     path: 'services/ui-ux-branding',
@@ -29,6 +42,8 @@ const ROUTES = [
       'Conversion-first product interfaces, scalable design systems, and memorable brand identities built to win trust.',
     schemaType: 'Service',
     serviceName: 'UI/UX & Brand Systems',
+    h1: 'Editorial UI/UX Design & Scalable Brand Systems',
+    areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
   },
   {
     path: 'services/seo',
@@ -37,6 +52,8 @@ const ROUTES = [
       'Technical SEO, structured data, programmatic landing pages, and organic acquisition funnels that compound over time.',
     schemaType: 'Service',
     serviceName: 'SEO & Content Funnels',
+    h1: 'Technical SEO, Structured Data & AI Search Visibility (GEO)',
+    areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
   },
   {
     path: 'services/ai-automation',
@@ -45,6 +62,8 @@ const ROUTES = [
       'Custom AI agents, WhatsApp/Instagram/web lead qualification, CRM pipelines, and internal workflow automation.',
     schemaType: 'Service',
     serviceName: 'AI Agents & Automation',
+    h1: 'Custom AI Agents & Lead Qualification Automation',
+    areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
   },
   {
     path: 'services/ecommerce',
@@ -53,6 +72,114 @@ const ROUTES = [
       'High-speed Shopify Plus & headless storefronts, checkout optimization, and retention flows built to maximize AOV and conversion.',
     schemaType: 'Service',
     serviceName: 'E-Commerce & CRO',
+    h1: 'High-Speed E-Commerce Storefronts & Checkout CRO',
+    areaServed: ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
+  },
+  {
+    path: 'in/web-development',
+    title: 'Web Development Agency in India (INR) | MOZRELLA®',
+    description:
+      'Custom websites, React & Next.js apps, technical SEO, and AI automation for Indian startups and businesses with transparent INR pricing.',
+    schemaType: 'Service',
+    serviceName: 'Web Development Agency in India',
+    h1: 'High-Converting Websites & Growth Systems Built for Indian Businesses',
+    includeHreflang: true,
+    areaServed: ['India', 'Lucknow', 'Delhi', 'Mumbai', 'Bengaluru'],
+    faqs: [
+      {
+        q: 'How much does a business website cost in India with MOZRELLA®?',
+        a: 'Starter landing pages and growth sites begin at realistic Indian market rates in INR, with milestone-based billing and transparent domain/hosting breakdowns.',
+      },
+      {
+        q: 'Do you support WhatsApp lead automation and UPI/Razorpay integrations?',
+        a: 'Yes. Every Indian build can include Razorpay/Cashfree checkout, GST invoicing workflows, and instant WhatsApp lead routing.',
+      },
+    ],
+  },
+  {
+    path: 'us/web-development',
+    title: 'Web Development Agency for US Startups (USD) | MOZRELLA®',
+    description:
+      'Senior React, Next.js, UI/UX, technical SEO, and AI automation for US startups and SMBs—shipped fast with USD pricing and EST/PST overlap.',
+    schemaType: 'Service',
+    serviceName: 'Web Development Partner for US Businesses',
+    h1: 'Senior Web Engineering & Conversion Growth for US Teams',
+    includeHreflang: true,
+    areaServed: ['United States'],
+    faqs: [
+      {
+        q: 'How do time zones and communication work for US clients?',
+        a: 'We maintain dedicated EST/PST overlap windows for sprint standups, async Loom reviews, and direct Slack/WhatsApp/email access.',
+      },
+    ],
+  },
+  {
+    path: 'uk/web-development',
+    title: 'Web Development Agency for UK Brands (GBP) | MOZRELLA®',
+    description:
+      'Bespoke websites, headless e-commerce, UI/UX, and technical SEO for UK companies with transparent GBP pricing and GMT overlap.',
+    schemaType: 'Service',
+    serviceName: 'Web Development Studio for UK Businesses',
+    h1: 'Editorial Design & Fast Web Engineering Tailored for UK Brands',
+    includeHreflang: true,
+    areaServed: ['United Kingdom'],
+  },
+  {
+    path: 'ae/web-development',
+    title: 'Web Development Agency for Dubai & UAE (AED) | MOZRELLA®',
+    description:
+      'Luxury-grade websites, real estate & hospitality platforms, e-commerce, and paid growth for UAE businesses with AED pricing.',
+    schemaType: 'Service',
+    serviceName: 'Web Development Agency for UAE Businesses',
+    h1: 'Premium Web Platforms & Lead Engines for Dubai and UAE Brands',
+    includeHreflang: true,
+    areaServed: ['United Arab Emirates', 'Dubai', 'Abu Dhabi'],
+  },
+  {
+    path: 'in/locations/lucknow',
+    title: 'Web Development Company in Lucknow | MOZRELLA®',
+    description:
+      'Custom website development, e-commerce, Google SEO, and Meta/Google Ads for businesses in Lucknow—serving Gomti Nagar, Hazratganj, Indira Nagar & Aliganj.',
+    schemaType: 'Service',
+    serviceName: 'Web Development Company in Lucknow',
+    h1: 'Custom Websites & Google Growth for Lucknow Businesses',
+    areaServed: ['Lucknow', 'Uttar Pradesh', 'India'],
+    faqs: [
+      {
+        q: 'Do you also help Lucknow businesses appear on Google Maps and "near me" searches?',
+        a: 'Yes. Along with your website SEO, we align your Google Business Profile, local schema, and service keywords.',
+      },
+    ],
+  },
+  {
+    path: 'in/locations/delhi',
+    title: 'Web Development Agency in Delhi NCR, Gurugram & Noida | MOZRELLA®',
+    description:
+      'Custom React/Next.js websites, SaaS platforms, SEO, and performance marketing for startups and enterprises in Delhi, Gurugram, and Noida.',
+    schemaType: 'Service',
+    serviceName: 'Web Development Agency for Delhi NCR',
+    h1: 'High-Velocity Web Engineering & Growth for Delhi NCR Teams',
+    areaServed: ['Delhi', 'New Delhi', 'Gurugram', 'Noida', 'India'],
+  },
+  {
+    path: 'in/locations/mumbai',
+    title: 'Web Development & UI/UX Agency in Mumbai | MOZRELLA®',
+    description:
+      'Editorial web design, Shopify Plus storefronts, UI/UX, and performance ads for D2C brands and businesses in Mumbai, BKC, and Andheri.',
+    schemaType: 'Service',
+    serviceName: 'Web Development & Brand Agency for Mumbai',
+    h1: 'Editorial Digital Design & E-Commerce CRO for Mumbai Brands',
+    areaServed: ['Mumbai', 'Maharashtra', 'India'],
+  },
+  {
+    path: 'in/locations/bengaluru',
+    title: 'Web & SaaS Development Agency in Bengaluru | MOZRELLA®',
+    description:
+      'Custom React, Next.js, TypeScript web apps, AI agent workflows, and technical SEO for Bengaluru startups in Koramangala, Indiranagar & HSR.',
+    schemaType: 'Service',
+    serviceName: 'Web & SaaS Engineering Partner for Bengaluru',
+    h1: 'Product-Grade Frontend, SEO & AI Automation for Bengaluru Startups',
+    areaServed: ['Bengaluru', 'Karnataka', 'India'],
   },
   {
     path: 'work/velora-commerce',
@@ -60,6 +187,7 @@ const ROUTES = [
     description:
       'Concept Architecture: How a headless React & Shopify storefront architecture lifts conversion rate and cuts mobile load time to 1.4s.',
     schemaType: 'WebPage',
+    h1: 'Velora Commerce — Headless D2C Storefront Architecture',
   },
   {
     path: 'work/nexis-health',
@@ -67,6 +195,7 @@ const ROUTES = [
     description:
       'Concept Architecture: Digital healthcare onboarding and technical SEO architecture engineered for 1.4s global load and +62% organic traffic.',
     schemaType: 'WebPage',
+    h1: 'Nexis Health — Digital Healthcare Onboarding & Technical SEO',
   },
   {
     path: 'work/pulse-ai-ops',
@@ -74,29 +203,37 @@ const ROUTES = [
     description:
       'Concept Architecture: Integrated paid media and AI lead qualification workflow delivering 3.8x ROAS and sub-30s response time.',
     schemaType: 'WebPage',
+    h1: 'Pulse AI Ops — Paid Media & AI Lead Qualification Pipeline',
   },
   {
     path: 'privacy-policy',
     title: 'Privacy Policy | MOZRELLA®',
     description: 'How MOZRELLA® collects, uses, and protects inquiry data under DPDP Act & global privacy standards.',
     schemaType: 'WebPage',
+    h1: 'Privacy Policy — MOZRELLA®',
   },
   {
     path: 'terms',
     title: 'Terms of Service | MOZRELLA®',
     description: 'Terms governing web development, marketing retainers, IP ownership, and third-party ad spend at MOZRELLA®.',
     schemaType: 'WebPage',
+    h1: 'Terms of Service — MOZRELLA®',
   },
   {
     path: 'refund-policy',
     title: 'Refund & Cancellation Policy | MOZRELLA®',
     description: 'Clear milestone billing, monthly retainer cancellation, and refund terms for MOZRELLA® clients.',
     schemaType: 'WebPage',
+    h1: 'Refund & Cancellation Policy — MOZRELLA®',
   },
 ];
 
 function escapeAttr(str) {
   return str.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+}
+
+function escapeHtml(str) {
+  return str.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 }
 
 const baseHtml = fs.readFileSync(BASE_HTML_PATH, 'utf8');
@@ -126,18 +263,59 @@ for (const route of ROUTES) {
       `<meta property="og:url" content="${fullUrl}" />`
     );
 
+  const headInjections = [];
+
+  if (route.includeHreflang) {
+    for (const alt of HREFLANG_LINKS) {
+      headInjections.push(
+        `<link rel="alternate" hreflang="${alt.hreflang}" href="${BASE_URL}/${alt.path}/" />`
+      );
+    }
+  }
+
+  const breadcrumbLd = {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: `${BASE_URL}/` },
+      { '@type': 'ListItem', position: 2, name: route.serviceName || route.title, item: fullUrl },
+    ],
+  };
+  headInjections.push(`<script type="application/ld+json">${JSON.stringify(breadcrumbLd)}</script>`);
+
   if (route.schemaType === 'Service') {
-    const serviceLd = `<script type="application/ld+json">${JSON.stringify({
+    const serviceLd = {
       '@context': 'https://schema.org',
       '@type': 'Service',
+      '@id': `${fullUrl}#service`,
       name: route.serviceName,
+      serviceType: route.serviceName,
       description: route.description,
       url: fullUrl,
       provider: { '@id': `${BASE_URL}/#organization` },
-      areaServed: ['IN', 'US', 'Global'],
-    })}</script>`;
-    html = html.replace('</head>', `  ${serviceLd}\n  </head>`);
+      areaServed: route.areaServed || ['India', 'United States', 'United Kingdom', 'United Arab Emirates'],
+    };
+    headInjections.push(`<script type="application/ld+json">${JSON.stringify(serviceLd)}</script>`);
   }
+
+  if (route.faqs && route.faqs.length > 0) {
+    const faqLd = {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: route.faqs.map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    };
+    headInjections.push(`<script type="application/ld+json">${JSON.stringify(faqLd)}</script>`);
+  }
+
+  html = html.replace('</head>', `  ${headInjections.join('\n  ')}\n  </head>`);
+
+  // Semantic static HTML inside #root so non-JS crawlers & AI agents read full copy; React replaces on mount.
+  const staticBody = `<main style="max-width:960px;margin:64px auto;padding:24px;font-family:Inter,system-ui,sans-serif"><h1>${escapeHtml(route.h1)}</h1><p>${escapeHtml(route.description)}</p><p><a href="/">MOZRELLA® Home</a> · <a href="/services/web-development/">Web Development</a> · <a href="/in/web-development/">India (INR)</a> · <a href="/us/web-development/">US (USD)</a> · <a href="/uk/web-development/">UK (GBP)</a> · <a href="/ae/web-development/">UAE (AED)</a> · <a href="/in/locations/lucknow/">Lucknow</a></p></main>`;
+  html = html.replace('<div id="root"></div>', `<div id="root">${staticBody}</div>`);
 
   const outDir = path.join(DIST_DIR, route.path);
   fs.mkdirSync(outDir, { recursive: true });

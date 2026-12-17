@@ -7,6 +7,7 @@ declare global {
 
 export type MozrellaEvent =
   | 'service_page_view'
+  | 'geo_page_view'
   | 'case_study_view'
   | 'contact_cta_click'
   | 'form_start'
