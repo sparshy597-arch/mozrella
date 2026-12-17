@@ -109,6 +109,33 @@ const ONE_TIME_PROJECTS: {
   { name: 'AI Automation Setup', range: { IN: '₹5K – ₹15K', US: '$350 – $1,200', GLOBAL: '$200 – $700' } },
 ];
 
+const INFRA_CHARGES: {
+  name: string;
+  note: string;
+  range: Record<Region, string>;
+}[] = [
+  {
+    name: 'Domain (.com / .in)',
+    note: 'Registered in your own account',
+    range: { IN: '₹999 – ₹1,499 / yr', US: '$12 – $18 / yr', GLOBAL: '$12 – $18 / yr' },
+  },
+  {
+    name: 'Cloud Hosting & SSL',
+    note: 'Vercel / Cloudflare / AWS + CDN',
+    range: { IN: '₹499 – ₹1,999 / mo', US: '$15 – $49 / mo', GLOBAL: '$9 – $29 / mo' },
+  },
+  {
+    name: 'Business Email',
+    note: 'Google Workspace / Zoho + SPF/DKIM',
+    range: { IN: '₹150 – ₹450 / user / mo', US: '$6 – $12 / user / mo', GLOBAL: '$5 – $10 / user / mo' },
+  },
+  {
+    name: 'Ad Spend & AI APIs',
+    note: 'Paid directly to Meta, Google & OpenAI',
+    range: { IN: 'At Actuals', US: 'At Actuals', GLOBAL: 'At Actuals' },
+  },
+];
+
 function formatPrice(amount: number, region: Region) {
   if (region === 'IN') {
     return new Intl.NumberFormat('en-IN', {
@@ -459,6 +486,49 @@ export function PricingSection() {
                 </span>
                 <span className="t-h5" style={{ color: 'var(--ink-light)' }}>
                   {proj.range[region]}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        {/* Domain, Hosting & Infrastructure Charges */}
+        <div style={{ position: 'relative', zIndex: 1, paddingTop: '56px' }}>
+          <div style={{ marginBottom: '24px' }}>
+            <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '6px' }}>
+              DOMAIN, HOSTING &amp; INFRASTRUCTURE
+            </div>
+            <p className="t-lead" style={{ color: 'var(--ink-light)' }}>
+              Transparent third-party costs—zero hidden markups, 100% owned by you.
+            </p>
+          </div>
+
+          <div
+            className="grid-4 mobile-1col"
+            style={{
+              borderTop: '1px solid var(--hairline-dark)',
+              borderBottom: '1px solid var(--hairline-dark)',
+            }}
+          >
+            {INFRA_CHARGES.map((item) => (
+              <div
+                key={item.name}
+                style={{
+                  padding: '22px 16px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '10px',
+                }}
+              >
+                <span className="t-micro" style={{ color: 'var(--ink-muted-dark)' }}>
+                  {item.name}
+                </span>
+                <span className="t-h5" style={{ color: 'var(--ink-light)' }}>
+                  {item.range[region]}
+                </span>
+                <span className="t-body" style={{ color: 'var(--ink-muted-dark)', fontSize: '0.82rem' }}>
+                  {item.note}
                 </span>
               </div>
             ))}
