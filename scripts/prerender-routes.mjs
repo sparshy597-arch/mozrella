@@ -322,4 +322,39 @@ for (const route of ROUTES) {
   fs.writeFileSync(path.join(outDir, 'index.html'), html, 'utf8');
 }
 
-console.log(`Prerendered ${ROUTES.length} static SEO routes into dist/.`);
+// Enrich homepage (dist/index.html) with FAQPage JSON-LD, hreflang, and semantic static HTML for crawlers & AI agents
+const homeFaqs = [
+  {
+    q: 'What services does MOZRELLA® offer?',
+    a: 'MOZRELLA® delivers custom React and Next.js web development, mobile apps, Meta and Google performance advertising, UI/UX design systems, technical SEO, AI lead automation, and e-commerce CRO.',
+  },
+  {
+    q: 'Which regions and cities does MOZRELLA® serve?',
+    a: 'MOZRELLA® serves clients in India (Lucknow, Delhi NCR, Mumbai, Bengaluru), the United States, the United Kingdom, and the UAE with automatic local currency pricing in INR, USD, GBP, and AED.',
+  },
+  {
+    q: 'How can I start a project with MOZRELLA®?',
+    a: 'You can submit a brief on mozrella.com, email ns@mozrella.com, or message +91 9696101009 on WhatsApp.',
+  },
+];
+
+const homeFaqLd = `<script type="application/ld+json">${JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a },
+  })),
+})}</script>`;
+
+const homeStaticHtml = `<main style="max-width:960px;margin:64px auto;padding:24px;font-family:Inter,system-ui,sans-serif"><h1>MOZRELLA® — Full-Stack Web Development &amp; Digital Growth Agency</h1><p>Custom websites, React &amp; Next.js apps, Meta &amp; Google performance ads, technical SEO, UI/UX systems, e-commerce CRO, and AI automation for businesses in India, the US, the UK, and the UAE.</p><h2>Core Services</h2><ul><li><a href="/services/web-development/">Web &amp; App Development</a></li><li><a href="/services/performance-marketing/">Performance Ads &amp; Media</a></li><li><a href="/services/ui-ux-branding/">UI/UX &amp; Brand Systems</a></li><li><a href="/services/seo/">SEO &amp; Content Funnels</a></li><li><a href="/services/ai-automation/">AI Agents &amp; Automation</a></li><li><a href="/services/ecommerce/">E-Commerce &amp; CRO</a></li></ul><h2>Regions &amp; Cities</h2><ul><li><a href="/in/web-development/">India (INR)</a></li><li><a href="/us/web-development/">United States (USD)</a></li><li><a href="/uk/web-development/">United Kingdom (GBP)</a></li><li><a href="/ae/web-development/">UAE (AED)</a></li><li><a href="/in/locations/lucknow/">Lucknow</a> · <a href="/in/locations/delhi/">Delhi NCR</a> · <a href="/in/locations/mumbai/">Mumbai</a> · <a href="/in/locations/bengaluru/">Bengaluru</a></li></ul></main>`;
+
+const enrichedHomeHtml = baseHtml
+  .replace('</head>', `  ${homeFaqLd}\n  </head>`)
+  .replace('<div id="root"></div>', `<div id="root">${homeStaticHtml}</div>`);
+
+fs.writeFileSync(BASE_HTML_PATH, enrichedHomeHtml, 'utf8');
+fs.writeFileSync(path.join(DIST_DIR, '404.html'), enrichedHomeHtml, 'utf8');
+
+console.log(`Prerendered ${ROUTES.length} static SEO routes, enriched homepage, and 404.html into dist/.`);
