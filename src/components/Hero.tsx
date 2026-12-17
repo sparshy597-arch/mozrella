@@ -7,6 +7,8 @@ interface HeroProps {
   ready: boolean;
 }
 
+const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
+
 export function Hero({ ready }: HeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
@@ -16,9 +18,9 @@ export function Hero({ ready }: HeroProps) {
     target: heroRef,
     offset: ['start start', 'end start'],
   });
-  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, -52]);
-  const wordmarkOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.35]);
-  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 1.045]);
+  const wordmarkScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.88]);
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, -40]);
+  const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
 
   const handleLoadedMetadata = () => {
     const video = heroVideoRef.current;
@@ -34,12 +36,11 @@ export function Hero({ ready }: HeroProps) {
       style={{
         position: 'relative',
         backgroundColor: 'var(--surface-light)',
-        paddingTop: '116px',
+        paddingTop: '92px',
         paddingBottom: '48px',
       }}
     >
       <div className="grid-inner" style={{ position: 'relative' }}>
-        {/* 4-column persistent hairline background */}
         <div className="hairline-bg-light">
           <div />
           <div />
@@ -47,178 +48,194 @@ export function Hero({ ready }: HeroProps) {
           <div />
         </div>
 
-        {/* Top Split: Oversized Wordmark (Cols 1-3) + Micro Stats (Col 4) */}
+        {/* Top Metadata Strip (Concept A Swiss Header) */}
         <div
           className="grid-4"
           style={{
             position: 'relative',
             zIndex: 1,
-            alignItems: 'end',
-            paddingTop: '24px',
-            paddingBottom: '44px',
-            gap: '24px 0',
+            paddingTop: '14px',
+            paddingBottom: '18px',
+            borderBottom: '1px solid var(--hairline-light)',
+            alignItems: 'center',
           }}
         >
-          <motion.div
-            className="col-span-full-sm"
-            style={{
-              gridColumn: '1 / span 3',
-              paddingRight: '16px',
-              y: prefersReducedMotion ? 0 : wordmarkY,
-              opacity: prefersReducedMotion ? 1 : wordmarkOpacity,
-            }}
-            initial={{ opacity: 0, y: 18 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.45, delay: 0.05 }}
+          <div className="col-span-full-sm t-micro" style={{ gridColumn: '1 / span 2', color: 'var(--ink-muted)' }}>
+            INDEPENDENT TECHNOLOGY &amp; GROWTH AGENCY
+          </div>
+          <div
+            className="col-hide-sm t-micro"
+            style={{ gridColumn: '3 / span 1', color: 'var(--ink-dark)', paddingLeft: '16px' }}
           >
-            <div
-              className="t-micro"
-              style={{
-                color: 'var(--ink-muted)',
-                letterSpacing: '0.06em',
-                textTransform: 'uppercase',
-                marginBottom: '12px',
-              }}
-            >
-              Independent Technology &amp; Growth Agency
-            </div>
-            <h1 className="t-hero" style={{ color: 'var(--ink-dark)' }}>
-              {BRAND.name}
-            </h1>
-            <p
-              className="t-lead"
-              style={{
-                color: 'var(--ink-muted)',
-                marginTop: '18px',
-                maxWidth: '580px',
-              }}
-            >
-              Technology that builds businesses.{' '}
-              <span style={{ color: 'var(--ink-dark)' }}>Growth that moves them forward.</span>
-            </p>
-          </motion.div>
-
-          <motion.div
-            className="col-span-full-sm"
+            01 / 04 · EDITORIAL CHRONICLE
+          </div>
+          <div
+            className="col-hide-sm t-micro"
             style={{
               gridColumn: '4 / span 1',
               display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'flex-end',
-              textAlign: 'right',
-              paddingRight: '16px',
-              gap: '16px',
+              justifyContent: 'flex-end',
+              alignItems: 'center',
+              gap: '7px',
+              color: 'var(--ink-dark)',
             }}
-            initial={{ opacity: 0, y: 14 }}
-            animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 14 }}
-            transition={{ type: 'spring', bounce: 0, duration: 0.45, delay: 0.12 }}
           >
-            {BRAND.heroStats.map((stat, idx) => (
-              <div
-                key={stat.label}
-                style={{
-                  width: '100%',
-                  paddingTop: idx > 0 ? '14px' : 0,
-                  borderTop: idx > 0 ? '1px solid var(--hairline-light)' : 'none',
-                }}
-              >
-                <div className="t-h4" style={{ color: 'var(--ink-dark)' }}>
-                  {stat.value}
-                </div>
-                <div className="t-micro" style={{ color: 'var(--ink-muted)', marginTop: '4px' }}>
-                  {stat.label}
-                </div>
-              </div>
-            ))}
-          </motion.div>
+            <span
+              style={{
+                width: '7px',
+                height: '7px',
+                borderRadius: '50%',
+                backgroundColor: 'var(--status-lime)',
+              }}
+            />
+            AVAILABLE {BRAND.year}
+          </div>
         </div>
 
-        {/* Bottom Half: Full-bleed 4-column visual container + Dual Pill CTAs */}
+        {/* Full-Width Oversized MOZRELLA® Wordmark (Concept A) */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
-          transition={{ type: 'spring', bounce: 0, duration: 0.55, delay: 0.18 }}
           style={{
             position: 'relative',
             zIndex: 1,
-            width: '100%',
-            aspectRatio: '16 / 8.2',
-            minHeight: '340px',
-            maxHeight: '580px',
-            backgroundColor: '#dcdbe0',
-            border: '1px solid var(--hairline-light)',
-            overflow: 'hidden',
+            paddingTop: '24px',
+            paddingBottom: '28px',
+            transformOrigin: 'left center',
+            scale: prefersReducedMotion ? 1 : wordmarkScale,
+            y: prefersReducedMotion ? 0 : wordmarkY,
           }}
+          initial={{ opacity: 0, y: 20 }}
+          animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+          transition={{ duration: 0.75, ease: EASE_EDITORIAL }}
         >
-          <motion.video
-            ref={heroVideoRef}
-            src={`${import.meta.env.BASE_URL}logo-intro.mp4`}
-            muted
-            playsInline
-            disablePictureInPicture
-            preload="auto"
-            onLoadedMetadata={handleLoadedMetadata}
+          <h1
             style={{
-              width: '100%',
-              height: '100%',
-              objectFit: 'cover',
-              display: 'block',
-              pointerEvents: 'none',
-              scale: prefersReducedMotion ? 1 : stageScale,
-            }}
-          />
-
-          {/* Dual Pill CTAs anchored bottom-left, FORGE-style */}
-          <div
-            style={{
-              position: 'absolute',
-              left: '24px',
-              bottom: '24px',
-              right: '24px',
-              display: 'flex',
-              flexWrap: 'wrap',
-              gap: '12px',
-              alignItems: 'center',
+              fontSize: 'clamp(3.6rem, 13.8vw, 12.8rem)',
+              fontWeight: 800,
+              lineHeight: 0.84,
+              letterSpacing: '-0.03em',
+              margin: 0,
+              color: 'var(--ink-dark)',
             }}
           >
-            <a
-              href="#contact"
-              className="tactile-btn t-micro"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: '15px 24px',
-                borderRadius: '999px',
-                backgroundColor: 'var(--ink-dark)',
-                color: 'var(--ink-light)',
-                textDecoration: 'none',
-              }}
-            >
-              Start Your Project
-              <Target size={15} />
-            </a>
-
-            <a
-              href="#contact"
-              className="tactile-btn t-micro"
-              style={{
-                display: 'inline-flex',
-                alignItems: 'center',
-                gap: '10px',
-                padding: '15px 24px',
-                borderRadius: '999px',
-                backgroundColor: '#f6f6f6',
-                color: 'var(--ink-dark)',
-                border: '1px solid var(--hairline-light)',
-                textDecoration: 'none',
-              }}
-            >
-              Book a Free Strategy Call
-              <Phone size={15} />
-            </a>
-          </div>
+            {BRAND.legalName}
+          </h1>
         </motion.div>
+
+        {/* 50/50 Split-Screen Curtain Hero (Concept C) */}
+        <div
+          className="grid-4"
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            border: '1px solid var(--hairline-light)',
+            minHeight: '420px',
+          }}
+        >
+          {/* Left Dark Half (#0B101B) */}
+          <motion.div
+            className="col-span-full-sm"
+            initial={{ opacity: 0 }}
+            animate={ready ? { opacity: 1 } : { opacity: 0 }}
+            transition={{ duration: 0.65, delay: 0.15, ease: EASE_EDITORIAL }}
+            style={{
+              gridColumn: '1 / span 2',
+              backgroundColor: 'var(--surface-dark)',
+              color: 'var(--ink-light)',
+              padding: 'clamp(28px, 4vw, 52px)',
+              display: 'flex',
+              flexDirection: 'column',
+              justifyContent: 'space-between',
+              gap: '32px',
+            }}
+          >
+            <div>
+              <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '16px' }}>
+                WEB · APPS · PERFORMANCE ADS · AI
+              </div>
+              <p className="t-h4" style={{ color: 'var(--ink-light)', maxWidth: '460px' }}>
+                Technology that builds businesses.{' '}
+                <span style={{ color: 'var(--ink-muted-dark)' }}>
+                  Growth that moves them forward.
+                </span>
+              </p>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
+              <a
+                href="#contact"
+                className="tactile-btn t-micro"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '14px 22px',
+                  borderRadius: '999px',
+                  backgroundColor: '#f6f6f6',
+                  color: 'var(--ink-dark)',
+                  textDecoration: 'none',
+                }}
+              >
+                Start Your Project
+                <Target size={15} />
+              </a>
+
+              <a
+                href="#contact"
+                className="tactile-btn t-micro"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '10px',
+                  padding: '14px 22px',
+                  borderRadius: '999px',
+                  backgroundColor: 'transparent',
+                  color: 'var(--ink-light)',
+                  border: '1px solid var(--hairline-dark)',
+                  textDecoration: 'none',
+                }}
+              >
+                Book a Strategy Call
+                <Phone size={15} />
+              </a>
+            </div>
+          </motion.div>
+
+          {/* Right Light Half (#E6E5E8) — Clip-Path Curtain Reveal + Logo Video */}
+          <motion.div
+            className="col-span-full-sm"
+            initial={prefersReducedMotion ? { opacity: 1 } : { clipPath: 'inset(100% 0% 0% 0%)' }}
+            animate={ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
+            transition={{ duration: 0.9, delay: 0.12, ease: EASE_EDITORIAL }}
+            style={{
+              gridColumn: '3 / span 2',
+              backgroundColor: '#e6e5e8',
+              position: 'relative',
+              overflow: 'hidden',
+              minHeight: '300px',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <motion.video
+              ref={heroVideoRef}
+              src={`${import.meta.env.BASE_URL}logo-intro.mp4`}
+              muted
+              playsInline
+              disablePictureInPicture
+              preload="auto"
+              onLoadedMetadata={handleLoadedMetadata}
+              style={{
+                width: '100%',
+                height: '100%',
+                objectFit: 'cover',
+                display: 'block',
+                pointerEvents: 'none',
+                scale: prefersReducedMotion ? 1 : videoScale,
+              }}
+            />
+          </motion.div>
+        </div>
       </div>
     </section>
   );

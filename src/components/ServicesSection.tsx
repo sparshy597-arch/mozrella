@@ -1,6 +1,6 @@
 import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { Plus, Minus, ArrowUpRight } from 'lucide-react';
+import { motion } from 'motion/react';
+import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { SERVICE_DETAILS } from '../data/servicesData';
 import { MaskedReveal } from './MaskedReveal';
@@ -10,7 +10,8 @@ interface ServicesSectionProps {
 }
 
 export function ServicesSection({ onOpenService }: ServicesSectionProps) {
-  const [openIndex, setOpenIndex] = useState<string | null>('01');
+  const [activeIdx, setActiveIdx] = useState(0);
+  const activeService = SERVICE_DETAILS[activeIdx];
 
   return (
     <section
@@ -19,8 +20,9 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
       style={{
         position: 'relative',
         backgroundColor: 'var(--surface-light)',
-        paddingTop: '80px',
-        paddingBottom: '88px',
+        paddingTop: '88px',
+        paddingBottom: '96px',
+        borderTop: '1px solid var(--hairline-light)',
       }}
     >
       <div className="grid-inner" style={{ position: 'relative' }}>
@@ -31,10 +33,10 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
           <div />
         </div>
 
-        {/* Asymmetric Split Header */}
+        {/* Header */}
         <div
           className="grid-4"
-          style={{ position: 'relative', zIndex: 1, paddingBottom: '44px', gap: '24px 0', alignItems: 'start' }}
+          style={{ position: 'relative', zIndex: 1, paddingBottom: '48px', gap: '20px 0', alignItems: 'end' }}
         >
           <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2', paddingRight: '16px' }}>
             <MaskedReveal>
@@ -43,8 +45,7 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
               </h2>
             </MaskedReveal>
           </div>
-
-          <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px', paddingRight: '16px' }}>
+          <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px' }}>
             <p className="t-h5">
               <span style={{ color: 'var(--ink-dark)' }}>{BRAND.servicesLeadDark}</span>
               <span style={{ color: 'var(--ink-muted)' }}>{BRAND.servicesLeadMuted}</span>
@@ -52,161 +53,142 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
           </div>
         </div>
 
-        {/* Sub-table bar */}
+        {/* Concept A Editorial Index (Left 2 cols) + Sticky Detail Panel (Right 2 cols) */}
         <div
           className="grid-4"
-          style={{
-            position: 'relative',
-            zIndex: 1,
-            borderTop: '1px solid var(--hairline-light)',
-            borderBottom: '1px solid var(--hairline-light)',
-            marginBottom: '28px',
-          }}
+          style={{ position: 'relative', zIndex: 1, gap: '32px 0', alignItems: 'start' }}
         >
-          <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2' }}>
-            {BRAND.servicesSummary.map((line, i) => (
-              <div
-                key={line}
-                className="t-micro"
-                style={{
-                  padding: '12px 16px 12px 0',
-                  borderTop: i > 0 ? '1px solid var(--hairline-light)' : 'none',
-                  color: 'var(--ink-dark)',
-                }}
-              >
-                {line}
-              </div>
-            ))}
+          {/* Left: 6 Numbered Editorial Index Rows */}
+          <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2', paddingRight: '20px' }}>
+            {SERVICE_DETAILS.map((svc, idx) => {
+              const active = idx === activeIdx;
+              return (
+                <div
+                  key={svc.slug}
+                  style={{
+                    borderTop: '1px solid var(--hairline-light)',
+                    borderBottom:
+                      idx === SERVICE_DETAILS.length - 1 ? '1px solid var(--hairline-light)' : 'none',
+                  }}
+                >
+                  <button
+                    type="button"
+                    onMouseEnter={() => setActiveIdx(idx)}
+                    onClick={() => setActiveIdx(idx)}
+                    className="tactile-btn"
+                    style={{
+                      width: '100%',
+                      background: 'transparent',
+                      border: 'none',
+                      padding: '22px 0',
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'space-between',
+                      textAlign: 'left',
+                      gap: '12px',
+                    }}
+                  >
+                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px' }}>
+                      <span
+                        className="t-micro"
+                        style={{ color: active ? 'var(--ink-dark)' : 'var(--ink-muted)' }}
+                      >
+                        {svc.index}
+                      </span>
+                      <span
+                        className="t-h5"
+                        style={{
+                          color: active ? 'var(--ink-dark)' : 'var(--ink-muted)',
+                          transition: 'color 180ms ease',
+                        }}
+                      >
+                        {svc.title}
+                      </span>
+                    </div>
+                    <ArrowRight
+                      size={18}
+                      style={{
+                        color: active ? 'var(--ink-dark)' : 'var(--ink-muted)',
+                        transform: active ? 'translateX(4px)' : 'none',
+                        transition: 'transform 200ms ease',
+                      }}
+                    />
+                  </button>
+                </div>
+              );
+            })}
           </div>
 
+          {/* Right: Sticky Editorial Detail Card */}
           <div
             className="col-span-full-sm"
             style={{
               gridColumn: '3 / span 2',
-              padding: '12px 16px',
-              display: 'flex',
-              flexDirection: 'column',
-              justifyContent: 'flex-start',
+              paddingLeft: '16px',
+              position: 'sticky',
+              top: '96px',
             }}
           >
-            <span className="t-micro" style={{ color: 'var(--ink-muted)' }}>
-              Last Updated
-            </span>
-            <span className="t-lead" style={{ color: 'var(--ink-dark)', marginTop: '4px' }}>
-              {BRAND.year}
-            </span>
-          </div>
-        </div>
+            <motion.div
+              key={activeService.slug}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+              style={{
+                backgroundColor: 'var(--surface-dark)',
+                color: 'var(--ink-light)',
+                padding: 'clamp(28px, 3.5vw, 44px)',
+                border: '1px solid var(--hairline-light)',
+              }}
+            >
+              <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '12px' }}>
+                {activeService.index} · {activeService.subtags.join(' · ')}
+              </div>
+              <h3 className="t-h4" style={{ color: 'var(--ink-light)', marginBottom: '14px' }}>
+                {activeService.headline}
+              </h3>
+              <p className="t-body" style={{ color: 'var(--ink-muted-dark)', marginBottom: '22px' }}>
+                {activeService.problem}
+              </p>
 
-        {/* 6 Full-width Bordered Accordion Rows */}
-        <div style={{ position: 'relative', zIndex: 1 }}>
-          {BRAND.services.map((service) => {
-            const isOpen = openIndex === service.index;
-            return (
-              <div
-                key={service.index}
-                style={{
-                  borderTop: '1px solid var(--hairline-light)',
-                  borderBottom: '1px solid var(--hairline-light)',
-                  marginTop: '-1px',
-                }}
-              >
-                <button
-                  type="button"
-                  onClick={() => setOpenIndex(isOpen ? null : service.index)}
-                  aria-expanded={isOpen}
-                  className="grid-4 tactile-btn"
-                  style={{
-                    width: '100%',
-                    background: 'transparent',
-                    border: 'none',
-                    padding: '26px 0',
-                    textAlign: 'left',
-                    alignItems: 'center',
-                  }}
-                >
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
+                {activeService.stack.map((tech) => (
                   <span
+                    key={tech}
                     className="t-micro"
-                    style={{ gridColumn: '1 / span 1', color: 'var(--ink-muted)', paddingRight: '12px' }}
-                  >
-                    {service.index}
-                  </span>
-
-                  <span
-                    className="t-h4"
-                    style={{ gridColumn: '2 / span 2', color: 'var(--ink-dark)', paddingLeft: '12px' }}
-                  >
-                    {service.title}
-                  </span>
-
-                  <span
                     style={{
-                      gridColumn: '4 / span 1',
-                      display: 'flex',
-                      justifyContent: 'flex-end',
-                      paddingRight: '12px',
-                      color: 'var(--ink-dark)',
+                      padding: '6px 12px',
+                      border: '1px solid var(--hairline-dark)',
+                      color: 'var(--ink-light)',
                     }}
                   >
-                    {isOpen ? <Minus size={22} /> : <Plus size={22} />}
+                    {tech}
                   </span>
-                </button>
-
-                <AnimatePresence initial={false}>
-                  {isOpen && (
-                    <motion.div
-                      initial={{ height: 0, opacity: 0 }}
-                      animate={{ height: 'auto', opacity: 1 }}
-                      exit={{ height: 0, opacity: 0 }}
-                      transition={{ type: 'spring', bounce: 0, duration: 0.3 }}
-                      style={{ overflow: 'hidden' }}
-                    >
-                      <div className="grid-4" style={{ paddingBottom: '26px' }}>
-                        <div className="col-hide-sm" style={{ gridColumn: '1 / span 1' }} />
-                        <div
-                          className="col-span-full-sm"
-                          style={{
-                            gridColumn: '2 / span 2',
-                            paddingLeft: '12px',
-                            maxWidth: '580px',
-                          }}
-                        >
-                          <p className="t-body" style={{ color: 'var(--ink-muted)' }}>
-                            {service.details}
-                          </p>
-                          {(() => {
-                            const matched = SERVICE_DETAILS.find((s) => s.index === service.index);
-                            if (!matched) return null;
-                            return (
-                              <a
-                                href={`${import.meta.env.BASE_URL}services/${matched.slug}/`}
-                                onClick={(e) => {
-                                  e.preventDefault();
-                                  onOpenService(matched.slug);
-                                }}
-                                className="tactile-btn t-micro"
-                                style={{
-                                  marginTop: '14px',
-                                  display: 'inline-flex',
-                                  alignItems: 'center',
-                                  gap: '6px',
-                                  color: 'var(--ink-dark)',
-                                  textDecoration: 'underline',
-                                  textUnderlineOffset: '3px',
-                                }}
-                              >
-                                Explore {service.title} deliverables <ArrowUpRight size={14} />
-                              </a>
-                            );
-                          })()}
-                        </div>
-                      </div>
-                    </motion.div>
-                  )}
-                </AnimatePresence>
+                ))}
               </div>
-            );
-          })}
+
+              <a
+                href={`${import.meta.env.BASE_URL}services/${activeService.slug}/`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  onOpenService(activeService.slug);
+                }}
+                className="tactile-btn t-micro"
+                style={{
+                  display: 'inline-flex',
+                  alignItems: 'center',
+                  gap: '8px',
+                  padding: '13px 22px',
+                  borderRadius: '999px',
+                  backgroundColor: '#f6f6f6',
+                  color: 'var(--ink-dark)',
+                  textDecoration: 'none',
+                }}
+              >
+                Explore {activeService.title} <ArrowUpRight size={15} />
+              </a>
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>
