@@ -1,145 +1,12 @@
-import { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
-
-type LangCode = 'en' | 'hi' | 'ar' | 'ru' | 'es' | 'fr' | 'de';
-
-interface LocaleCopy {
-  label: string;
-  oops: string;
-  line1: string;
-  line2: string;
-  sub1: string;
-  sub2: string;
-  back: string;
-  dir?: 'rtl' | 'ltr';
-}
-
-const LOCALES: Record<LangCode, LocaleCopy> = {
-  en: {
-    label: 'EN',
-    oops: 'Oops!',
-    line1: 'Looks like something',
-    line2: 'went wrong :(',
-    sub1: "We'll try to fix this as fast as we can,",
-    sub2: 'but we only have tiny paws.',
-    back: '< Go back',
-  },
-  hi: {
-    label: 'हिन्दी',
-    oops: 'उफ़!',
-    line1: 'लगता है कुछ',
-    line2: 'गड़बड़ हो गई :(',
-    sub1: 'हम इसे जल्द से जल्द ठीक करने की कोशिश कर रहे हैं,',
-    sub2: 'पर हमारे पास बस छोटे-छोटे पंजे हैं।',
-    back: '< वापस जाएं',
-  },
-  ar: {
-    label: 'AR',
-    oops: 'أوبس!',
-    line1: 'يبدو أن هناك شيئاً',
-    line2: 'غير صحيح :(',
-    sub1: 'نحاول إصلاح الأمر بأسرع ما يمكن،',
-    sub2: 'لكن لدينا مخالب صغيرة فقط.',
-    back: '< العودة للخلف',
-    dir: 'rtl',
-  },
-  ru: {
-    label: 'RU',
-    oops: 'Упс!',
-    line1: 'Кажется что-то',
-    line2: 'пошло не так :(',
-    sub1: 'Будем стараться как можно скорее,',
-    sub2: 'но у нас лапки.',
-    back: '< Вернуться обратно',
-  },
-  es: {
-    label: 'ES',
-    oops: '¡Ups!',
-    line1: 'Parece que algo',
-    line2: 'salió mal :(',
-    sub1: 'Intentaremos solucionarlo lo antes posible,',
-    sub2: 'pero solo tenemos patitas.',
-    back: '< Volver atrás',
-  },
-  fr: {
-    label: 'FR',
-    oops: 'Oups !',
-    line1: 'On dirait que quelque chose',
-    line2: "s'est mal passé :(",
-    sub1: 'Nous allons réparer ça au plus vite,',
-    sub2: "mais nous n'avons que des petites pattes.",
-    back: '< Retour',
-  },
-  de: {
-    label: 'DE',
-    oops: 'Hoppla!',
-    line1: 'Da ist wohl etwas',
-    line2: 'schiefgelaufen :(',
-    sub1: 'Wir versuchen es so schnell wie möglich zu beheben,',
-    sub2: 'aber wir haben nur kleine Pfoten.',
-    back: '< Zurück',
-  },
-};
-
-function detectInitialLang(): LangCode {
-  if (typeof window === 'undefined') return 'en';
-  const path = window.location.pathname.toLowerCase();
-  if (path.startsWith('/ae/')) return 'ar';
-
-  const nav = (navigator.language || '').toLowerCase();
-  if (nav.startsWith('hi')) return 'hi';
-  if (nav.startsWith('ar')) return 'ar';
-  if (nav.startsWith('ru')) return 'ru';
-  if (nav.startsWith('es')) return 'es';
-  if (nav.startsWith('fr')) return 'fr';
-  if (nav.startsWith('de')) return 'de';
-
-  const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-  if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta') return 'hi';
-  if (tz === 'Asia/Dubai') return 'ar';
-  if (tz.startsWith('Europe/Moscow')) return 'ru';
-  return 'en';
-}
 
 interface NotFoundViewProps {
   onBack: () => void;
 }
 
 export function NotFoundView({ onBack }: NotFoundViewProps) {
-  const [lang, setLang] = useState<LangCode>(detectInitialLang);
-
-  useEffect(() => {
-    const controller = new AbortController();
-    const timer = window.setTimeout(() => controller.abort(), 2200);
-
-    fetch('https://ipapi.co/country_code/', { signal: controller.signal })
-      .then((res) => (res.ok ? res.text() : ''))
-      .then((code) => {
-        const cc = code.trim().toUpperCase();
-        if (cc === 'IN') setLang('hi');
-        else if (cc === 'AE' || cc === 'SA') setLang('ar');
-        else if (cc === 'RU') setLang('ru');
-        else if (cc === 'ES' || cc === 'MX') setLang('es');
-        else if (cc === 'FR') setLang('fr');
-        else if (cc === 'DE') setLang('de');
-        else if (cc === 'US' || cc === 'GB') setLang('en');
-      })
-      .catch(() => {
-        // Keep browser/timezone fallback silently
-      })
-      .finally(() => window.clearTimeout(timer));
-
-    return () => {
-      window.clearTimeout(timer);
-      controller.abort();
-    };
-  }, []);
-
-  const copy = LOCALES[lang];
-
   return (
     <section
-      dir={copy.dir || 'ltr'}
       style={{
         minHeight: '100vh',
         backgroundColor: '#DDD4E8',
@@ -190,7 +57,7 @@ export function NotFoundView({ onBack }: NotFoundViewProps) {
               d="M78 108 C78 82, 146 74, 158 110 C162 124, 154 140, 146 142 L134 142 L144 166 C146 172, 134 176, 130 168 L118 140 L94 142 L84 168 C80 176, 68 172, 72 164 L78 140 L60 160 C54 166, 44 158, 50 150 L74 124 Z"
               fill="#0A0A0A"
             />
-            {/* Front left & right paws */}
+            {/* Front paw */}
             <path
               d="M116 138 L128 172 C130 178, 142 176, 140 168 L128 134 Z"
               fill="#0A0A0A"
@@ -221,8 +88,8 @@ export function NotFoundView({ onBack }: NotFoundViewProps) {
           />
         </div>
 
-        {/* 404 Typography & Localized Message */}
-        <div style={{ textAlign: copy.dir === 'rtl' ? 'right' : 'left' }}>
+        {/* 404 Typography & English Message */}
+        <div>
           <h1
             style={{
               fontSize: 'clamp(4.5rem, 11vw, 7rem)',
@@ -245,11 +112,11 @@ export function NotFoundView({ onBack }: NotFoundViewProps) {
               color: '#1A1A1A',
             }}
           >
-            {copy.oops}
+            Oops!
             <br />
-            {copy.line1}
+            Looks like something
             <br />
-            {copy.line2}
+            went wrong :(
           </p>
 
           <p
@@ -260,9 +127,9 @@ export function NotFoundView({ onBack }: NotFoundViewProps) {
               color: '#2B2830',
             }}
           >
-            {copy.sub1}
+            We&apos;ll try to fix this as fast as we can,
             <br />
-            {copy.sub2}
+            but we only have tiny paws.
           </p>
 
           <a
@@ -280,43 +147,9 @@ export function NotFoundView({ onBack }: NotFoundViewProps) {
               cursor: 'pointer',
             }}
           >
-            {copy.back}
+            &lt; Go back
           </a>
         </div>
-      </div>
-
-      {/* Subtle Region / Language Switcher */}
-      <div
-        style={{
-          marginTop: '56px',
-          display: 'flex',
-          flexWrap: 'wrap',
-          gap: '8px',
-          justifyContent: 'center',
-        }}
-      >
-        {(Object.keys(LOCALES) as LangCode[]).map((code) => {
-          const active = code === lang;
-          return (
-            <button
-              key={code}
-              type="button"
-              onClick={() => setLang(code)}
-              style={{
-                padding: '6px 12px',
-                borderRadius: '9999px',
-                border: active ? '1px solid #0A0A0A' : '1px solid rgba(10,10,10,0.18)',
-                backgroundColor: active ? '#0A0A0A' : 'transparent',
-                color: active ? '#DDD4E8' : '#2B2830',
-                fontSize: '12px',
-                fontWeight: 600,
-                cursor: 'pointer',
-              }}
-            >
-              {LOCALES[code].label}
-            </button>
-          );
-        })}
       </div>
     </section>
   );
