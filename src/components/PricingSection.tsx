@@ -1,87 +1,155 @@
-import { useState } from 'react';
-import { Check, X, Sparkles } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Check, X, Sparkles, Globe } from 'lucide-react';
 import { MaskedReveal } from './MaskedReveal';
 
-type Currency = 'USD' | 'INR';
+type Region = 'IN' | 'US' | 'GLOBAL';
 type Billing = 'monthly' | 'annual';
 
 interface Tier {
   name: string;
   badge: string;
-  usdMonthly: number;
-  inrMonthly: number;
+  prices: Record<Region, number>;
   featured?: boolean;
   cta: string;
   features: { label: string; included: boolean }[];
 }
 
+const US_TIMEZONES = new Set([
+  'America/New_York',
+  'America/Detroit',
+  'America/Kentucky/Louisville',
+  'America/Indiana/Indianapolis',
+  'America/Chicago',
+  'America/Menominee',
+  'America/Denver',
+  'America/Boise',
+  'America/Phoenix',
+  'America/Los_Angeles',
+  'America/Anchorage',
+  'America/Juneau',
+  'Pacific/Honolulu',
+]);
+
+function detectInitialRegion(): Region {
+  if (typeof window === 'undefined') return 'GLOBAL';
+  try {
+    const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
+    const lang = navigator.language || '';
+    if (tz === 'Asia/Kolkata' || tz === 'Asia/Calcutta' || lang.endsWith('-IN')) {
+      return 'IN';
+    }
+    if (US_TIMEZONES.has(tz) || lang === 'en-US') {
+      return 'US';
+    }
+  } catch {
+    // Fallback to GLOBAL
+  }
+  return 'GLOBAL';
+}
+
+const REGION_LABEL: Record<Region, string> = {
+  IN: 'India (INR ₹)',
+  US: 'United States (USD $)',
+  GLOBAL: 'International (USD $)',
+};
+
 const TIERS: Tier[] = [
   {
     name: 'Growth',
-    badge: 'Most Popular · Full-Stack + Ads',
-    usdMonthly: 4990,
-    inrMonthly: 415000,
+    badge: 'Most Popular · Growing Startups & SMEs',
+    prices: { IN: 49999, US: 1499, GLOBAL: 999 },
     featured: true,
     cta: 'Choose Growth',
     features: [
-      { label: 'Custom Next.js / React Web Platform', included: true },
-      { label: 'Meta & Google Performance Ad Management', included: true },
-      { label: 'Conversion Rate Optimization & A/B Testing', included: true },
-      { label: 'Technical SEO & Content Funnels', included: true },
-      { label: 'AI Chatbot & CRM Lead Automation', included: true },
-      { label: 'Dedicated Full-Stack Pod (Weekly Sprints)', included: false },
+      { label: '12–18 hrs/mo Website Optimization & UI/UX CRO', included: true },
+      { label: 'Google Ads + Meta Ads Management & Creative Testing', included: true },
+      { label: 'Technical & Off-Page SEO (25 keywords + 2 pieces/mo)', included: true },
+      { label: 'Up to 2 AI Automation Workflows', included: true },
+      { label: 'Biweekly Optimization & Monthly Strategy Call', included: true },
+      { label: 'Dedicated Full-Stack Pod (25–35 hrs/mo)', included: false },
     ],
   },
   {
     name: 'Starter',
-    badge: 'Launch Package · Website + Funnel',
-    usdMonthly: 2990,
-    inrMonthly: 249000,
+    badge: 'Entry · Solo Founders & Early Teams',
+    prices: { IN: 24999, US: 799, GLOBAL: 499 },
     cta: 'Choose Starter',
     features: [
-      { label: 'High-Converting Brand Website or Landing System', included: true },
-      { label: 'UI/UX Design System & Mobile Optimization', included: true },
-      { label: 'Initial Meta / Google Ad Setup & Pixel Tracking', included: true },
-      { label: 'Core Technical SEO & Speed Optimization', included: true },
-      { label: 'AI Chatbot & CRM Lead Automation', included: false },
-      { label: 'Dedicated Full-Stack Pod (Weekly Sprints)', included: false },
+      { label: '5–8 hrs/mo Website Maintenance & UI Updates', included: true },
+      { label: '1 Ad Platform Management (Google or Meta)', included: true },
+      { label: 'On-Page SEO (10 keywords) + GA4 & Search Console', included: true },
+      { label: '1 Basic AI Lead / Inquiry Workflow', included: true },
+      { label: 'Biweekly Optimization & Monthly Strategy Call', included: false },
+      { label: 'Dedicated Full-Stack Pod (25–35 hrs/mo)', included: false },
     ],
   },
   {
     name: 'Performance',
-    badge: 'Scale Package · End-to-End Tech & Growth',
-    usdMonthly: 8990,
-    inrMonthly: 749000,
+    badge: 'Scale · Funded Startups & E-Commerce',
+    prices: { IN: 89999, US: 2999, GLOBAL: 1999 },
     cta: 'Choose Performance',
     features: [
-      { label: 'Custom Web App, Mobile App or SaaS Platform', included: true },
-      { label: 'Multi-Channel Paid Media (Meta, Google, YouTube, LinkedIn)', included: true },
-      { label: 'Full-Funnel CRO, Analytics & Custom Dashboards', included: true },
-      { label: 'Programmatic SEO & Authority Content Engine', included: true },
-      { label: 'Custom AI Agents & Internal Workflow Automation', included: true },
-      { label: 'Dedicated Full-Stack Pod (Weekly Sprints)', included: true },
+      { label: '25–35 hrs/mo Full-Stack Dev, CRO & UI/UX', included: true },
+      { label: 'Up to 3 Ad Channels (Google, Meta, LinkedIn/YouTube)', included: true },
+      { label: 'Full Technical & Content SEO (50 keywords + 4 pieces/mo)', included: true },
+      { label: 'Up to 4 AI Agents + Custom CRM Integrations', included: true },
+      { label: 'Weekly Performance Sprints & Priority Support', included: true },
+      { label: 'Dedicated Full-Stack Pod (25–35 hrs/mo)', included: true },
     ],
   },
 ];
 
-function formatPrice(amount: number, currency: Currency) {
-  if (currency === 'USD') {
-    return new Intl.NumberFormat('en-US', {
+const ONE_TIME_PROJECTS: {
+  name: string;
+  range: Record<Region, string>;
+}[] = [
+  { name: 'Business Website', range: { IN: '₹45K – ₹90K', US: '$2,000 – $4,000', GLOBAL: '$900 – $2,000' } },
+  { name: 'E-Commerce Storefront', range: { IN: '₹1L – ₹3L', US: '$4,000 – $10,000', GLOBAL: '$2,000 – $5,000' } },
+  { name: 'Custom Web App / SaaS', range: { IN: '₹2L – ₹6L+', US: '$8,000 – $20,000+', GLOBAL: '$4,000 – $10,000+' } },
+  { name: 'AI Automation Setup', range: { IN: '₹15K – ₹60K', US: '$750 – $3,000', GLOBAL: '$350 – $1,500' } },
+];
+
+function formatPrice(amount: number, region: Region) {
+  if (region === 'IN') {
+    return new Intl.NumberFormat('en-IN', {
       style: 'currency',
-      currency: 'USD',
+      currency: 'INR',
       maximumFractionDigits: 0,
     }).format(amount);
   }
-  return new Intl.NumberFormat('en-IN', {
+  return new Intl.NumberFormat('en-US', {
     style: 'currency',
-    currency: 'INR',
+    currency: 'USD',
     maximumFractionDigits: 0,
   }).format(amount);
 }
 
 export function PricingSection() {
-  const [currency, setCurrency] = useState<Currency>('USD');
+  const [region, setRegion] = useState<Region>(detectInitialRegion);
   const [billing, setBilling] = useState<Billing>('monthly');
+
+  useEffect(() => {
+    const controller = new AbortController();
+    const timer = window.setTimeout(() => controller.abort(), 2500);
+
+    fetch('https://ipapi.co/country_code/', { signal: controller.signal })
+      .then((res) => (res.ok ? res.text() : ''))
+      .then((code) => {
+        const clean = code.trim().toUpperCase();
+        if (clean === 'IN') setRegion('IN');
+        else if (clean === 'US') setRegion('US');
+        else if (clean.length === 2) setRegion('GLOBAL');
+      })
+      .catch(() => {
+        // Keep timezone/locale fallback silently
+      })
+      .finally(() => window.clearTimeout(timer));
+
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
+  }, []);
 
   const multiplier = billing === 'annual' ? 0.8 : 1;
 
@@ -119,15 +187,15 @@ export function PricingSection() {
           </div>
           <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px' }}>
             <p className="t-lead" style={{ color: 'var(--ink-light)' }}>
-              Transparent retainers built for your stage.
+              Fair, transparent agency retainers &amp; project builds.
             </p>
             <p className="t-body" style={{ color: 'var(--ink-muted-dark)', marginTop: '6px' }}>
-              Switch between USD ($) and INR (₹) or lock in 20% off with annual billing.
+              Automatically calibrated to your region. Ad spend, hosting &amp; taxes billed separately.
             </p>
           </div>
         </div>
 
-        {/* Controls Bar: Billing Toggle + Currency Switcher */}
+        {/* Controls Bar: Billing Toggle + Auto-Detected Region Indicator */}
         <div
           className="grid-4"
           style={{
@@ -140,7 +208,6 @@ export function PricingSection() {
             alignItems: 'center',
           }}
         >
-          {/* Billing Toggle (Cols 1-2) */}
           <div
             className="col-span-full-sm"
             style={{
@@ -203,7 +270,6 @@ export function PricingSection() {
             </span>
           </div>
 
-          {/* Currency Switcher: USD / INR (Cols 3-4) */}
           <div
             className="col-span-full-sm"
             style={{
@@ -211,62 +277,24 @@ export function PricingSection() {
               paddingLeft: '16px',
               display: 'flex',
               alignItems: 'center',
-              justifyContent: 'space-between',
-              flexWrap: 'wrap',
-              gap: '12px',
+              justifyContent: 'flex-end',
+              gap: '8px',
             }}
           >
+            <Globe size={14} style={{ color: 'var(--ink-muted-dark)' }} />
             <span className="t-micro" style={{ color: 'var(--ink-muted-dark)' }}>
-              Currency
+              Regional Pricing:
             </span>
-
-            <div
-              role="group"
-              aria-label="Currency selector"
-              style={{
-                display: 'inline-flex',
-                padding: '4px',
-                borderRadius: '999px',
-                border: '1px solid var(--hairline-dark)',
-                background: 'rgba(255, 255, 255, 0.04)',
-              }}
-            >
-              <button
-                type="button"
-                onClick={() => setCurrency('USD')}
-                className="tactile-btn t-micro"
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '999px',
-                  border: 'none',
-                  backgroundColor: currency === 'USD' ? '#f6f6f6' : 'transparent',
-                  color: currency === 'USD' ? 'var(--ink-dark)' : 'var(--ink-muted-dark)',
-                }}
-              >
-                $ USD
-              </button>
-              <button
-                type="button"
-                onClick={() => setCurrency('INR')}
-                className="tactile-btn t-micro"
-                style={{
-                  padding: '8px 16px',
-                  borderRadius: '999px',
-                  border: 'none',
-                  backgroundColor: currency === 'INR' ? '#f6f6f6' : 'transparent',
-                  color: currency === 'INR' ? 'var(--ink-dark)' : 'var(--ink-muted-dark)',
-                }}
-              >
-                ₹ INR
-              </button>
-            </div>
+            <span className="t-micro" style={{ color: 'var(--ink-light)' }}>
+              {REGION_LABEL[region]}
+            </span>
           </div>
         </div>
 
-        {/* 3 Stacked Horizontal Tier Rows */}
+        {/* 3 Stacked Monthly Retainer Rows */}
         <div style={{ position: 'relative', zIndex: 1 }}>
           {TIERS.map((tier, idx) => {
-            const rawAmount = currency === 'USD' ? tier.usdMonthly : tier.inrMonthly;
+            const rawAmount = tier.prices[region];
             const finalAmount = Math.round(rawAmount * multiplier);
 
             return (
@@ -302,13 +330,13 @@ export function PricingSection() {
 
                   <div>
                     <div className="t-h3" style={{ color: 'var(--ink-light)' }}>
-                      {formatPrice(finalAmount, currency)}
+                      {formatPrice(finalAmount, region)}
                       <span className="t-body" style={{ color: 'var(--ink-muted-dark)', marginLeft: '6px' }}>
                         / mo
                       </span>
                     </div>
                     <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginTop: '4px' }}>
-                      {currency === 'USD' ? 'excl. taxes' : 'excl. 18% GST'}
+                      {region === 'IN' ? 'excl. 18% GST · 3-mo initial commitment' : 'excl. taxes · 3-mo initial commitment'}
                     </div>
                   </div>
                 </div>
@@ -395,6 +423,46 @@ export function PricingSection() {
               </div>
             );
           })}
+        </div>
+
+        {/* One-Time Project Starting Ranges */}
+        <div style={{ position: 'relative', zIndex: 1, paddingTop: '56px' }}>
+          <div style={{ marginBottom: '24px' }}>
+            <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '6px' }}>
+              ONE-TIME PROJECT BUILDS
+            </div>
+            <p className="t-lead" style={{ color: 'var(--ink-light)' }}>
+              Need a full website, web app, or AI pipeline built from scratch?
+            </p>
+          </div>
+
+          <div
+            className="grid-4"
+            style={{
+              borderTop: '1px solid var(--hairline-dark)',
+              borderBottom: '1px solid var(--hairline-dark)',
+            }}
+          >
+            {ONE_TIME_PROJECTS.map((proj) => (
+              <div
+                key={proj.name}
+                style={{
+                  padding: '22px 16px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'space-between',
+                  gap: '12px',
+                }}
+              >
+                <span className="t-micro" style={{ color: 'var(--ink-muted-dark)' }}>
+                  {proj.name}
+                </span>
+                <span className="t-h5" style={{ color: 'var(--ink-light)' }}>
+                  {proj.range[region]}
+                </span>
+              </div>
+            ))}
+          </div>
         </div>
       </div>
     </section>
