@@ -12,7 +12,6 @@ interface IntroOverlayProps {
  */
 export function IntroOverlay({ onComplete }: IntroOverlayProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
-  const progressBarRef = useRef<HTMLDivElement | null>(null);
   const completedRef = useRef(false);
   const prefersReducedMotion = useReducedMotion();
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
@@ -32,27 +31,12 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
     const video = videoRef.current;
     if (!video) return;
 
-    let rafId = 0;
-    const syncProgress = () => {
-      if (video.duration && progressBarRef.current) {
-        const ratio = Math.min(1, video.currentTime / video.duration);
-        progressBarRef.current.style.transform = `scaleX(${ratio})`;
-      }
-      if (!completedRef.current && !video.paused && !video.ended) {
-        rafId = requestAnimationFrame(syncProgress);
-      }
-    };
-
     const startPlayback = () => {
       const playPromise = video.play();
       if (playPromise !== undefined) {
-        playPromise
-          .then(() => {
-            rafId = requestAnimationFrame(syncProgress);
-          })
-          .catch(() => {
-            setAutoplayBlocked(true);
-          });
+        playPromise.catch(() => {
+          setAutoplayBlocked(true);
+        });
       }
     };
 
@@ -69,7 +53,6 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
     }, 4500);
 
     return () => {
-      cancelAnimationFrame(rafId);
       video.removeEventListener('canplaythrough', startPlayback);
       window.clearTimeout(fallbackTimer);
     };
@@ -164,31 +147,6 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
       >
         Skip <ArrowRight size={14} />
       </button>
-
-      {/* GPU-composited progress hairline */}
-      <div
-        style={{
-          position: 'absolute',
-          left: 0,
-          right: 0,
-          bottom: 0,
-          height: '2px',
-          background: 'rgba(11, 16, 27, 0.06)',
-        }}
-      >
-        <div
-          ref={progressBarRef}
-          style={{
-            height: '100%',
-            width: '100%',
-            transformOrigin: 'left',
-            transform: 'scaleX(0)',
-            background:
-              'linear-gradient(90deg, var(--prism-amber), var(--ink-dark) 50%, var(--prism-cobalt))',
-            willChange: 'transform',
-          }}
-        />
-      </div>
     </motion.div>
   );
 }

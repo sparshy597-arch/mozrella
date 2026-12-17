@@ -48,6 +48,21 @@ export function App() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
 
   useEffect(() => {
+    if (showIntro) {
+      document.documentElement.style.overflow = 'hidden';
+      document.body.style.overflow = 'hidden';
+      window.scrollTo(0, 0);
+    } else {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    }
+    return () => {
+      document.documentElement.style.overflow = '';
+      document.body.style.overflow = '';
+    };
+  }, [showIntro]);
+
+  useEffect(() => {
     if (showIntro || prefersReducedMotion) return;
     const lenis = new Lenis({
       duration: 1.15,
@@ -138,22 +153,24 @@ export function App() {
         {showIntro && <IntroOverlay onComplete={() => setShowIntro(false)} />}
       </AnimatePresence>
 
-      {/* Fixed Top Scroll Progress Hairline */}
-      <motion.div
-        style={{
-          position: 'fixed',
-          top: 0,
-          left: 0,
-          right: 0,
-          height: '2px',
-          zIndex: 55,
-          transformOrigin: 'left',
-          scaleX,
-          background:
-            'linear-gradient(90deg, var(--prism-amber), var(--ink-dark) 50%, var(--prism-cobalt))',
-          pointerEvents: 'none',
-        }}
-      />
+      {/* Fixed Top Scroll Progress Hairline (hidden during opening video) */}
+      {!showIntro && (
+        <motion.div
+          style={{
+            position: 'fixed',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: '2px',
+            zIndex: 55,
+            transformOrigin: 'left',
+            scaleX,
+            background:
+              'linear-gradient(90deg, var(--prism-amber), var(--ink-dark) 50%, var(--prism-cobalt))',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
 
       <Navbar visible={!showIntro} />
 
