@@ -3,6 +3,7 @@ import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react'
 import { ArrowUpRight } from 'lucide-react';
 import { CASE_STUDY_DETAILS } from '../data/servicesData';
 import { MaskedReveal } from './MaskedReveal';
+import { DecryptedText, SpotlightCard } from './motion/ReactBits';
 
 interface SelectedWorkSectionProps {
   onOpenCaseStudy: (slug: string) => void;
@@ -133,7 +134,7 @@ export function SelectedWorkSection({ onOpenCaseStudy }: SelectedWorkSectionProp
           >
             <div>
               <div className="t-micro" style={{ color: 'var(--ink-muted)', marginBottom: '8px' }}>
-                03 / 04 · HORIZONTAL CASE ARCHIVE
+                <DecryptedText text="03 / 04 · HORIZONTAL CASE ARCHIVE" />
               </div>
               <MaskedReveal>
                 <h2 className="t-h2-md" style={{ color: 'var(--ink-dark)' }}>
@@ -156,7 +157,7 @@ export function SelectedWorkSection({ onOpenCaseStudy }: SelectedWorkSectionProp
             }}
           >
             {CASE_STUDY_DETAILS.map((proj) => (
-              <article
+              <SpotlightCard
                 key={proj.slug}
                 style={{
                   width: 'min(760px, 68vw)',
@@ -229,7 +230,7 @@ export function SelectedWorkSection({ onOpenCaseStudy }: SelectedWorkSectionProp
                     Open Case Study <ArrowUpRight size={15} />
                   </a>
                 </div>
-              </article>
+              </SpotlightCard>
             ))}
           </motion.div>
         </div>

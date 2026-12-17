@@ -1,6 +1,6 @@
 import { motion } from 'motion/react';
 import { BRAND } from '../config/brand';
-import { MaskedReveal } from './MaskedReveal';
+import { BlurText, DecryptedText } from './motion/ReactBits';
 
 const CHRONICLE_BEATS = [
   {
@@ -54,13 +54,11 @@ export function IntroductionSection() {
             }}
           >
             <span className="t-micro" style={{ color: 'var(--ink-muted)', display: 'block', marginBottom: '14px' }}>
-              02 / 04 · THE CHRONICLE
+              <DecryptedText text="02 / 04 · THE CHRONICLE" />
             </span>
-            <MaskedReveal>
-              <h2 className="t-h3" style={{ color: 'var(--ink-dark)' }}>
-                {BRAND.introStatement}
-              </h2>
-            </MaskedReveal>
+            <h2 className="t-h3" style={{ color: 'var(--ink-dark)' }}>
+              <BlurText text={BRAND.introStatement} />
+            </h2>
           </div>
 
           {/* Right Scrolling 3-Beat Narrative */}

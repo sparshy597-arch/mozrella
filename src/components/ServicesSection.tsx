@@ -4,6 +4,7 @@ import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { SERVICE_DETAILS } from '../data/servicesData';
 import { MaskedReveal } from './MaskedReveal';
+import { DecryptedText, Magnet, SpotlightCard } from './motion/ReactBits';
 
 interface ServicesSectionProps {
   onOpenService: (slug: string) => void;
@@ -134,59 +135,64 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
               initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-              style={{
-                backgroundColor: 'var(--surface-dark)',
-                color: 'var(--ink-light)',
-                padding: 'clamp(28px, 3.5vw, 44px)',
-                border: '1px solid var(--hairline-light)',
-              }}
             >
-              <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '12px' }}>
-                {activeService.index} · {activeService.subtags.join(' · ')}
-              </div>
-              <h3 className="t-h4" style={{ color: 'var(--ink-light)', marginBottom: '14px' }}>
-                {activeService.headline}
-              </h3>
-              <p className="t-body" style={{ color: 'var(--ink-muted-dark)', marginBottom: '22px' }}>
-                {activeService.problem}
-              </p>
-
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
-                {activeService.stack.map((tech) => (
-                  <span
-                    key={tech}
-                    className="t-micro"
-                    style={{
-                      padding: '6px 12px',
-                      border: '1px solid var(--hairline-dark)',
-                      color: 'var(--ink-light)',
-                    }}
-                  >
-                    {tech}
-                  </span>
-                ))}
-              </div>
-
-              <a
-                href={`${import.meta.env.BASE_URL}services/${activeService.slug}/`}
-                onClick={(e) => {
-                  e.preventDefault();
-                  onOpenService(activeService.slug);
-                }}
-                className="tactile-btn t-micro"
+              <SpotlightCard
                 style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '8px',
-                  padding: '13px 22px',
-                  borderRadius: '999px',
-                  backgroundColor: '#f6f6f6',
-                  color: 'var(--ink-dark)',
-                  textDecoration: 'none',
+                  backgroundColor: 'var(--surface-dark)',
+                  color: 'var(--ink-light)',
+                  padding: 'clamp(28px, 3.5vw, 44px)',
+                  border: '1px solid var(--hairline-light)',
                 }}
               >
-                Explore {activeService.title} <ArrowUpRight size={15} />
-              </a>
+                <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '12px' }}>
+                  <DecryptedText text={`${activeService.index} · ${activeService.subtags.join(' · ')}`} />
+                </div>
+                <h3 className="t-h4" style={{ color: 'var(--ink-light)', marginBottom: '14px' }}>
+                  {activeService.headline}
+                </h3>
+                <p className="t-body" style={{ color: 'var(--ink-muted-dark)', marginBottom: '22px' }}>
+                  {activeService.problem}
+                </p>
+
+                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
+                  {activeService.stack.map((tech) => (
+                    <span
+                      key={tech}
+                      className="t-micro"
+                      style={{
+                        padding: '6px 12px',
+                        border: '1px solid var(--hairline-dark)',
+                        color: 'var(--ink-light)',
+                      }}
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+
+                <Magnet>
+                  <a
+                    href={`${import.meta.env.BASE_URL}services/${activeService.slug}/`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      onOpenService(activeService.slug);
+                    }}
+                    className="tactile-btn t-micro"
+                    style={{
+                      display: 'inline-flex',
+                      alignItems: 'center',
+                      gap: '8px',
+                      padding: '13px 22px',
+                      borderRadius: '999px',
+                      backgroundColor: '#f6f6f6',
+                      color: 'var(--ink-dark)',
+                      textDecoration: 'none',
+                    }}
+                  >
+                    Explore {activeService.title} <ArrowUpRight size={15} />
+                  </a>
+                </Magnet>
+              </SpotlightCard>
             </motion.div>
           </div>
         </div>

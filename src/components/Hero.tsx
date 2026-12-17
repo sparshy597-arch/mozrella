@@ -2,6 +2,7 @@ import { useRef } from 'react';
 import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Phone, Target } from 'lucide-react';
 import { BRAND } from '../config/brand';
+import { DecryptedText, Magnet } from './motion/ReactBits';
 
 interface HeroProps {
   ready: boolean;
@@ -61,13 +62,13 @@ export function Hero({ ready }: HeroProps) {
           }}
         >
           <div className="col-span-full-sm t-micro" style={{ gridColumn: '1 / span 2', color: 'var(--ink-muted)' }}>
-            INDEPENDENT TECHNOLOGY &amp; GROWTH AGENCY
+            <DecryptedText text="INDEPENDENT TECHNOLOGY & GROWTH AGENCY" />
           </div>
           <div
             className="col-hide-sm t-micro"
             style={{ gridColumn: '3 / span 1', color: 'var(--ink-dark)', paddingLeft: '16px' }}
           >
-            01 / 04 · EDITORIAL CHRONICLE
+            <DecryptedText text="01 / 04 · EDITORIAL CHRONICLE" />
           </div>
           <div
             className="col-hide-sm t-micro"
@@ -161,42 +162,46 @@ export function Hero({ ready }: HeroProps) {
             </div>
 
             <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', alignItems: 'center' }}>
-              <a
-                href="#contact"
-                className="tactile-btn t-micro"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  padding: '14px 22px',
-                  borderRadius: '999px',
-                  backgroundColor: '#f6f6f6',
-                  color: 'var(--ink-dark)',
-                  textDecoration: 'none',
-                }}
-              >
-                Start Your Project
-                <Target size={15} />
-              </a>
+              <Magnet>
+                <a
+                  href="#contact"
+                  className="tactile-btn t-micro"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    padding: '14px 22px',
+                    borderRadius: '999px',
+                    backgroundColor: '#f6f6f6',
+                    color: 'var(--ink-dark)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  Start Your Project
+                  <Target size={15} />
+                </a>
+              </Magnet>
 
-              <a
-                href="#contact"
-                className="tactile-btn t-micro"
-                style={{
-                  display: 'inline-flex',
-                  alignItems: 'center',
-                  gap: '10px',
-                  padding: '14px 22px',
-                  borderRadius: '999px',
-                  backgroundColor: 'transparent',
-                  color: 'var(--ink-light)',
-                  border: '1px solid var(--hairline-dark)',
-                  textDecoration: 'none',
-                }}
-              >
-                Book a Strategy Call
-                <Phone size={15} />
-              </a>
+              <Magnet>
+                <a
+                  href="#contact"
+                  className="tactile-btn t-micro"
+                  style={{
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    gap: '10px',
+                    padding: '14px 22px',
+                    borderRadius: '999px',
+                    backgroundColor: 'transparent',
+                    color: 'var(--ink-light)',
+                    border: '1px solid var(--hairline-dark)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  Book a Strategy Call
+                  <Phone size={15} />
+                </a>
+              </Magnet>
             </div>
           </motion.div>
 
