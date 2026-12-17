@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://sparshh.xyz/mozrella/sitemap.xml
+Sitemap: https://mozrella.com/sitemap.xml
