@@ -1,14 +1,16 @@
 import { useState } from 'react';
-import { motion } from 'motion/react';
+import { AnimatePresence, motion } from 'motion/react';
 import { ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { SERVICE_DETAILS } from '../data/servicesData';
 import { MaskedReveal } from './MaskedReveal';
-import { DecryptedText, Magnet, SpotlightCard } from './motion/ReactBits';
+import { Magnet, SpotlightCard } from './motion/ReactBits';
 
 interface ServicesSectionProps {
   onOpenService: (slug: string) => void;
 }
+
+const EASE_FLUID = [0.22, 1, 0.36, 1] as const;
 
 export function ServicesSection({ onOpenService }: ServicesSectionProps) {
   const [activeIdx, setActiveIdx] = useState(0);
@@ -54,12 +56,12 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
           </div>
         </div>
 
-        {/* Concept A Editorial Index (Left 2 cols) + Sticky Detail Panel (Right 2 cols) */}
+        {/* Editorial Index (Left 2 cols) + Smooth Crossfade Detail Panel (Right 2 cols) */}
         <div
           className="grid-4"
           style={{ position: 'relative', zIndex: 1, gap: '32px 0', alignItems: 'start' }}
         >
-          {/* Left: 6 Numbered Editorial Index Rows */}
+          {/* Left: 6 Numbered Editorial Index Rows with Sliding Spring Highlight */}
           <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2', paddingRight: '20px' }}>
             {SERVICE_DETAILS.map((svc, idx) => {
               const active = idx === activeIdx;
@@ -67,21 +69,39 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
                 <div
                   key={svc.slug}
                   style={{
+                    position: 'relative',
                     borderTop: '1px solid var(--hairline-light)',
                     borderBottom:
                       idx === SERVICE_DETAILS.length - 1 ? '1px solid var(--hairline-light)' : 'none',
                   }}
                 >
+                  {active && (
+                    <motion.div
+                      layoutId="active-service-row"
+                      transition={{ type: 'spring', bounce: 0, duration: 0.34 }}
+                      style={{
+                        position: 'absolute',
+                        inset: 0,
+                        backgroundColor: 'rgba(11, 16, 27, 0.045)',
+                        borderLeft: '2px solid var(--ink-dark)',
+                        pointerEvents: 'none',
+                      }}
+                    />
+                  )}
+
                   <button
                     type="button"
                     onMouseEnter={() => setActiveIdx(idx)}
+                    onFocus={() => setActiveIdx(idx)}
                     onClick={() => setActiveIdx(idx)}
                     className="tactile-btn"
                     style={{
+                      position: 'relative',
+                      zIndex: 1,
                       width: '100%',
                       background: 'transparent',
                       border: 'none',
-                      padding: '22px 0',
+                      padding: '22px 14px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -89,10 +109,21 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
                       gap: '12px',
                     }}
                   >
-                    <div style={{ display: 'flex', alignItems: 'baseline', gap: '16px' }}>
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'baseline',
+                        gap: '16px',
+                        transform: active ? 'translateX(6px)' : 'translateX(0px)',
+                        transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1)',
+                      }}
+                    >
                       <span
                         className="t-micro"
-                        style={{ color: active ? 'var(--ink-dark)' : 'var(--ink-muted)' }}
+                        style={{
+                          color: active ? 'var(--ink-dark)' : 'var(--ink-muted)',
+                          transition: 'color 220ms ease',
+                        }}
                       >
                         {svc.index}
                       </span>
@@ -100,7 +131,7 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
                         className="t-h5"
                         style={{
                           color: active ? 'var(--ink-dark)' : 'var(--ink-muted)',
-                          transition: 'color 180ms ease',
+                          transition: 'color 220ms ease',
                         }}
                       >
                         {svc.title}
@@ -110,8 +141,9 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
                       size={18}
                       style={{
                         color: active ? 'var(--ink-dark)' : 'var(--ink-muted)',
-                        transform: active ? 'translateX(4px)' : 'none',
-                        transition: 'transform 200ms ease',
+                        transform: active ? 'translateX(0px)' : 'translateX(-6px)',
+                        opacity: active ? 1 : 0.4,
+                        transition: 'transform 260ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease, color 220ms ease',
                       }}
                     />
                   </button>
@@ -120,80 +152,96 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
             })}
           </div>
 
-          {/* Right: Sticky Editorial Detail Card */}
+          {/* Right: Sticky Dark Card (stays mounted; inner content crossfades smoothly) */}
           <div
-            className="col-span-full-sm"
+            className="col-span-full-sm sticky-desktop"
             style={{
               gridColumn: '3 / span 2',
               paddingLeft: '16px',
-              position: 'sticky',
-              top: '96px',
             }}
           >
-            <motion.div
-              key={activeService.slug}
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
+            <SpotlightCard
+              style={{
+                backgroundColor: 'var(--surface-dark)',
+                color: 'var(--ink-light)',
+                padding: 'clamp(28px, 3.5vw, 44px)',
+                border: '1px solid var(--hairline-light)',
+                minHeight: '390px',
+                display: 'flex',
+                flexDirection: 'column',
+                justifyContent: 'space-between',
+              }}
             >
-              <SpotlightCard
-                style={{
-                  backgroundColor: 'var(--surface-dark)',
-                  color: 'var(--ink-light)',
-                  padding: 'clamp(28px, 3.5vw, 44px)',
-                  border: '1px solid var(--hairline-light)',
-                }}
-              >
-                <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '12px' }}>
-                  <DecryptedText text={`${activeService.index} · ${activeService.subtags.join(' · ')}`} />
-                </div>
-                <h3 className="t-h4" style={{ color: 'var(--ink-light)', marginBottom: '14px' }}>
-                  {activeService.headline}
-                </h3>
-                <p className="t-body" style={{ color: 'var(--ink-muted-dark)', marginBottom: '22px' }}>
-                  {activeService.problem}
-                </p>
+              <AnimatePresence mode="wait" initial={false}>
+                <motion.div
+                  key={activeService.slug}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -6 }}
+                  transition={{ duration: 0.2, ease: EASE_FLUID }}
+                  style={{
+                    display: 'flex',
+                    flexDirection: 'column',
+                    justifyContent: 'space-between',
+                    flex: 1,
+                    gap: '24px',
+                  }}
+                >
+                  <div>
+                    <div className="t-micro" style={{ color: 'var(--ink-muted-dark)', marginBottom: '12px' }}>
+                      {activeService.index} · {activeService.subtags.join(' · ')}
+                    </div>
+                    <h3 className="t-h4" style={{ color: 'var(--ink-light)', marginBottom: '14px' }}>
+                      {activeService.headline}
+                    </h3>
+                    <p className="t-body" style={{ color: 'var(--ink-muted-dark)', marginBottom: '22px' }}>
+                      {activeService.problem}
+                    </p>
 
-                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', marginBottom: '28px' }}>
-                  {activeService.stack.map((tech) => (
-                    <span
-                      key={tech}
-                      className="t-micro"
-                      style={{
-                        padding: '6px 12px',
-                        border: '1px solid var(--hairline-dark)',
-                        color: 'var(--ink-light)',
-                      }}
-                    >
-                      {tech}
-                    </span>
-                  ))}
-                </div>
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
+                      {activeService.stack.map((tech) => (
+                        <span
+                          key={tech}
+                          className="t-micro"
+                          style={{
+                            padding: '6px 12px',
+                            border: '1px solid var(--hairline-dark)',
+                            color: 'var(--ink-light)',
+                          }}
+                        >
+                          {tech}
+                        </span>
+                      ))}
+                    </div>
+                  </div>
 
-                <Magnet>
-                  <a
-                    href={`${import.meta.env.BASE_URL}services/${activeService.slug}/`}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onOpenService(activeService.slug);
-                    }}
-                    className="tactile-btn t-micro"
-                    style={{
-                      display: 'inline-flex',
-                      alignItems: 'center',
-                      gap: '8px',
-                      padding: '13px 22px',
-                      borderRadius: '999px',
-                      backgroundColor: '#f6f6f6',
-                      color: 'var(--ink-dark)',
-                      textDecoration: 'none',
-                    }}
-                  >
-                    Explore {activeService.title} <ArrowUpRight size={15} />
-                  </a>
-                </Magnet>
-              </SpotlightCard>
-            </motion.div>
+                  <div>
+                    <Magnet>
+                      <a
+                        href={`${import.meta.env.BASE_URL}services/${activeService.slug}/`}
+                        onClick={(e) => {
+                          e.preventDefault();
+                          onOpenService(activeService.slug);
+                        }}
+                        className="tactile-btn t-micro"
+                        style={{
+                          display: 'inline-flex',
+                          alignItems: 'center',
+                          gap: '8px',
+                          padding: '13px 22px',
+                          borderRadius: '999px',
+                          backgroundColor: '#f6f6f6',
+                          color: 'var(--ink-dark)',
+                          textDecoration: 'none',
+                        }}
+                      >
+                        Explore {activeService.title} <ArrowUpRight size={15} />
+                      </a>
+                    </Magnet>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </SpotlightCard>
           </div>
         </div>
       </div>
