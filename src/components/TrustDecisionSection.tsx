@@ -65,7 +65,7 @@ export function TrustDecisionSection() {
 
         {/* 4 Compact Columns */}
         <div
-          className="grid-4"
+          className="grid-4 mobile-1col"
           style={{
             position: 'relative',
             zIndex: 1,
@@ -102,7 +102,7 @@ export function TrustDecisionSection() {
 
         {/* Decision Micro-FAQ Bar */}
         <div
-          className="grid-4"
+          className="grid-4 mobile-1col"
           style={{
             position: 'relative',
             zIndex: 1,
@@ -117,7 +117,7 @@ export function TrustDecisionSection() {
             </span>
           </div>
           {INQUIRY_STEPS.map((s) => (
-            <div key={s.step} style={{ paddingLeft: '16px', paddingRight: '16px' }}>
+            <div key={s.step} className="col-span-full-sm" style={{ paddingLeft: '16px', paddingRight: '16px' }}>
               <span className="t-micro" style={{ color: 'var(--ink-muted)' }}>
                 {s.step}
               </span>

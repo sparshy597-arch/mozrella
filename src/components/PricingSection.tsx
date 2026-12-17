@@ -271,7 +271,7 @@ export function PricingSection() {
           </div>
 
           <div
-            className="col-span-full-sm"
+            className="col-span-full-sm mobile-align-left"
             style={{
               gridColumn: '3 / span 2',
               paddingLeft: '16px',
@@ -376,7 +376,7 @@ export function PricingSection() {
 
                 {/* Col 4: 3-dot indicator + CTA Pill */}
                 <div
-                  className="col-span-full-sm"
+                  className="col-span-full-sm mobile-align-left"
                   style={{
                     gridColumn: '4 / span 1',
                     paddingLeft: '16px',
@@ -437,7 +437,7 @@ export function PricingSection() {
           </div>
 
           <div
-            className="grid-4"
+            className="grid-4 mobile-1col"
             style={{
               borderTop: '1px solid var(--hairline-dark)',
               borderBottom: '1px solid var(--hairline-dark)',

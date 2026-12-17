@@ -103,12 +103,13 @@ export function Hero({ ready }: HeroProps) {
         >
           <h1
             style={{
-              fontSize: 'clamp(3.6rem, 13.8vw, 12.8rem)',
+              fontSize: 'clamp(2.45rem, 12vw, 12.8rem)',
               fontWeight: 800,
-              lineHeight: 0.84,
+              lineHeight: 0.86,
               letterSpacing: '-0.03em',
               margin: 0,
               color: 'var(--ink-dark)',
+              wordBreak: 'keep-all',
             }}
           >
             {BRAND.legalName}
@@ -122,7 +123,6 @@ export function Hero({ ready }: HeroProps) {
             position: 'relative',
             zIndex: 1,
             border: '1px solid var(--hairline-light)',
-            minHeight: '420px',
           }}
         >
           {/* Left Dark Half (#0B101B) */}

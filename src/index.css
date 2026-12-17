@@ -233,6 +233,10 @@ select {
 }
 
 @media (max-width: 809px) {
+  html,
+  body {
+    overflow-x: clip;
+  }
   .grid-4 {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -241,6 +245,19 @@ select {
   }
   .col-span-full-sm {
     grid-column: 1 / -1 !important;
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+  }
+  .mobile-align-left {
+    align-items: flex-start !important;
+    justify-content: flex-start !important;
+    text-align: left !important;
+  }
+}
+
+@media (max-width: 560px) {
+  .mobile-1col {
+    grid-template-columns: minmax(0, 1fr) !important;
   }
 }
 

@@ -392,7 +392,7 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
               </a>
             </div>
 
-            <div style={{ paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div className="col-span-full-sm" style={{ paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <span className="t-micro" style={{ color: 'var(--ink-muted)' }}>
                 (Links)
               </span>
@@ -413,7 +413,7 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
               </a>
             </div>
 
-            <div style={{ paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
+            <div className="col-span-full-sm" style={{ paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>
               <span className="t-micro" style={{ color: 'var(--ink-muted)' }}>
                 (Capabilities)
               </span>
