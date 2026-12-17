@@ -177,7 +177,9 @@ export function Hero({ ready }: HeroProps) {
 
               <Magnet>
                 <a
-                  href="#contact"
+                  href={`${BRAND.whatsappUrl}?text=${encodeURIComponent("Hi MOZRELLA®, I'd like to book a strategy call.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="tactile-btn t-micro"
                   style={{
                     display: 'inline-flex',

@@ -272,23 +272,45 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
                 </p>
               )}
 
-              <button
-                type="submit"
-                disabled={submitting}
-                className="tactile-btn t-micro"
-                style={{
-                  width: '100%',
-                  marginTop: '24px',
-                  padding: '18px 24px',
-                  borderRadius: '999px',
-                  border: 'none',
-                  backgroundColor: '#f6f6f6',
-                  color: 'var(--ink-dark)',
-                  opacity: submitting ? 0.7 : 1,
-                }}
-              >
-                {submitting ? 'Preparing Brief...' : 'Start Your Project'}
-              </button>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '24px' }}>
+                <button
+                  type="submit"
+                  disabled={submitting}
+                  className="tactile-btn t-micro"
+                  style={{
+                    flex: '1 1 240px',
+                    padding: '18px 24px',
+                    borderRadius: '999px',
+                    border: 'none',
+                    backgroundColor: '#f6f6f6',
+                    color: 'var(--ink-dark)',
+                    opacity: submitting ? 0.7 : 1,
+                  }}
+                >
+                  {submitting ? 'Preparing Brief...' : 'Start Your Project'}
+                </button>
+
+                <a
+                  href={`${BRAND.whatsappUrl}?text=${encodeURIComponent("Hi MOZRELLA®, I'd like to discuss a project / book a call.")}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="tactile-btn t-micro"
+                  style={{
+                    flex: '0 1 auto',
+                    display: 'inline-flex',
+                    alignItems: 'center',
+                    justifyContent: 'center',
+                    padding: '18px 28px',
+                    borderRadius: '999px',
+                    border: '1px solid var(--hairline-dark)',
+                    backgroundColor: 'transparent',
+                    color: 'var(--ink-light)',
+                    textDecoration: 'none',
+                  }}
+                >
+                  WhatsApp: {BRAND.phone} ↗
+                </a>
+              </div>
             </form>
           )}
         </div>
@@ -319,12 +341,28 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
                 <BrandMark size={24} />
                 <span style={{ fontWeight: 900, fontSize: '1.1rem' }}>{BRAND.legalName}</span>
               </div>
-              <div className="t-h5" style={{ color: 'var(--ink-dark)' }}>
+              <a
+                href={`mailto:${BRAND.email}`}
+                className="t-h5"
+                style={{ color: 'var(--ink-dark)', textDecoration: 'none', display: 'block' }}
+              >
                 {BRAND.email}
-              </div>
-              <div className="t-body" style={{ color: 'var(--ink-muted)', marginTop: '6px' }}>
-                {BRAND.phone}
-              </div>
+              </a>
+              <a
+                href={BRAND.whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="t-body"
+                style={{
+                  color: 'var(--ink-muted)',
+                  marginTop: '6px',
+                  display: 'inline-block',
+                  textDecoration: 'underline',
+                  textUnderlineOffset: '3px',
+                }}
+              >
+                WhatsApp: {BRAND.phone}
+              </a>
             </div>
 
             <div style={{ paddingLeft: '16px', display: 'flex', flexDirection: 'column', gap: '10px' }}>

@@ -2,8 +2,9 @@ export const BRAND = {
   name: 'MOZRELLA',
   legalName: 'MOZRELLA®',
   year: '2026',
-  email: 'hello@mozrella.co',
-  phone: '+91 96961 01009',
+  email: 'ns@mozrella.com',
+  phone: '+91 9696101009',
+  whatsappUrl: 'https://wa.me/919696101009',
   heroStats: [
     { value: '2026', label: 'established since' },
     { value: '50+', label: 'brands & products launched' },

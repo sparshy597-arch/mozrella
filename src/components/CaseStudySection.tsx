@@ -371,7 +371,9 @@ export function CaseStudySection() {
                 <ArrowUpRight size={15} />
               </a>
               <a
-                href="#contact"
+                href={`${BRAND.whatsappUrl}?text=${encodeURIComponent("Hi MOZRELLA®, I'd like to book a meeting.")}`}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="tactile-btn t-micro"
                 style={{
                   display: 'inline-flex',
