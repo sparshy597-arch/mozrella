@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'motion/react';
 import { Plus, Minus, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { SERVICE_DETAILS } from '../data/servicesData';
+import { MaskedReveal } from './MaskedReveal';
 
 interface ServicesSectionProps {
   onOpenService: (slug: string) => void;
@@ -36,9 +37,11 @@ export function ServicesSection({ onOpenService }: ServicesSectionProps) {
           style={{ position: 'relative', zIndex: 1, paddingBottom: '44px', gap: '24px 0', alignItems: 'start' }}
         >
           <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2', paddingRight: '16px' }}>
-            <h2 className="t-h2-md" style={{ color: 'var(--ink-dark)' }}>
-              Services
-            </h2>
+            <MaskedReveal>
+              <h2 className="t-h2-md" style={{ color: 'var(--ink-dark)' }}>
+                Services
+              </h2>
+            </MaskedReveal>
           </div>
 
           <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px', paddingRight: '16px' }}>

@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Check, X, Sparkles } from 'lucide-react';
+import { MaskedReveal } from './MaskedReveal';
 
 type Currency = 'USD' | 'INR';
 type Billing = 'monthly' | 'annual';
@@ -110,9 +111,11 @@ export function PricingSection() {
           style={{ position: 'relative', zIndex: 1, paddingBottom: '44px', gap: '20px 0', alignItems: 'end' }}
         >
           <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2' }}>
-            <h2 className="t-h2-md" style={{ color: 'var(--ink-light)' }}>
-              Pricing
-            </h2>
+            <MaskedReveal>
+              <h2 className="t-h2-md" style={{ color: 'var(--ink-light)' }}>
+                Pricing
+              </h2>
+            </MaskedReveal>
           </div>
           <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px' }}>
             <p className="t-lead" style={{ color: 'var(--ink-light)' }}>

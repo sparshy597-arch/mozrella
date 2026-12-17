@@ -1,3 +1,6 @@
+import { motion } from 'motion/react';
+import { MaskedReveal } from './MaskedReveal';
+
 const STEPS = [
   {
     num: '01',
@@ -47,9 +50,11 @@ export function ProcessSection() {
           style={{ position: 'relative', zIndex: 1, paddingBottom: '48px', gap: '20px 0', alignItems: 'end' }}
         >
           <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2' }}>
-            <h2 className="t-h2-md" style={{ color: 'var(--ink-dark)' }}>
-              Our Process
-            </h2>
+            <MaskedReveal>
+              <h2 className="t-h2-md" style={{ color: 'var(--ink-dark)' }}>
+                Our Process
+              </h2>
+            </MaskedReveal>
           </div>
           <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px' }}>
             <p className="t-lead" style={{ color: 'var(--ink-muted)' }}>
@@ -68,9 +73,13 @@ export function ProcessSection() {
             borderBottom: '1px solid var(--hairline-light)',
           }}
         >
-          {STEPS.map((step) => (
-            <div
+          {STEPS.map((step, idx) => (
+            <motion.div
               key={step.num}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.25 }}
+              transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               style={{
                 padding: '28px 18px 34px',
                 display: 'flex',
@@ -91,7 +100,7 @@ export function ProcessSection() {
                   {step.desc}
                 </p>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

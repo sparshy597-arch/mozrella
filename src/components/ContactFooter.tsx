@@ -3,6 +3,7 @@ import { Check } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { BrandMark } from './BrandMark';
 import { trackEvent } from '../utils/analytics';
+import { MaskedReveal } from './MaskedReveal';
 
 const SERVICE_OPTIONS = [
   'Web / App Dev',
@@ -107,9 +108,11 @@ export function ContactFooter({ preselectedService }: ContactFooterProps) {
             style={{ position: 'relative', zIndex: 1, paddingBottom: '56px', gap: '24px 0', alignItems: 'end' }}
           >
             <div className="col-span-full-sm" style={{ gridColumn: '1 / span 2' }}>
-              <h2 className="t-h2-lg" style={{ color: 'var(--ink-light)' }}>
-                Contact
-              </h2>
+              <MaskedReveal>
+                <h2 className="t-h2-lg" style={{ color: 'var(--ink-light)' }}>
+                  Contact
+                </h2>
+              </MaskedReveal>
             </div>
             <div className="col-span-full-sm" style={{ gridColumn: '3 / span 2', paddingLeft: '16px' }}>
               <p className="t-h4" style={{ color: 'var(--ink-light)' }}>

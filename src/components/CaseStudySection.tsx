@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { Calendar, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../config/brand';
+import { MaskedReveal } from './MaskedReveal';
 
 const BAR_HEIGHTS = [
   14, 15, 16, 17, 19, 21, 23, 26, 29, 33, 38, 44, 51, 59, 68, 78, 88, 96, 100,
@@ -32,9 +33,11 @@ export function CaseStudySection() {
 
         {/* Giant Dark Title */}
         <div style={{ position: 'relative', zIndex: 1, paddingBottom: '64px' }}>
-          <h2 className="t-h2-lg" style={{ color: 'var(--ink-light)' }}>
-            Case Study
-          </h2>
+          <MaskedReveal>
+            <h2 className="t-h2-lg" style={{ color: 'var(--ink-light)' }}>
+              Case Study
+            </h2>
+          </MaskedReveal>
         </div>
 
         {/* Challenge Row */}

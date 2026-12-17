@@ -1,4 +1,5 @@
 import { BRAND } from '../config/brand';
+import { MaskedReveal } from './MaskedReveal';
 
 export function IntroductionSection() {
   return (
@@ -32,9 +33,11 @@ export function IntroductionSection() {
             </span>
           </div>
           <div className="col-span-full-sm" style={{ gridColumn: '2 / span 3', paddingRight: '16px' }}>
-            <h2 className="t-h3" style={{ color: 'var(--ink-dark)' }}>
-              {BRAND.introStatement}
-            </h2>
+            <MaskedReveal>
+              <h2 className="t-h3" style={{ color: 'var(--ink-dark)' }}>
+                {BRAND.introStatement}
+              </h2>
+            </MaskedReveal>
           </div>
         </div>
 

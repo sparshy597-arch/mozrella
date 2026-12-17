@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { AnimatePresence } from 'motion/react';
+import { AnimatePresence, motion, useReducedMotion, useScroll, useSpring } from 'motion/react';
+import Lenis from 'lenis';
 import { IntroOverlay } from './components/IntroOverlay';
 import { Navbar } from './components/Navbar';
 import { Hero } from './components/Hero';
@@ -42,6 +43,30 @@ export function App() {
   const [route, setRoute] = useState<RouteState>(parsePath);
   const [showIntro, setShowIntro] = useState(() => parsePath().kind === 'home');
   const [preselectedService, setPreselectedService] = useState<string | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll();
+  const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
+
+  useEffect(() => {
+    if (prefersReducedMotion) return;
+    const lenis = new Lenis({
+      duration: 1.15,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true,
+    });
+
+    let rafId = 0;
+    const raf = (time: number) => {
+      lenis.raf(time);
+      rafId = requestAnimationFrame(raf);
+    };
+    rafId = requestAnimationFrame(raf);
+
+    return () => {
+      cancelAnimationFrame(rafId);
+      lenis.destroy();
+    };
+  }, [prefersReducedMotion]);
 
   useEffect(() => {
     const onPopState = () => {
@@ -98,6 +123,23 @@ export function App() {
       <AnimatePresence mode="wait">
         {showIntro && <IntroOverlay onComplete={() => setShowIntro(false)} />}
       </AnimatePresence>
+
+      {/* Fixed Top Scroll Progress Hairline */}
+      <motion.div
+        style={{
+          position: 'fixed',
+          top: 0,
+          left: 0,
+          right: 0,
+          height: '2px',
+          zIndex: 55,
+          transformOrigin: 'left',
+          scaleX,
+          background:
+            'linear-gradient(90deg, var(--prism-amber), var(--ink-dark) 50%, var(--prism-cobalt))',
+          pointerEvents: 'none',
+        }}
+      />
 
       <Navbar visible={!showIntro} />
 

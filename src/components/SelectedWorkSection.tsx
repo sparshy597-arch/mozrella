@@ -1,5 +1,7 @@
+import { motion } from 'motion/react';
 import { ArrowUpRight } from 'lucide-react';
 import { CASE_STUDY_DETAILS } from '../data/servicesData';
+import { MaskedReveal } from './MaskedReveal';
 
 interface SelectedWorkSectionProps {
   onOpenCaseStudy: (slug: string) => void;
@@ -32,9 +34,11 @@ export function SelectedWorkSection({ onOpenCaseStudy }: SelectedWorkSectionProp
           style={{ position: 'relative', zIndex: 1, paddingBottom: '44px', gap: '20px 0', alignItems: 'end' }}
         >
           <div className="col-span-full-sm" style={{ gridColumn: '1 / span 3' }}>
-            <h2 className="t-h2-lg" style={{ color: 'var(--ink-dark)' }}>
-              Selected Work
-            </h2>
+            <MaskedReveal>
+              <h2 className="t-h2-lg" style={{ color: 'var(--ink-dark)' }}>
+                Selected Work
+              </h2>
+            </MaskedReveal>
           </div>
           <div
             className="col-span-full-sm"
@@ -59,9 +63,13 @@ export function SelectedWorkSection({ onOpenCaseStudy }: SelectedWorkSectionProp
 
         {/* 3 Horizontal 4-Column Project Rows */}
         <div style={{ position: 'relative', zIndex: 1 }}>
-          {CASE_STUDY_DETAILS.map((proj) => (
-            <div
+          {CASE_STUDY_DETAILS.map((proj, idx) => (
+            <motion.div
               key={proj.slug}
+              initial={{ opacity: 0, y: 24 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.2 }}
+              transition={{ duration: 0.6, delay: idx * 0.08, ease: [0.22, 1, 0.36, 1] }}
               className="grid-4"
               style={{
                 borderTop: '1px solid var(--hairline-light)',
@@ -144,7 +152,7 @@ export function SelectedWorkSection({ onOpenCaseStudy }: SelectedWorkSectionProp
                   </div>
                 </div>
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
       </div>

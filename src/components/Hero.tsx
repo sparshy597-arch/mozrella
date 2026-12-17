@@ -1,5 +1,5 @@
 import { useRef } from 'react';
-import { motion } from 'motion/react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Phone, Target } from 'lucide-react';
 import { BRAND } from '../config/brand';
 
@@ -8,7 +8,17 @@ interface HeroProps {
 }
 
 export function Hero({ ready }: HeroProps) {
+  const heroRef = useRef<HTMLElement | null>(null);
   const heroVideoRef = useRef<HTMLVideoElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+
+  const { scrollYProgress } = useScroll({
+    target: heroRef,
+    offset: ['start start', 'end start'],
+  });
+  const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, -52]);
+  const wordmarkOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0.35]);
+  const stageScale = useTransform(scrollYProgress, [0, 1], [1, 1.045]);
 
   const handleLoadedMetadata = () => {
     const video = heroVideoRef.current;
@@ -18,6 +28,7 @@ export function Hero({ ready }: HeroProps) {
 
   return (
     <section
+      ref={heroRef}
       id="top"
       className="grid-shell"
       style={{
@@ -50,7 +61,12 @@ export function Hero({ ready }: HeroProps) {
         >
           <motion.div
             className="col-span-full-sm"
-            style={{ gridColumn: '1 / span 3', paddingRight: '16px' }}
+            style={{
+              gridColumn: '1 / span 3',
+              paddingRight: '16px',
+              y: prefersReducedMotion ? 0 : wordmarkY,
+              opacity: prefersReducedMotion ? 1 : wordmarkOpacity,
+            }}
             initial={{ opacity: 0, y: 18 }}
             animate={ready ? { opacity: 1, y: 0 } : { opacity: 0, y: 18 }}
             transition={{ type: 'spring', bounce: 0, duration: 0.45, delay: 0.05 }}
@@ -134,7 +150,7 @@ export function Hero({ ready }: HeroProps) {
             overflow: 'hidden',
           }}
         >
-          <video
+          <motion.video
             ref={heroVideoRef}
             src={`${import.meta.env.BASE_URL}logo-intro.mp4`}
             muted
@@ -148,6 +164,7 @@ export function Hero({ ready }: HeroProps) {
               objectFit: 'cover',
               display: 'block',
               pointerEvents: 'none',
+              scale: prefersReducedMotion ? 1 : stageScale,
             }}
           />
 
