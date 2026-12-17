@@ -8,14 +8,13 @@ interface IntroOverlayProps {
 
 /**
  * Full-viewport opening sequence that plays the startup's 4K liquid-glass
- * logo animation seamlessly on the matching #E6E5E8 canvas before handing off
- * to the hero section.
+ * logo animation with zero React re-renders during playback.
  */
 export function IntroOverlay({ onComplete }: IntroOverlayProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
+  const progressBarRef = useRef<HTMLDivElement | null>(null);
   const completedRef = useRef(false);
   const prefersReducedMotion = useReducedMotion();
-  const [progress, setProgress] = useState(0);
   const [autoplayBlocked, setAutoplayBlocked] = useState(false);
 
   const finishIntro = () => {
@@ -26,36 +25,55 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
 
   useEffect(() => {
     if (prefersReducedMotion) {
-      const timer = window.setTimeout(finishIntro, 180);
+      const timer = window.setTimeout(finishIntro, 150);
       return () => window.clearTimeout(timer);
     }
 
     const video = videoRef.current;
     if (!video) return;
 
-    video.currentTime = 0;
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        setAutoplayBlocked(true);
-      });
+    let rafId = 0;
+    const syncProgress = () => {
+      if (video.duration && progressBarRef.current) {
+        const ratio = Math.min(1, video.currentTime / video.duration);
+        progressBarRef.current.style.transform = `scaleX(${ratio})`;
+      }
+      if (!completedRef.current && !video.paused && !video.ended) {
+        rafId = requestAnimationFrame(syncProgress);
+      }
+    };
+
+    const startPlayback = () => {
+      const playPromise = video.play();
+      if (playPromise !== undefined) {
+        playPromise
+          .then(() => {
+            rafId = requestAnimationFrame(syncProgress);
+          })
+          .catch(() => {
+            setAutoplayBlocked(true);
+          });
+      }
+    };
+
+    if (video.readyState >= 3) {
+      startPlayback();
+    } else {
+      video.addEventListener('canplay', startPlayback, { once: true });
     }
 
-    // Safety fallback in case the video stalls on slow connections
     const fallbackTimer = window.setTimeout(() => {
-      if (!completedRef.current && video.paused && !autoplayBlocked) {
+      if (!completedRef.current && video.paused) {
         finishIntro();
       }
     }, 4500);
 
-    return () => window.clearTimeout(fallbackTimer);
+    return () => {
+      cancelAnimationFrame(rafId);
+      video.removeEventListener('canplay', startPlayback);
+      window.clearTimeout(fallbackTimer);
+    };
   }, [prefersReducedMotion]);
-
-  const handleTimeUpdate = () => {
-    const video = videoRef.current;
-    if (!video || !video.duration) return;
-    setProgress(Math.min(1, video.currentTime / video.duration));
-  };
 
   const handleManualPlay = () => {
     const video = videoRef.current;
@@ -72,8 +90,7 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
       initial={{ opacity: 1 }}
       exit={{
         opacity: 0,
-        scale: 0.97,
-        transition: { duration: 0.55, ease: [0.22, 1, 0.36, 1] },
+        transition: { duration: 0.42, ease: [0.22, 1, 0.36, 1] },
       }}
       style={{
         position: 'fixed',
@@ -84,16 +101,18 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
         alignItems: 'center',
         justifyContent: 'center',
         overflow: 'hidden',
+        willChange: 'opacity',
       }}
       aria-label="Opening brand animation"
     >
       <video
         ref={videoRef}
         src={`${import.meta.env.BASE_URL}logo-intro.mp4`}
+        poster={`${import.meta.env.BASE_URL}hero-logo.jpg`}
         muted
         playsInline
+        disablePictureInPicture
         preload="auto"
-        onTimeUpdate={handleTimeUpdate}
         onEnded={finishIntro}
         onError={finishIntro}
         style={{
@@ -101,6 +120,7 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
           height: '100%',
           objectFit: 'contain',
           pointerEvents: 'none',
+          transform: 'translateZ(0)',
         }}
       />
 
@@ -118,7 +138,7 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
             borderRadius: '999px',
             fontSize: '0.95rem',
             fontWeight: 500,
-            color: 'var(--ink)',
+            color: 'var(--ink-dark)',
           }}
         >
           Play Intro <ArrowRight size={16} />
@@ -140,13 +160,13 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
           borderRadius: '999px',
           fontSize: '0.82rem',
           fontWeight: 500,
-          color: 'var(--ink-secondary)',
+          color: 'var(--ink-muted)',
         }}
       >
         Skip <ArrowRight size={14} />
       </button>
 
-      {/* Subtle progress hairline */}
+      {/* GPU-composited progress hairline */}
       <div
         style={{
           position: 'absolute',
@@ -158,12 +178,15 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
         }}
       >
         <div
+          ref={progressBarRef}
           style={{
             height: '100%',
-            width: `${progress * 100}%`,
+            width: '100%',
+            transformOrigin: 'left',
+            transform: 'scaleX(0)',
             background:
-              'linear-gradient(90deg, var(--prism-amber), var(--ink) 50%, var(--prism-cobalt))',
-            transition: 'width 80ms linear',
+              'linear-gradient(90deg, var(--prism-amber), var(--ink-dark) 50%, var(--prism-cobalt))',
+            willChange: 'transform',
           }}
         />
       </div>

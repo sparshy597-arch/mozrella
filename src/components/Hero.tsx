@@ -12,7 +12,6 @@ const EASE_EDITORIAL = [0.22, 1, 0.36, 1] as const;
 
 export function Hero({ ready }: HeroProps) {
   const heroRef = useRef<HTMLElement | null>(null);
-  const heroVideoRef = useRef<HTMLVideoElement | null>(null);
   const prefersReducedMotion = useReducedMotion();
 
   const { scrollYProgress } = useScroll({
@@ -22,12 +21,6 @@ export function Hero({ ready }: HeroProps) {
   const wordmarkScale = useTransform(scrollYProgress, [0, 0.8], [1, 0.88]);
   const wordmarkY = useTransform(scrollYProgress, [0, 1], [0, -40]);
   const videoScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
-
-  const handleLoadedMetadata = () => {
-    const video = heroVideoRef.current;
-    if (!video) return;
-    video.currentTime = Math.min(2.1, Math.max(0, video.duration - 0.25));
-  };
 
   return (
     <section
@@ -205,12 +198,12 @@ export function Hero({ ready }: HeroProps) {
             </div>
           </motion.div>
 
-          {/* Right Light Half (#E6E5E8) — Clip-Path Curtain Reveal + Logo Video */}
+          {/* Right Light Half (#E6E5E8) — Crisp settled logo frame (zero competing video decode) */}
           <motion.div
             className="col-span-full-sm"
             initial={prefersReducedMotion ? { opacity: 1 } : { clipPath: 'inset(100% 0% 0% 0%)' }}
             animate={ready ? { clipPath: 'inset(0% 0% 0% 0%)' } : undefined}
-            transition={{ duration: 0.9, delay: 0.12, ease: EASE_EDITORIAL }}
+            transition={{ duration: 0.8, delay: 0.08, ease: EASE_EDITORIAL }}
             style={{
               gridColumn: '3 / span 2',
               backgroundColor: '#e6e5e8',
@@ -222,14 +215,9 @@ export function Hero({ ready }: HeroProps) {
               justifyContent: 'center',
             }}
           >
-            <motion.video
-              ref={heroVideoRef}
-              src={`${import.meta.env.BASE_URL}logo-intro.mp4`}
-              muted
-              playsInline
-              disablePictureInPicture
-              preload="auto"
-              onLoadedMetadata={handleLoadedMetadata}
+            <motion.img
+              src={`${import.meta.env.BASE_URL}hero-logo.jpg`}
+              alt="MOZRELLA liquid-glass wave emblem"
               style={{
                 width: '100%',
                 height: '100%',

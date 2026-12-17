@@ -26,11 +26,11 @@ export function BlurText({ text, className = '', style, delayStep = 0.045 }: Blu
       {words.map((word, idx) => (
         <motion.span
           key={`${word}-${idx}`}
-          initial={{ opacity: 0, y: 10, filter: 'blur(8px)' }}
-          whileInView={{ opacity: 1, y: 0, filter: 'blur(0px)' }}
-          viewport={{ once: true, amount: 0.35 }}
+          initial={{ opacity: 0, y: 12 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.25 }}
           transition={{
-            duration: 0.55,
+            duration: 0.5,
             delay: idx * delayStep,
             ease: [0.22, 1, 0.36, 1],
           }}

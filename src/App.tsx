@@ -48,7 +48,7 @@ export function App() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 160, damping: 28, restDelta: 0.001 });
 
   useEffect(() => {
-    if (prefersReducedMotion) return;
+    if (showIntro || prefersReducedMotion) return;
     const lenis = new Lenis({
       duration: 1.15,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
@@ -80,7 +80,7 @@ export function App() {
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };
-  }, [prefersReducedMotion]);
+  }, [showIntro, prefersReducedMotion]);
 
   useEffect(() => {
     const onPopState = () => {

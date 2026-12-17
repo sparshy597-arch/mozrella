@@ -48,6 +48,7 @@ export function Navbar({ visible }: NavbarProps) {
         backdropFilter: 'blur(18px) saturate(180%)',
         WebkitBackdropFilter: 'blur(18px) saturate(180%)',
         borderBottom: '1px solid var(--hairline-light)',
+        transform: 'translateZ(0)',
         transition: 'height 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease',
         pointerEvents: visible ? 'auto' : 'none',
       }}
