@@ -276,7 +276,7 @@ export function App() {
               onStartProject={handleStartProject}
             />
           ) : route.kind === 'not-found' ? (
-            <NotFoundView onBack={navigateHome} />
+            <NotFoundView onBack={navigateHome} onStartProject={handleStartProject} />
           ) : (
             <>
               <Hero ready={!showIntro} />
