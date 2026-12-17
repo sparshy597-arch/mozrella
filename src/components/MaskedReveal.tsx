@@ -24,8 +24,8 @@ export function MaskedReveal({ children, delay = 0, className = '' }: MaskedReve
       <motion.div
         initial={{ y: '100%', opacity: 0 }}
         whileInView={{ y: '0%', opacity: 1 }}
-        viewport={{ once: true, amount: 0.25 }}
-        transition={{ duration: 0.72, delay, ease: EASE_CINEMATIC }}
+        viewport={{ once: true, amount: 0.05 }}
+        transition={{ duration: 0.65, delay, ease: EASE_CINEMATIC }}
       >
         {children}
       </motion.div>
