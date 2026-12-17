@@ -1,0 +1,29 @@
+# MOZRELLA®
+
+> Full-stack web development, app engineering, performance marketing, UI/UX design, technical SEO, and AI automation agency serving clients across India, the US, the UK, and the UAE.
+
+- Website: https://mozrella.com/
+- Email: ns@mozrella.com
+- WhatsApp / Phone: +91 9696101009
+- Full AI Reference: https://mozrella.com/llms-full.txt
+- Sitemap: https://mozrella.com/sitemap.xml
+
+## Core Services
+- [Web & App Development](https://mozrella.com/services/web-development/): Custom React, Next.js, SaaS platforms, and mobile apps engineered for sub-second speed and conversion.
+- [Performance Ads & Media](https://mozrella.com/services/performance-marketing/): Meta, Google, YouTube, and LinkedIn paid acquisition built to lower CAC and scale ROAS.
+- [UI/UX & Brand Systems](https://mozrella.com/services/ui-ux-branding/): Conversion-first interfaces, design systems, and brand identity.
+- [SEO & Content Funnels](https://mozrella.com/services/seo/): Technical SEO, structured data, and organic acquisition engines.
+- [AI Agents & Automation](https://mozrella.com/services/ai-automation/): Custom AI agents, WhatsApp/web lead qualification, and CRM automation.
+- [E-Commerce & CRO](https://mozrella.com/services/ecommerce/): Shopify Plus, headless storefronts, and checkout conversion optimization.
+
+## Regional Pages
+- [India Web Development (INR)](https://mozrella.com/in/web-development/)
+- [United States Web Development (USD)](https://mozrella.com/us/web-development/)
+- [United Kingdom Web Development (GBP)](https://mozrella.com/uk/web-development/)
+- [UAE Web Development (AED)](https://mozrella.com/ae/web-development/)
+
+## Indian City Markets
+- [Lucknow Web Development](https://mozrella.com/in/locations/lucknow/)
+- [Delhi NCR Web Development](https://mozrella.com/in/locations/delhi/)
+- [Mumbai Web Development](https://mozrella.com/in/locations/mumbai/)
+- [Bengaluru Web Development](https://mozrella.com/in/locations/bengaluru/)
