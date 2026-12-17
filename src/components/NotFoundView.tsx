@@ -155,33 +155,57 @@ export function NotFoundView({ onBack, onStartProject }: NotFoundViewProps) {
             404
           </div>
 
-          {/* Exact 3D Fluffy Blue Character with Subtle Acting Motion */}
+          {/* Exact 3D Fluffy Blue Character with Articulated Head-Scratching Action */}
           <motion.div
             animate={{
-              y: [0, -6, 0],
-              rotate: [-1.2, 1.8, -1.2],
-              scaleY: [1, 1.018, 1],
+              y: [0, -4, 0],
+              rotate: [-0.8, 1.4, -0.8],
             }}
-            transition={{ duration: 3.4, repeat: Infinity, ease: 'easeInOut' }}
+            transition={{ duration: 3.2, repeat: Infinity, ease: 'easeInOut' }}
             style={{
               position: 'relative',
               zIndex: 2,
-              display: 'flex',
-              flexDirection: 'column',
-              alignItems: 'center',
+              width: 'clamp(210px, 26vw, 275px)',
               transformOrigin: 'bottom center',
+              filter: 'drop-shadow(0 14px 24px rgba(25, 58, 92, 0.22))',
             }}
           >
             <img
-              src={`${import.meta.env.BASE_URL}404-character.png`}
+              src={`${import.meta.env.BASE_URL}404-character-base.png`}
               alt="Confused fluffy blue character scratching its head"
-              width={260}
-              height={290}
+              width={611}
+              height={680}
               style={{
-                width: 'clamp(210px, 26vw, 275px)',
+                width: '100%',
                 height: 'auto',
                 display: 'block',
-                filter: 'drop-shadow(0 14px 24px rgba(25, 58, 92, 0.22))',
+                userSelect: 'none',
+                pointerEvents: 'none',
+              }}
+            />
+            <motion.img
+              src={`${import.meta.env.BASE_URL}404-scratch-arm.png`}
+              alt=""
+              aria-hidden="true"
+              width={611}
+              height={680}
+              animate={{
+                rotate: [0, -7.5, 2.5, -6.5, 0],
+                y: [0, -4, 1.5, -3, 0],
+                x: [0, -2, 1, -1.5, 0],
+              }}
+              transition={{
+                duration: 1.8,
+                repeat: Infinity,
+                ease: 'easeInOut',
+              }}
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                transformOrigin: '80% 42%',
                 userSelect: 'none',
                 pointerEvents: 'none',
               }}
