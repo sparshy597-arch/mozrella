@@ -1,4 +1,5 @@
-import { motion } from 'motion/react';
+import { useRef } from 'react';
+import { motion, useReducedMotion, useScroll, useTransform } from 'motion/react';
 import { Calendar, ArrowUpRight } from 'lucide-react';
 import { BRAND } from '../config/brand';
 import { MaskedReveal } from './MaskedReveal';
@@ -11,8 +12,17 @@ const TOTAL_DOTS = 64; // 4 rows x 16 cols
 const ACTIVE_DOTS = 40; // ~62% illuminated
 
 export function CaseStudySection() {
+  const sectionRef = useRef<HTMLElement | null>(null);
+  const prefersReducedMotion = useReducedMotion();
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start end', 'end start'],
+  });
+  const titleX = useTransform(scrollYProgress, [0, 0.5], ['-3%', '0%']);
+
   return (
     <section
+      ref={sectionRef}
       id="case-study"
       className="grid-shell"
       style={{
@@ -31,14 +41,21 @@ export function CaseStudySection() {
           <div />
         </div>
 
-        {/* Giant Dark Title */}
-        <div style={{ position: 'relative', zIndex: 1, paddingBottom: '64px' }}>
+        {/* Giant Dark Title with subtle horizontal scroll glide */}
+        <motion.div
+          style={{
+            position: 'relative',
+            zIndex: 1,
+            paddingBottom: '64px',
+            x: prefersReducedMotion ? 0 : titleX,
+          }}
+        >
           <MaskedReveal>
             <h2 className="t-h2-lg" style={{ color: 'var(--ink-light)' }}>
               Case Study
             </h2>
           </MaskedReveal>
-        </div>
+        </motion.div>
 
         {/* Challenge Row */}
         <div

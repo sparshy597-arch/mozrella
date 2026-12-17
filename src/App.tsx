@@ -62,7 +62,21 @@ export function App() {
     };
     rafId = requestAnimationFrame(raf);
 
+    // Intercept same-page hash links so Lenis glides smoothly to every section
+    const handleAnchorClick = (e: MouseEvent) => {
+      const target = (e.target as HTMLElement | null)?.closest('a[href^="#"]');
+      if (!target) return;
+      const hash = target.getAttribute('href');
+      if (!hash || hash === '#') return;
+      const el = document.querySelector(hash);
+      if (!el) return;
+      e.preventDefault();
+      lenis.scrollTo(el as HTMLElement, { offset: -64, duration: 1.25 });
+    };
+    document.addEventListener('click', handleAnchorClick);
+
     return () => {
+      document.removeEventListener('click', handleAnchorClick);
       cancelAnimationFrame(rafId);
       lenis.destroy();
     };

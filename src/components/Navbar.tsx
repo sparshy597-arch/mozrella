@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
+import { useEffect, useState } from 'react';
+import { motion, AnimatePresence, useScroll } from 'motion/react';
 import { BRAND } from '../config/brand';
 import { BrandMark } from './BrandMark';
 
@@ -20,6 +20,14 @@ const MENU_LINKS = [
 
 export function Navbar({ visible }: NavbarProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [compact, setCompact] = useState(false);
+  const { scrollY } = useScroll();
+
+  useEffect(() => {
+    return scrollY.on('change', (latest) => {
+      setCompact(latest > 72);
+    });
+  }, [scrollY]);
 
   return (
     <motion.header
@@ -33,13 +41,14 @@ export function Navbar({ visible }: NavbarProps) {
         left: 0,
         right: 0,
         zIndex: 40,
-        height: '68px',
+        height: compact ? '56px' : '68px',
         display: 'flex',
         alignItems: 'center',
-        background: 'rgba(230, 229, 232, 0.78)',
+        background: compact ? 'rgba(230, 229, 232, 0.92)' : 'rgba(230, 229, 232, 0.72)',
         backdropFilter: 'blur(18px) saturate(180%)',
         WebkitBackdropFilter: 'blur(18px) saturate(180%)',
         borderBottom: '1px solid var(--hairline-light)',
+        transition: 'height 260ms cubic-bezier(0.22, 1, 0.36, 1), background-color 260ms ease',
         pointerEvents: visible ? 'auto' : 'none',
       }}
     >
