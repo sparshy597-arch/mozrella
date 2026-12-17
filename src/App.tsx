@@ -174,14 +174,18 @@ export function App() {
         ) : (
           <>
             <Hero ready={!showIntro} />
-            <IntroductionSection />
-            <SelectedWorkSection onOpenCaseStudy={openCaseStudy} />
-            <ServicesSection onOpenService={openService} />
-            <CaseStudySection />
-            <TrustDecisionSection />
-            <ProcessSection />
-            <PricingSection />
-            <FaqSection />
+            {!showIntro && (
+              <>
+                <IntroductionSection />
+                <SelectedWorkSection onOpenCaseStudy={openCaseStudy} />
+                <ServicesSection onOpenService={openService} />
+                <CaseStudySection />
+                <TrustDecisionSection />
+                <ProcessSection />
+                <PricingSection />
+                <FaqSection />
+              </>
+            )}
           </>
         )}
 

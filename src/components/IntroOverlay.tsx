@@ -56,10 +56,10 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
       }
     };
 
-    if (video.readyState >= 3) {
+    if (video.readyState >= 4) {
       startPlayback();
     } else {
-      video.addEventListener('canplay', startPlayback, { once: true });
+      video.addEventListener('canplaythrough', startPlayback, { once: true });
     }
 
     const fallbackTimer = window.setTimeout(() => {
@@ -70,7 +70,7 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
 
     return () => {
       cancelAnimationFrame(rafId);
-      video.removeEventListener('canplay', startPlayback);
+      video.removeEventListener('canplaythrough', startPlayback);
       window.clearTimeout(fallbackTimer);
     };
   }, [prefersReducedMotion]);
@@ -108,7 +108,6 @@ export function IntroOverlay({ onComplete }: IntroOverlayProps) {
       <video
         ref={videoRef}
         src={`${import.meta.env.BASE_URL}logo-intro.mp4`}
-        poster={`${import.meta.env.BASE_URL}hero-logo.jpg`}
         muted
         playsInline
         disablePictureInPicture
