@@ -296,9 +296,42 @@ export function ContactFooter({ preselectedService, onOpenLegal }: ContactFooter
               </div>
 
               {error && (
-                <p className="t-micro" style={{ color: '#ff7a70', marginTop: '12px' }}>
-                  {error}
-                </p>
+                <div
+                  role="alert"
+                  style={{
+                    marginTop: '14px',
+                    padding: '14px 16px',
+                    border: '1px solid rgba(255, 122, 112, 0.35)',
+                    backgroundColor: 'rgba(255, 122, 112, 0.08)',
+                    display: 'flex',
+                    flexWrap: 'wrap',
+                    alignItems: 'center',
+                    justifyContent: 'space-between',
+                    gap: '12px',
+                  }}
+                >
+                  <span className="t-micro" style={{ color: '#ff9a92' }}>
+                    {error}
+                  </span>
+                  <div style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
+                    <a
+                      href={`mailto:${BRAND.email}?subject=${encodeURIComponent(`New MOZRELLA® Lead: ${name || 'Project Inquiry'}`)}&body=${encodeURIComponent(`Name: ${name}\nEmail: ${email}\nCompany: ${company}\nServices: ${selectedServices.join(', ')}\nBudget: ${budget}\n\n${message}`)}`}
+                      className="t-micro"
+                      style={{ color: 'var(--ink-light)', textDecoration: 'underline' }}
+                    >
+                      Send via Email ↗
+                    </a>
+                    <a
+                      href={`${BRAND.whatsappUrl}?text=${encodeURIComponent(`Hi MOZRELLA®, I'm ${name || 'a client'} (${email}). Services: ${selectedServices.join(', ')}. Budget: ${budget}. ${message}`)}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="t-micro"
+                      style={{ color: 'var(--status-lime)', textDecoration: 'underline' }}
+                    >
+                      Send via WhatsApp ↗
+                    </a>
+                  </div>
+                </div>
               )}
 
               <div style={{ display: 'flex', flexWrap: 'wrap', gap: '12px', marginTop: '24px' }}>
