@@ -60,6 +60,9 @@ type RouteState =
   | { kind: 'not-found' };
 
 function parsePath(): RouteState {
+  if (typeof window !== 'undefined' && window.location.protocol === 'file:') {
+    return { kind: 'home' };
+  }
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   let pathname = window.location.pathname;
   if (base && pathname.startsWith(base)) {
@@ -67,7 +70,7 @@ function parsePath(): RouteState {
   }
   const clean = pathname.replace(/^\/+|\/+$/g, '');
 
-  if (clean === '') {
+  if (clean === '' || clean === 'index.html') {
     return { kind: 'home' };
   }
   if (clean.startsWith('services/')) {
@@ -184,39 +187,45 @@ export function App() {
     }
   }, [activeService, activeProject, activeLegal, activeGeo, route.kind]);
 
+  const safePushState = (url: string) => {
+    if (window.location.protocol !== 'file:') {
+      window.history.pushState({}, '', url);
+    }
+  };
+
   const navigateHome = () => {
-    window.history.pushState({}, '', import.meta.env.BASE_URL);
+    safePushState(import.meta.env.BASE_URL);
     setRoute({ kind: 'home' });
     window.scrollTo({ top: 0, behavior: 'smooth' });
   };
 
   const openService = (slug: string) => {
-    window.history.pushState({}, '', `${import.meta.env.BASE_URL}services/${slug}/`);
+    safePushState(`${import.meta.env.BASE_URL}services/${slug}/`);
     setRoute({ kind: 'service', slug });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const openCaseStudy = (slug: string) => {
-    window.history.pushState({}, '', `${import.meta.env.BASE_URL}work/${slug}/`);
+    safePushState(`${import.meta.env.BASE_URL}work/${slug}/`);
     setRoute({ kind: 'work', slug });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const openLegal = (doc: LegalDocKind) => {
-    window.history.pushState({}, '', `${import.meta.env.BASE_URL}${doc}/`);
+    safePushState(`${import.meta.env.BASE_URL}${doc}/`);
     setRoute({ kind: 'legal', doc });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const openGeo = (path: string) => {
-    window.history.pushState({}, '', `${import.meta.env.BASE_URL}${path}/`);
+    safePushState(`${import.meta.env.BASE_URL}${path}/`);
     setRoute({ kind: 'geo', path });
     window.scrollTo({ top: 0, behavior: 'instant' as ScrollBehavior });
   };
 
   const handleStartProject = (contactChip: string) => {
     setPreselectedService(contactChip);
-    window.history.pushState({}, '', `${import.meta.env.BASE_URL}#contact`);
+    safePushState(`${import.meta.env.BASE_URL}#contact`);
     setRoute({ kind: 'home' });
     window.setTimeout(() => {
       document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' });
