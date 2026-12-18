@@ -313,9 +313,9 @@ for (const route of ROUTES) {
 
   html = html.replace('</head>', `  ${headInjections.join('\n  ')}\n  </head>`);
 
-  // Semantic static HTML inside #root so non-JS crawlers & AI agents read full copy; React replaces on mount.
-  const staticBody = `<main style="max-width:960px;margin:64px auto;padding:24px;font-family:Inter,system-ui,sans-serif"><h1>${escapeHtml(route.h1)}</h1><p>${escapeHtml(route.description)}</p><p><a href="/">MOZRELLA® Home</a> · <a href="/services/web-development/">Web Development</a> · <a href="/in/web-development/">India (INR)</a> · <a href="/us/web-development/">US (USD)</a> · <a href="/uk/web-development/">UK (GBP)</a> · <a href="/ae/web-development/">UAE (AED)</a> · <a href="/in/locations/lucknow/">Lucknow</a></p></main>`;
-  html = html.replace('<div id="root"></div>', `<div id="root">${staticBody}</div>`);
+  // Semantic static HTML inside <noscript> so non-JS crawlers & AI agents read full copy with zero flash on load.
+  const staticBody = `<noscript><main style="max-width:960px;margin:64px auto;padding:24px;font-family:Inter,system-ui,sans-serif"><h1>${escapeHtml(route.h1)}</h1><p>${escapeHtml(route.description)}</p><p><a href="/">MOZRELLA® Home</a> · <a href="/services/web-development/">Web Development</a> · <a href="/in/web-development/">India (INR)</a> · <a href="/us/web-development/">US (USD)</a> · <a href="/uk/web-development/">UK (GBP)</a> · <a href="/ae/web-development/">UAE (AED)</a> · <a href="/in/locations/lucknow/">Lucknow</a></p></main></noscript>`;
+  html = html.replace('</body>', `  ${staticBody}\n  </body>`);
 
   const outDir = path.join(DIST_DIR, route.path);
   fs.mkdirSync(outDir, { recursive: true });
@@ -348,11 +348,11 @@ const homeFaqLd = `<script type="application/ld+json">${JSON.stringify({
   })),
 })}</script>`;
 
-const homeStaticHtml = `<main style="max-width:960px;margin:64px auto;padding:24px;font-family:Inter,system-ui,sans-serif"><h1>MOZRELLA® — Full-Stack Web Development &amp; Digital Growth Agency</h1><p>Custom websites, React &amp; Next.js apps, Meta &amp; Google performance ads, technical SEO, UI/UX systems, e-commerce CRO, and AI automation for businesses in India, the US, the UK, and the UAE.</p><h2>Core Services</h2><ul><li><a href="/services/web-development/">Web &amp; App Development</a></li><li><a href="/services/performance-marketing/">Performance Ads &amp; Media</a></li><li><a href="/services/ui-ux-branding/">UI/UX &amp; Brand Systems</a></li><li><a href="/services/seo/">SEO &amp; Content Funnels</a></li><li><a href="/services/ai-automation/">AI Agents &amp; Automation</a></li><li><a href="/services/ecommerce/">E-Commerce &amp; CRO</a></li></ul><h2>Regions &amp; Cities</h2><ul><li><a href="/in/web-development/">India (INR)</a></li><li><a href="/us/web-development/">United States (USD)</a></li><li><a href="/uk/web-development/">United Kingdom (GBP)</a></li><li><a href="/ae/web-development/">UAE (AED)</a></li><li><a href="/in/locations/lucknow/">Lucknow</a> · <a href="/in/locations/delhi/">Delhi NCR</a> · <a href="/in/locations/mumbai/">Mumbai</a> · <a href="/in/locations/bengaluru/">Bengaluru</a></li></ul></main>`;
+const homeStaticHtml = `<noscript><main style="max-width:960px;margin:64px auto;padding:24px;font-family:Inter,system-ui,sans-serif"><h1>MOZRELLA® — Full-Stack Web Development &amp; Digital Growth Agency</h1><p>Custom websites, React &amp; Next.js apps, Meta &amp; Google performance ads, technical SEO, UI/UX systems, e-commerce CRO, and AI automation for businesses in India, the US, the UK, and the UAE.</p><h2>Core Services</h2><ul><li><a href="/services/web-development/">Web &amp; App Development</a></li><li><a href="/services/performance-marketing/">Performance Ads &amp; Media</a></li><li><a href="/services/ui-ux-branding/">UI/UX &amp; Brand Systems</a></li><li><a href="/services/seo/">SEO &amp; Content Funnels</a></li><li><a href="/services/ai-automation/">AI Agents &amp; Automation</a></li><li><a href="/services/ecommerce/">E-Commerce &amp; CRO</a></li></ul><h2>Regions &amp; Cities</h2><ul><li><a href="/in/web-development/">India (INR)</a></li><li><a href="/us/web-development/">United States (USD)</a></li><li><a href="/uk/web-development/">United Kingdom (GBP)</a></li><li><a href="/ae/web-development/">UAE (AED)</a></li><li><a href="/in/locations/lucknow/">Lucknow</a> · <a href="/in/locations/delhi/">Delhi NCR</a> · <a href="/in/locations/mumbai/">Mumbai</a> · <a href="/in/locations/bengaluru/">Bengaluru</a></li></ul></main></noscript>`;
 
 const enrichedHomeHtml = baseHtml
   .replace('</head>', `  ${homeFaqLd}\n  </head>`)
-  .replace('<div id="root"></div>', `<div id="root">${homeStaticHtml}</div>`);
+  .replace('</body>', `  ${homeStaticHtml}\n  </body>`);
 
 const notFoundHtml = baseHtml
   .replace(/<title>[\s\S]*?<\/title>/, '<title>404 — Page Not Found | MOZRELLA®</title>')
