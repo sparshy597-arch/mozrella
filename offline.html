@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Offline — MOZRELLA®</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <style>
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        color: #111827;
+      }
+      .shell {
+        min-height: 100vh;
+        background: linear-gradient(180deg, #74b1e6 0%, #b3d4f2 48%, #e6eff9 82%, #f3f6fa 100%);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 24px 32px 44px;
+        position: relative;
+        overflow: hidden;
+      }
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        max-width: 1240px;
+        width: 100%;
+        margin: 0 auto;
+        position: relative;
+        z-index: 2;
+      }
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        color: #ffffff;
+        text-decoration: none;
+        font-weight: 800;
+        font-size: 18px;
+        letter-spacing: -0.02em;
+      }
+      .center {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-top: 24px;
+        position: relative;
+        z-index: 2;
+      }
+      .stage {
+        position: relative;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        max-width: 760px;
+        min-height: 320px;
+      }
+      .backdrop {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: clamp(10rem, 28vw, 19rem);
+        font-weight: 900;
+        letter-spacing: 0.02em;
+        line-height: 0.9;
+        color: rgba(255, 255, 255, 0.92);
+        user-select: none;
+        pointer-events: none;
+      }
+      .char-wrap {
+        position: relative;
+        z-index: 2;
+        width: clamp(210px, 26vw, 275px);
+        filter: drop-shadow(0 14px 24px rgba(25, 58, 92, 0.22));
+      }
+      .char-wrap img {
+        width: 100%;
+        height: auto;
+        display: block;
+        user-select: none;
+        pointer-events: none;
+      }
+      .arm {
+        position: absolute;
+        inset: 0;
+        transform-origin: 84% 40%;
+        animation: scratch 3.4s ease-in-out infinite;
+      }
+      @keyframes scratch {
+        0%,
+        100% {
+          transform: translate(0, 0) rotate(0deg);
+        }
+        25% {
+          transform: translate(-1px, -2.5px) rotate(-4.5deg);
+        }
+        50% {
+          transform: translate(0.5px, 0.5px) rotate(1deg);
+        }
+        75% {
+          transform: translate(-1px, -2px) rotate(-3.5deg);
+        }
+      }
+      h1 {
+        font-size: clamp(1.75rem, 4vw, 2.5rem);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        color: #1e2430;
+        margin: 8px 0 10px;
+        text-align: center;
+      }
+      p {
+        font-size: 15px;
+        color: #64748b;
+        margin: 0 0 28px;
+        text-align: center;
+      }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        background-color: #ffffff;
+        color: #1e2430;
+        border: 1px solid rgba(15, 23, 42, 0.1);
+        border-radius: 10px;
+        padding: 12px 22px;
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        box-shadow: 0 6px 18px rgba(15, 23, 42, 0.08);
+      }
+      footer {
+        position: relative;
+        z-index: 2;
+        text-align: center;
+        font-size: 12px;
+        color: #64748b;
+      }
+    </style>
+  </head>
+  <body>
+    <section class="shell">
+      <header class="topbar">
+        <a class="brand" href="/">MOZRELLA®</a>
+      </header>
+      <div class="center">
+        <div class="stage">
+          <div class="backdrop" aria-hidden="true">404</div>
+          <div class="char-wrap">
+            <img
+              src="/404-character-base.png"
+              alt="Confused fluffy blue character scratching its head"
+              width="611"
+              height="680"
+            />
+            <img
+              class="arm"
+              src="/404-scratch-arm.png"
+              alt=""
+              aria-hidden="true"
+              width="611"
+              height="680"
+            />
+          </div>
+        </div>
+        <h1>Oops, I think we&rsquo;re lost</h1>
+        <p>You appear to be offline. Check your internet connection and try again...</p>
+        <a class="btn" href="/">← Back to home</a>
+      </div>
+      <footer>MOZRELLA® · ns@mozrella.com</footer>
+    </section>
+  </body>
+</html>
